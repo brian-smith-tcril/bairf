@@ -1,10 +1,106 @@
-diff --git a/src/pathways/pathways-strip/MorePathwaysPopover.tsx b/src/generic/overflow-strip/MoreItemsPopover.tsx
+diff --git a/src/pathways/pathways-strip/CoursePathwaysStrip.scss b/src/generic/info-strip/InfoStrip.scss
+similarity index 84%
+rename from src/pathways/pathways-strip/CoursePathwaysStrip.scss
+rename to src/generic/info-strip/InfoStrip.scss
+index cdcf8c0..530eacc 100644
+--- a/src/pathways/pathways-strip/CoursePathwaysStrip.scss
++++ b/src/generic/info-strip/InfoStrip.scss
+@@ -1,17 +1,17 @@
+-.course-pathways-strip {
+-  .course-pathways-strip-container {
++.info-strip {
++  .info-strip-container {
+     position: relative;
+     flex: 1;
+     min-width: 0;
+     overflow: hidden;
+   }
+ 
+-  .course-pathways-strip-label {
++  .info-strip-label {
+     flex-shrink: 0;
+     white-space: nowrap;
+ 
+     // Labels are separated by a vertical line
+-    & + .course-pathways-strip-label {
++    & + .info-strip-label {
+       margin-inline-start: 0.75rem;
+       padding-inline-start: 0.75rem;
+       border-inline-start: 1px solid var(--pgn-color-light-700);
+@@ -19,7 +19,7 @@
+   }
+ 
+   // "+N" trigger, right after the last visible label and separated from it by a vertical line
+-  .course-pathways-strip-trigger {
++  .info-strip-trigger {
+     flex-shrink: 0;
+     margin-inline-start: 0.75rem;
+     padding-top: 0;
+@@ -43,7 +43,7 @@
+   }
+ 
+   // Hidden copy of every label, only used to measure their natural width
+-  .course-pathways-strip-measure {
++  .info-strip-measure {
+     position: absolute;
+     top: 0;
+     left: 0;
+diff --git a/src/generic/info-strip/InfoStrip.tsx b/src/generic/info-strip/InfoStrip.tsx
+new file mode 100644
+index 0000000..de5c964
+--- /dev/null
++++ b/src/generic/info-strip/InfoStrip.tsx
+@@ -0,0 +1,43 @@
++import type { ReactNode } from 'react';
++
++import { MoreItemsPopover } from './MoreItemsPopover';
++import { useVisibleItems } from './hooks';
++import type { InfoStripItem } from './types';
++
++export interface InfoStripProps {
++  label: ReactNode;
++  items: InfoStripItem[];
++  getMoreItemsLabel: (count: number) => string;
++}
++
++export const InfoStrip = ({ label, items, getMoreItemsLabel }: InfoStripProps) => {
++  const {
++    containerRef,
++    measureRef,
++    visibleItems,
++    hiddenItems,
++  } = useVisibleItems(items);
++
++  return (
++    <div className="info-strip bg-primary text-white small">
++      <div className="container-xl d-flex align-items-center py-2">
++        <span className="text-gray-200 flex-shrink-0 mr-3">
++          {label}
++        </span>
++        <div ref={containerRef} className="info-strip-container d-flex align-items-center">
++          {visibleItems.map((item) => (
++            <span key={item.id} className="info-strip-label">{item.label}</span>
++          ))}
++          {hiddenItems.length > 0 && (
++            <MoreItemsPopover items={hiddenItems} label={getMoreItemsLabel(hiddenItems.length)} />
++          )}
++          <div ref={measureRef} className="info-strip-measure d-flex align-items-center" aria-hidden>
++            {items.map((item) => (
++              <span key={item.id} className="info-strip-label">{item.label}</span>
++            ))}
++          </div>
++        </div>
++      </div>
++    </div>
++  );
++};
+diff --git a/src/pathways/pathways-strip/MorePathwaysPopover.tsx b/src/generic/info-strip/MoreItemsPopover.tsx
 similarity index 55%
 rename from src/pathways/pathways-strip/MorePathwaysPopover.tsx
-rename to src/generic/overflow-strip/MoreItemsPopover.tsx
-index c2e8306..b39b5d3 100644
+rename to src/generic/info-strip/MoreItemsPopover.tsx
+index c2e8306..0846bbb 100644
 --- a/src/pathways/pathways-strip/MorePathwaysPopover.tsx
-+++ b/src/generic/overflow-strip/MoreItemsPopover.tsx
++++ b/src/generic/info-strip/MoreItemsPopover.tsx
 @@ -1,15 +1,12 @@
  import { useState } from 'react';
 -import { useIntl } from '@edx/frontend-platform/i18n';
@@ -15,11 +111,11 @@ index c2e8306..b39b5d3 100644
  
 -import type { PathwayData } from '../data/types';
 -import messages from './messages';
-+import type { OverflowStripItem } from './types';
++import type { InfoStripItem } from './types';
  
 -export const MorePathwaysPopover = ({ pathways }: { pathways: PathwayData[] }) => {
 -  const { formatMessage } = useIntl();
-+export const MoreItemsPopover = ({ items, label }: { items: OverflowStripItem[]; label: string }) => {
++export const MoreItemsPopover = ({ items, label }: { items: InfoStripItem[]; label: string }) => {
    const [isOpen, open, close] = useToggle(false);
    const [target, setTarget] = useState<HTMLButtonElement | null>(null);
  
@@ -29,7 +125,7 @@ index c2e8306..b39b5d3 100644
          iconAfter={ArrowDropDown}
 -        className="course-pathways-strip-trigger pl-2"
 -        aria-label={formatMessage(messages.morePathways, { count: pathways.length })}
-+        className="overflow-strip-trigger pl-2"
++        className="info-strip-trigger pl-2"
 +        aria-label={label}
          onClick={open}
        >
@@ -50,114 +146,18 @@ index c2e8306..b39b5d3 100644
              ))}
            </ul>
          </div>
-diff --git a/src/pathways/pathways-strip/CoursePathwaysStrip.scss b/src/generic/overflow-strip/OverflowStrip.scss
-similarity index 84%
-rename from src/pathways/pathways-strip/CoursePathwaysStrip.scss
-rename to src/generic/overflow-strip/OverflowStrip.scss
-index cdcf8c0..3ac50e4 100644
---- a/src/pathways/pathways-strip/CoursePathwaysStrip.scss
-+++ b/src/generic/overflow-strip/OverflowStrip.scss
-@@ -1,17 +1,17 @@
--.course-pathways-strip {
--  .course-pathways-strip-container {
-+.overflow-strip {
-+  .overflow-strip-container {
-     position: relative;
-     flex: 1;
-     min-width: 0;
-     overflow: hidden;
-   }
- 
--  .course-pathways-strip-label {
-+  .overflow-strip-label {
-     flex-shrink: 0;
-     white-space: nowrap;
- 
-     // Labels are separated by a vertical line
--    & + .course-pathways-strip-label {
-+    & + .overflow-strip-label {
-       margin-inline-start: 0.75rem;
-       padding-inline-start: 0.75rem;
-       border-inline-start: 1px solid var(--pgn-color-light-700);
-@@ -19,7 +19,7 @@
-   }
- 
-   // "+N" trigger, right after the last visible label and separated from it by a vertical line
--  .course-pathways-strip-trigger {
-+  .overflow-strip-trigger {
-     flex-shrink: 0;
-     margin-inline-start: 0.75rem;
-     padding-top: 0;
-@@ -43,7 +43,7 @@
-   }
- 
-   // Hidden copy of every label, only used to measure their natural width
--  .course-pathways-strip-measure {
-+  .overflow-strip-measure {
-     position: absolute;
-     top: 0;
-     left: 0;
-diff --git a/src/generic/overflow-strip/OverflowStrip.tsx b/src/generic/overflow-strip/OverflowStrip.tsx
-new file mode 100644
-index 0000000..7ecb3a6
---- /dev/null
-+++ b/src/generic/overflow-strip/OverflowStrip.tsx
-@@ -0,0 +1,43 @@
-+import type { ReactNode } from 'react';
-+
-+import { MoreItemsPopover } from './MoreItemsPopover';
-+import { useVisibleItems } from './hooks';
-+import type { OverflowStripItem } from './types';
-+
-+export interface OverflowStripProps {
-+  label: ReactNode;
-+  items: OverflowStripItem[];
-+  getMoreItemsLabel: (count: number) => string;
-+}
-+
-+export const OverflowStrip = ({ label, items, getMoreItemsLabel }: OverflowStripProps) => {
-+  const {
-+    containerRef,
-+    measureRef,
-+    visibleItems,
-+    hiddenItems,
-+  } = useVisibleItems(items);
-+
-+  return (
-+    <div className="overflow-strip bg-primary text-white small">
-+      <div className="container-xl d-flex align-items-center py-2">
-+        <span className="text-gray-200 flex-shrink-0 mr-3">
-+          {label}
-+        </span>
-+        <div ref={containerRef} className="overflow-strip-container d-flex align-items-center">
-+          {visibleItems.map((item) => (
-+            <span key={item.id} className="overflow-strip-label">{item.label}</span>
-+          ))}
-+          {hiddenItems.length > 0 && (
-+            <MoreItemsPopover items={hiddenItems} label={getMoreItemsLabel(hiddenItems.length)} />
-+          )}
-+          <div ref={measureRef} className="overflow-strip-measure d-flex align-items-center" aria-hidden>
-+            {items.map((item) => (
-+              <span key={item.id} className="overflow-strip-label">{item.label}</span>
-+            ))}
-+          </div>
-+        </div>
-+      </div>
-+    </div>
-+  );
-+};
-diff --git a/src/pathways/pathways-strip/hooks.ts b/src/generic/overflow-strip/hooks.ts
+diff --git a/src/pathways/pathways-strip/hooks.ts b/src/generic/info-strip/hooks.ts
 similarity index 80%
 rename from src/pathways/pathways-strip/hooks.ts
-rename to src/generic/overflow-strip/hooks.ts
-index c30986b..838d505 100644
+rename to src/generic/info-strip/hooks.ts
+index c30986b..961738e 100644
 --- a/src/pathways/pathways-strip/hooks.ts
-+++ b/src/generic/overflow-strip/hooks.ts
++++ b/src/generic/info-strip/hooks.ts
 @@ -1,35 +1,35 @@
  import { useLayoutEffect, useRef, useState } from 'react';
  
 -import type { PathwayData } from '../data/types';
-+import type { OverflowStripItem } from './types';
++import type { InfoStripItem } from './types';
  
  // Width kept free after the last visible label for the "+N" popover trigger, including its
  // 0.75rem (12px) start margin
@@ -170,7 +170,7 @@ index c30986b..838d505 100644
   * the popover, even if it is the first one. The split is recalculated whenever the strip resizes.
   */
 -export const useVisiblePathways = (pathways: PathwayData[]) => {
-+export const useVisibleItems = (items: OverflowStripItem[]) => {
++export const useVisibleItems = (items: InfoStripItem[]) => {
    // Goes on the element whose width is available for the labels and the trigger
    const containerRef = useRef<HTMLDivElement>(null);
    // Goes on a hidden row that renders every label at its natural width
@@ -211,20 +211,20 @@ index c30986b..838d505 100644
 +    hiddenItems: items.slice(visibleCount),
    };
  };
-diff --git a/src/generic/overflow-strip/types.ts b/src/generic/overflow-strip/types.ts
+diff --git a/src/generic/info-strip/types.ts b/src/generic/info-strip/types.ts
 new file mode 100644
-index 0000000..a9beb69
+index 0000000..e09e232
 --- /dev/null
-+++ b/src/generic/overflow-strip/types.ts
++++ b/src/generic/info-strip/types.ts
 @@ -0,0 +1,6 @@
 +import type { ReactNode } from 'react';
 +
-+export interface OverflowStripItem {
++export interface InfoStripItem {
 +  id: string;
 +  label: ReactNode;
 +}
 diff --git a/src/index.scss b/src/index.scss
-index 0e49db1..3da9e8d 100755
+index 0e49db1..c74d3ca 100755
 --- a/src/index.scss
 +++ b/src/index.scss
 @@ -465,4 +465,4 @@
@@ -232,9 +232,9 @@ index 0e49db1..3da9e8d 100755
  @import "courseware/course/sidebar/common/SidebarBase.scss";
  @import "courseware/course/sidebar/sidebars/course-outline/CourseOutlineTray.scss";
 -@import "pathways/pathways-strip/CoursePathwaysStrip.scss";
-+@import "generic/overflow-strip/OverflowStrip.scss";
++@import "generic/info-strip/InfoStrip.scss";
 diff --git a/src/pathways/pathways-strip/CoursePathwaysStrip.tsx b/src/pathways/pathways-strip/CoursePathwaysStrip.tsx
-index 76c081d..89d74a7 100644
+index 76c081d..51ef59e 100644
 --- a/src/pathways/pathways-strip/CoursePathwaysStrip.tsx
 +++ b/src/pathways/pathways-strip/CoursePathwaysStrip.tsx
 @@ -1,57 +1,32 @@
@@ -242,7 +242,7 @@ index 76c081d..89d74a7 100644
 +import { useMemo } from 'react';
 +import { useIntl } from '@edx/frontend-platform/i18n';
  
-+import { OverflowStrip } from '@src/generic/overflow-strip/OverflowStrip';
++import { InfoStrip } from '@src/generic/info-strip/InfoStrip';
  import { useCoursePathways } from '../data/apiHooks';
 -import type { PathwayData } from '../data/types';
 -import { MorePathwaysPopover } from './MorePathwaysPopover';
@@ -302,7 +302,7 @@ index 76c081d..89d74a7 100644
 -        </div>
 -      </div>
 -    </div>
-+    <OverflowStrip
++    <InfoStrip
 +      label={formatMessage(messages.includedIn)}
 +      items={items}
 +      getMoreItemsLabel={(count) => formatMessage(messages.morePathways, { count })}
