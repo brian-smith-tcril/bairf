@@ -112,3 +112,12 @@ Master still posts to the old endpoint (`getCatalogSearchUrl` in `src/data/catal
 
 The rebase itself is a path change: the PR's edits to `src/data/course-list-search/{api,hooks,types}.ts` and its test file land on the renamed `src/data/catalog-search` files; #175 and #185 also changed that directory since the PR's base.
 
+
+### 8. Why is the change in `api.ts` and not in `CatalogPage.tsx`?
+
+Status: resolved, no comment
+Rests on: commits cb9c456 and 5b86e43 of the PR, review thread https://github.com/openedx/frontend-app-catalog/pull/183#discussion_r4469544984, commits of openedx/frontend-app-catalog#174
+
+The first commit (cb9c456) did change only `CatalogPage.tsx`: it passed `enableCourseSortingByStartDate: !searchQuery ? getAppConfig(appId).ENABLE_COURSE_SORTING_BY_START_DATE === true : false` to `useCourseListSearch`. That did not work, because the value depends on the search query and the hook keeps the parameter in `useState` (read once on mount) and `fetchData` copies `prevParams.enableCourseSortingByStartDate` (from 0413582), so typing or clearing a query never changed what was sent. rpenido's thread reports this and offers two fixes: keep the parameter, pass the config unchanged, and apply `!searchString` in `fetchCourseListSearch`; or ("which I prefer") drop the parameter everywhere and read the config in `fetchCourseListSearch`. The author took the second in 5b86e43.
+
+The stated reason is the bug, not the ADR. The thread does not mention ADR 0003 or the new endpoint. The ADR text "the endpoint tolerates and ignores it, and the frontend removes it" was already in rpenido's open #174 at c6f24b27f3 (2026-10-27), a week before the thread (2026-11-04), so rpenido knew the flag was planned to go; whether that shaped the preference is not written anywhere.
