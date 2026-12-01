@@ -52,7 +52,7 @@ No. All from this change.
 
 ### 3. What does `cards.scss` add that Paragon does not already have?
 
-Status: open
+Status: the `:root` variables half is pending https://github.com/openedx/frontend-app-catalog/pull/176#discussion_r4760823836 (Brian's own comment, written on GitHub in his pending review, 2026-12-01 20:52 UTC, not drafted here; anchored on `src/style.scss` lines 7-10; it recalls his colour-ownership question on openedx/frontend-app-learner-dashboard#879 and the two answers there, then states the trade-off as a fact with no ask: application-level tokens let a theme author change the catalog's badge without changing everything on `light-500` and `dark-900`, "but then the badges on learner dash wouldn't match"); the `cards.scss` half (`.catalog-card-org`, `.catalog-card-badge`, `.course-card-badge`) is open, nothing written
 Rests on: `src/generic/cards.scss`, `src/style.scss`, `src/generic/course-card/index.tsx`, `src/generic/pathway-card/index.tsx` at c35f8bfd52; `@openedx/paragon` 23.23.0 `styles/scss/core/_utilities.scss` lines 24-32, `styles/css/core/variables.css` line 340, `styles/css/themes/light/variables.css` lines 705-708 and 984, `src/Card/CardImageCap.jsx`
 
 Only the badge's position over the image. The rest restates Paragon. New in this change: `src/generic/cards.scss` (16 lines, three classes) and a `:root` block in `src/style.scss` declaring `--catalog-course-badge-background-color` and `--catalog-course-badge-color`.
