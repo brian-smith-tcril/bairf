@@ -55,3 +55,18 @@ Status: open: a fact for when the PRs under it move; nothing drafted
 Rests on: the commit lists of #879, #880 and #881 on 2026-12-01
 
 #881's commits are 4c24ac9131, 37c79a2d7f, 8241af6b58. #879's head is d8e42cf31e (`git merge-base --is-ancestor d8e42cf31e 8241af6b58` fails), so none of #879's review changes since it was opened are in this branch. #880's commits are 4c24ac9131, 37c79a2d7f, 66397839b5 (2026-11-19, `fix: place the "+N" pathways trigger right after the last visible label`), so #880's newest commit is not in this branch either, and #880 itself is not on #879's current head. The body's compare link is branch against branch, so it shows this PR's commit plus the reverse of whatever #880 has gained. A review of this PR alone is `git show 8241af6b58` until the branch is rebased.
+
+### 3. Why `<FormattedMessage>` in `ConfirmPane.jsx` and not `formatMessage`?
+
+Status: open: Brian's call whether to say anything (he raised it as "slightly odd", 2026-12-01); nothing drafted
+Rests on: src/containers/UnenrollConfirmModal/components/ at 8241af6b58; `git grep '<FormattedMessage'` at 8241af6b58 and at master 162fad7fde; react-intl 10.1.24 `index.js` (from the #878 worktree's `node_modules`)
+
+Nothing in the commit needs the component form.
+
+- The only message values that are not strings are `courseTitle` (a `<span>`) in the header and in `confirmText`. Master's `ConfirmPane.jsx` already passed that same element through `formatMessage(messages.confirmText, { courseTitle })`, and `FinishedPane.jsx` beside it still does. react-intl's `formatMessage` returns a keyed node array for element values (`if (Array.isArray(chunks)) return toKeyedReactNodeArray(chunks)`), so it renders the same in JSX.
+- `categories` is a string (`formatList` over strings), and the two button labels take no values.
+
+What the choice costs in this diff: the commit drops `formatMessage` from the `useIntl()` destructure and rewrites all five call sites, including the two button labels (`confirmCancel`, `confirmUnenroll`) it otherwise had no reason to touch. `ConfirmPane.jsx` now differs from `ReasonPane.jsx` and `FinishedPane.jsx`, which use `formatMessage` throughout. Keeping `formatMessage` would have left the button lines alone and added `formatList` to the destructure.
+
+Repo-wide: master has no `<FormattedMessage` in non-test `src` (43 non-test files use `formatMessage(`). At this head there are four files with it, all from this stack: `PathwayCard/index.tsx` and `CourseCard/components/CourseHeaderActions.tsx` (#879), `CourseCard/components/CourseCardPathways/index.tsx` (#880), and this one. So the evidence points to the author's habit in new code, not a need; why they chose it is not on the record anywhere read. It was not raised on #879, where the two uses are in new files with no siblings to differ from; here it rewrites existing lines.
+
