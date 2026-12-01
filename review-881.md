@@ -12,7 +12,9 @@ PR 4 of the four split out of openedx/frontend-app-learner-dashboard#875 (ChrisC
 
 What its own commit does (read from `git show 8241af6b58`, not run, suite not run, no code-quality pass; Brian has not said he read the code). In `ConfirmPane.jsx`: the header message `confirmHeader` ("Confirm Unenrollment") is removed and replaced for every course by `confirmHeaderWithCourse`, "Unenroll from {courseTitle}?"; when `useCoursePathways(cardId)` returns pathways with a `categoryLabelPlural`, the body is the new `confirmTextWithPathways` with the de-duplicated plural labels joined by `formatList(..., { type: 'conjunction' })`, otherwise the existing `confirmText`. The mock gains a seventh course with one pathway of each category.
 
-Open: cassiezamparini's Figma update, asked for in Brian's edited comment (entry 1). Nothing else has been looked at.
+2026-12-01 17:28 UTC: Brian reviewed at 8241af6b58, https://github.com/openedx/frontend-app-learner-dashboard/pull/881#pullrequestreview-6136405150, a comment review (not an approval), his own words, nothing drafted here: "Overall this looks great! / One small question about using the `FormattedMessage` component instead of the `formatMessage` hook, but otherwise this looks good to land!" One inline thread, on the `FormattedMessage` import in `ConfirmPane.jsx` (entry 3). GitHub read after it: review decision still review required, kdmccormick's review still requested and Brian's no longer, head unchanged.
+
+Waiting on: ChrisChV's answer on the `FormattedMessage` thread (entry 3); cassiezamparini's Figma update, asked for in Brian's edited comment (entry 1). The PR cannot land before #879 and #880, and its branch is behind both (entry 2).
 
 ## Passes
 
@@ -20,7 +22,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
-| 2026-12-01 | 162fad7fde | 8241af6b58 | effort opened; the PR body and comments, the unenroll-modal discussion on #875, and `git show 8241af6b58` read once for what it changes; no line-by-line pass, not run, suite not run | none from a pass; Brian's comment on the wording, posted before the effort opened: https://github.com/openedx/frontend-app-learner-dashboard/pull/881#issuecomment-7318895583 |
+| 2026-12-01 | 162fad7fde | 8241af6b58 | effort opened; the PR body and comments, the unenroll-modal discussion on #875, and `git show 8241af6b58` read once for what it changes; no line-by-line pass here, not run, suite not run; `ConfirmPane.jsx` read for the `FormattedMessage` question (entry 3); Brian's own read | comments, by Brian: his comment on the wording, https://github.com/openedx/frontend-app-learner-dashboard/pull/881#issuecomment-7318895583 (posted before the effort opened, edited 17:19 UTC), then a comment review with one inline thread, https://github.com/openedx/frontend-app-learner-dashboard/pull/881#pullrequestreview-6136405150 ("otherwise this looks good to land!") |
 
 ## Ledger
 
@@ -58,7 +60,7 @@ Rests on: the commit lists of #879, #880 and #881 on 2026-12-01
 
 ### 3. Why `<FormattedMessage>` in `ConfirmPane.jsx` and not `formatMessage`?
 
-Status: open: Brian's call whether to say anything (he raised it as "slightly odd", 2026-12-01); nothing drafted
+Status: posted https://github.com/openedx/frontend-app-learner-dashboard/pull/881#discussion_r4758130251 (Brian, 2026-12-01 17:24 UTC, his own words, on line 6 of `ConfirmPane.jsx`, the import); waiting on ChrisChV
 Rests on: src/containers/UnenrollConfirmModal/components/ at 8241af6b58; `git grep '<FormattedMessage'` at 8241af6b58 and at master 162fad7fde; react-intl 10.1.24 `index.js` (from the #878 worktree's `node_modules`)
 
 Nothing in the commit needs the component form.
@@ -70,3 +72,4 @@ What the choice costs in this diff: the commit drops `formatMessage` from the `u
 
 Repo-wide: master has no `<FormattedMessage` in non-test `src` (43 non-test files use `formatMessage(`). At this head there are four files with it, all from this stack: `PathwayCard/index.tsx` and `CourseCard/components/CourseHeaderActions.tsx` (#879), `CourseCard/components/CourseCardPathways/index.tsx` (#880), and this one. So the evidence points to the author's habit in new code, not a need; why they chose it is not on the record anywhere read. It was not raised on #879, where the two uses are in new files with no siblings to differ from; here it rewrites existing lines.
 
+Brian's comment: "Curious about the switch to using the `FormattedMessage` component here instead of the `formatMessage` hook. / I don't think the component is used anywhere on `master`, and I don't see anything the hook can't do." It is a question, not a change request; the review body calls it "one small question" and says the PR otherwise "looks good to land".
