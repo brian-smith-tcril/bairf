@@ -12,7 +12,7 @@ PR 4 of the four split out of openedx/frontend-app-learner-dashboard#875 (ChrisC
 
 What its own commit does (read from `git show 8241af6b58`, not run, suite not run, no code-quality pass; Brian has not said he read the code). In `ConfirmPane.jsx`: the header message `confirmHeader` ("Confirm Unenrollment") is removed and replaced for every course by `confirmHeaderWithCourse`, "Unenroll from {courseTitle}?"; when `useCoursePathways(cardId)` returns pathways with a `categoryLabelPlural`, the body is the new `confirmTextWithPathways` with the de-duplicated plural labels joined by `formatList(..., { type: 'conjunction' })`, otherwise the existing `confirmText`. The mock gains a seventh course with one pathway of each category.
 
-Open: the answer to Brian's comment (entry 1). Nothing else has been looked at.
+Open: cassiezamparini's Figma update, asked for in Brian's edited comment (entry 1). Nothing else has been looked at.
 
 ## Passes
 
@@ -28,7 +28,7 @@ One entry per question, newest last: `### N. <question>`, a `Status:` line, a `R
 
 ### 1. Does the modal's wording match the design, and is it product-approved?
 
-Status: posted https://github.com/openedx/frontend-app-learner-dashboard/pull/881#issuecomment-7318895583 (Brian, 2026-12-01 17:11 UTC, his own words, before this effort opened); waiting on an answer
+Status: posted https://github.com/openedx/frontend-app-learner-dashboard/pull/881#issuecomment-7318895583 (Brian, 2026-12-01 17:11 UTC, edited 17:19 UTC, his own words); the wording question is answered by his own edit, and what remains is a request to cassiezamparini to update the Figma
 Rests on: src/containers/UnenrollConfirmModal/components/messages.js at 8241af6b58; the PR body; the #875 comments of 2026-10-07 to 2026-11-09
 
 Brian's comment: "The text here doesn't match what is shown in Figma. Does the wording in this PR have product approval?" The Figma file was not read here.
@@ -45,7 +45,9 @@ Where the PR's wording comes from, on the public record (#875, read 2026-12-01 a
 
 `confirmTextWithPathways` is that 2026-10-13 text word for word, with `{categories}` where it has "bootcamps and tutorials". Two differences from the quoted text, both in how it renders and neither in the message: the course title in the header is italic and in curly quotes (`courseTitle` in `ConfirmPane.jsx`, as on master's body text), and the category labels come out as stored (the mock has "Bootcamps", "Tutorials", "Certificates", capitalised).
 
-So the wording is cassiezamparini's own proposal from the #875 thread, not the Figma text; whether Figma was updated to it, and whether that proposal counts as product approval, are what Brian's comment asks and are his to judge from the answer. The explicit product-approval question for the four PRs (itsjeyd, 2026-11-06) is unanswered.
+So the wording is cassiezamparini's own proposal from the #875 thread, not the Figma text. The explicit product-approval question for the four PRs (itsjeyd, 2026-11-06) is unanswered.
+
+2026-12-01 17:19 UTC: Brian edited the comment after reading the above. Added under the original two sentences: "Edit: Looks like this is the wording from https://github.com/openedx/frontend-app-learner-dashboard/pull/875#issuecomment-6142628448", the 2026-10-13 text quoted, then "@cassiezamparini if you could update the Figma so it matches that'd be wonderful!" So the comment no longer waits on ChrisChV for the wording's source; it asks cassiezamparini for a Figma update. The original question "Does the wording in this PR have product approval?" still stands in the comment, above the edit.
 
 ### 2. Where does this branch sit on the PRs under it?
 
