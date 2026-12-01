@@ -25,6 +25,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 | 2026-10-31 | 162fad7fde | f4852b343a | whole diff, dealbreakers and bigger conversations only (not the code-quality pass) | three inline comments drafted in `review-879-comments.md` (icon, colors, Course badge), posted in review https://github.com/openedx/frontend-app-learner-dashboard/pull/879#pullrequestreview-5723298330 (2026-10-31) |
 | 2026-11-23 | 162fad7fde | 7699cff7de | no sync (row added by hand; the code worktree stays at f4852b343a): f4852b343a...7699cff7de through GitHub's compare; `CategoryBadge.tsx`, its two callers and its test against Paragon 23.23.0's `Badge`, variant tokens and utility classes; the styling the diff adds; the catalog ADR's color pair and the backend's color fields; suite not run | comment review by Brian https://github.com/openedx/frontend-app-learner-dashboard/pull/879#pullrequestreview-6025416349: one inline comment (entry 4, is the pair required) |
 | 2026-11-24 | 162fad7fde | 924178707c | no sync (row added by hand; the code worktree stays at f4852b343a): a146185560 and 924178707c commit by commit from a fetch of the PR head (`git fetch origin pull/879/head`), and `CategoryBadge.tsx`, `CourseHeaderActions.tsx`, `usePathwayData.ts`, `PathwayCard/index.tsx` and `PathwaysPanel/index.tsx` at the head; every `Badge` and `CategoryBadge` use in `src` at the head; the PR body; the colors and Course badge threads; suite not run | none yet: entry 8 waits for Brian |
+| 2026-12-01 | 162fad7fde | d8e42cf31e | | |
 
 ## Ledger
 
