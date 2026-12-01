@@ -35,6 +35,8 @@ Brian had not noticed defect 3 was missing when he merged (his words afterwards:
 
 2026-12-01, after the landing. Defect 3 is carried by a follow-up PR of Brian's own, openedx/frontend-app-catalog#188, `docs: fix the displayData type in the deprecated data table slot READMEs` (https://github.com/openedx/frontend-app-catalog/pull/188): one commit, 19ea5d0a85, on `master` at adb7edf4e2, the two line 10 suggestions verbatim, two files, +2/-2; summary in Brian's words ("I was a little quick to hit the merge button on #175. This covers a couple suggestions that hadn't made it in there before I landed it."). It is not part of this review; it is worked under the task effort `task/catalog-slot-readme-props`, open and unreviewed when this was written. Defect 4 (the optional `filter` at line 111) is not in #188 and is left as it is on `master`. #185 landed at 17:48 UTC as a734c56e18 and its effort closes with this one. The six threads from 2026-11-06 and the seven from 2026-12-01 are all still unresolved on the merged PR. Nothing in this ledger waits on anyone; entry 5 stays parked. Brian's word to close this effort: 2026-12-01.
 
+Closed 2026-12-01: merged.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
