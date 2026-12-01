@@ -6,7 +6,11 @@ The record of this review. The state is rewritten, never appended; the passes ta
 
 ## State
 
-(current read of the PR)
+PR 4 in the stack split out of openedx/frontend-app-catalog#169 (rpenido, open-craft fork): #174, #175 and #185 are merged, this is next, then the drafts #177 and #178. Three commits on `master` at a734c56e18, 27 files, +631/-117. All checks pass, no review from anyone, review decision empty. rpenido commented 2026-12-01 17:59 UTC that this is the next one in the stack and has not been reviewed.
+
+What it does: adds `PathwayCard` (`src/generic/pathway-card`) and the `homePathwayCard.v1` slot, fills the `pathway` case of the `switch` in `CoursesList.tsx`, restyles `CourseCard` (a `Course` badge over the image, the org as small text above the title instead of a light badge), adds `src/generic/course-image` in place of `getFullImageUrl`, adds `pathwayDetailRole`, and rewords the home list's empty state to "No items available".
+
+2026-12-01, effort opened and first pass (Claude's read of the whole diff at c35f8bfd52; nothing run, `npm ci` not done in the code worktree; Brian has not read it). Nothing posted, nothing drafted. Open for Brian, in the order found, entries 1 to 8: the pathway card cannot link at this head and still presents as clickable (1), and the tests mock the link into existence (2); `cards.scss` and two `:root` variables restate what Paragon has (3); every course card on every site changes look with no screenshot in the body (4); the `CoursesList` rename and the `HomeCoursesListSlot` identifier accepted for this PR on #174 are not here (5); the slot's props and missing README (6); `course-image` (7); the shared mock (8). Entry 9 is small things, parked. Entry 10 lists what was checked and is fine or already settled.
 
 ## Passes
 
@@ -14,8 +18,130 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
-| 2026-12-01 | a734c56e18 | c35f8bfd52 | | |
+| 2026-12-01 | a734c56e18 | c35f8bfd52 | whole diff, PR body and all comments (no review threads exist); the #174, #175 and #185 review records; #169's body, comments and reviews; issues #152 and #153; ADR 0003; Paragon 23.23.0 and frontend-base 2.0.0-alpha.15 source read from the #183 worktree's `node_modules`; nothing run | none yet (Claude's read; entries 1 to 9 open or parked) |
 
 ## Ledger
 
 One entry per question, newest last: `### N. <question>`, a `Status:` line, a `Rests on:` line, then what was found, why no comment was needed, or what was posted. Status is one of: open; resolved, no comment; posted <thread url>; parked; stale. "Rests on" names the files and the head SHA the answer was reached at; a pass marks an entry stale when those files changed since.
+
+### 1. What is a pathway card at this head, when no route has `pathwayDetailRole`?
+
+Status: open
+Rests on: `src/generic/pathway-card/index.tsx`, `src/constants.ts`, `src/routes.tsx` at c35f8bfd52; `@openedx/frontend-base` 2.0.0-alpha.15 `dist/runtime/routing/utils.js` lines 74-81; `@openedx/paragon` 23.23.0 `src/Card/index.jsx` lines 36-43 and `src/Card/index.scss` lines 94-106
+
+A focusable `div` with hover and focus styling that does nothing when clicked or activated. Not run; this is from the source.
+
+- `src/routes.tsx` gives roles to three routes: `catalogRole`, `coursesRole`, `courseAboutRole`. `pathwayDetailRole` is declared in `src/constants.ts` line 5 and read only by `PathwayCard`.
+- `resolveRouteByRole` returns `null` "when no app or external route provides the role", so `pathwayDetailUrl` is `undefined` and the card renders `as="div"` (`index.tsx` lines 37-44).
+- The same card passes `isClickable={!isLoading}` (line 48). Paragon's `Card` turns that into the `clickable` class (pointer cursor, raised shadow on hover and focus) and `tabIndex={isClickable ? 0 : -1}`.
+
+The body says "a pathway card renders as a non-clickable div instead of a broken link"; the `div` half is true and the non-clickable half is not. `CourseCard` has the same `as`/`isClickable` pair on master, but its role always resolves, so the pair never disagreed before.
+
+The body names #173 as where the route lands. #173 is closed (draft, navinkarkera); the open draft with that title is #181. So merged alone, this PR renders pathway rows on the home page that lead nowhere until a draft outside this stack lands. Fix size if only the mismatch is addressed: one expression, `isClickable={!isLoading && !!pathwayDetailUrl}`.
+
+### 2. Do the tests cover the state the app is in at this head?
+
+Status: open
+Rests on: `src/generic/pathway-card/PathwayCard.test.tsx`, `src/home/HomePage.test.tsx`, `src/slots/HomePathwayCardSlot/index.test.tsx` at c35f8bfd52
+
+No. All from this change.
+
+- `PathwayCard.test.tsx` lines 10-16 and `HomePage.test.tsx` lines 22-26 mock `resolveRouteByRole` to return `/catalog/pathways/<id>` for the pathway role. `HomePage.test.tsx` then asserts `getAllByRole('link')` has one entry per result, pathways included, and that each pathway `href` is that URL. No route in the app produces it (entry 1).
+- The one test for the `div` branch passes `pathwayId={undefined}`. The branch the app takes today, a pathway id with a role that resolves to `null`, has no test, and nothing asserts on `isClickable` or `tabindex` for it.
+- `does not render a badge when no category label is provided` asserts `queryByText('Bootcamp')` is absent in a render that never passes "Bootcamp"; it passes whether or not a badge renders. The loading test ends with the same assertion.
+
+### 3. What does `cards.scss` add that Paragon does not already have?
+
+Status: open
+Rests on: `src/generic/cards.scss`, `src/style.scss`, `src/generic/course-card/index.tsx`, `src/generic/pathway-card/index.tsx` at c35f8bfd52; `@openedx/paragon` 23.23.0 `styles/scss/core/_utilities.scss` lines 24-32, `styles/css/core/variables.css` line 340, `styles/css/themes/light/variables.css` lines 705-708 and 984, `src/Card/CardImageCap.jsx`
+
+Only the badge's position over the image. The rest restates Paragon. New in this change: `src/generic/cards.scss` (16 lines, three classes) and a `:root` block in `src/style.scss` declaring `--catalog-course-badge-background-color` and `--catalog-course-badge-color`.
+
+- `.catalog-card-org` is `font-size: 11px; font-weight: 400; color: var(--pgn-color-gray-700)`. Paragon's `.micro` utility is `font-size: 0.688rem` (11.008px) with `font-weight: normal`, and `text-gray-700` is the colour.
+- `.course-card-badge` reads the two new variables. `--catalog-course-badge-background-color` is `var(--pgn-color-light-500)`, and `--pgn-color-light-500` is `var(--pgn-color-light-base)`, which is also `--pgn-color-badge-bg-light`: the background `<Badge variant="light">` already has. The text is the literal `black`; the light variant's is `--pgn-color-badge-text-light` (`#454545`). On master the org was a `<Badge variant="light">`, so the variant was in use on this card.
+- `.catalog-card-badge` is `top: 1rem; inset-inline-start: 1rem; font-weight: 400` on a `position-absolute` `Badge` rendered as a sibling of `Card.ImageCap`. `font-weight-normal` covers the weight. The offsets have no utility, and `Card.ImageCap` takes no children (it has `logoSrc` only), so a badge over the image cap is a real gap in Paragon.
+
+History: on #169 ChrisChV asked on `src/style.scss` "Why does the course badge have custom tokens, while the pathway badge doesn't (the default colors)?" (2026-10-14) and rpenido answered by adding pathway tokens too. Those went again when the pathway colours moved to the backend (commit c35f8bf here); the course pair stayed. Issue #152 says "Course badge has fixed color as seen in the design".
+
+Not part of this entry: the inline `style` carrying `categoryBackgroundColor` and `categoryTextColor` on the pathway badge (entry 10).
+
+### 4. What changes for a site that has no pathways?
+
+Status: open
+Rests on: `src/generic/course-card/index.tsx`, `src/home/components/courses-list/messages.ts`, `src/home/components/courses-list/CoursesList.tsx` at c35f8bfd52; the PR body; #169 body and kdmccormick's review of 2026-10-27; issue #152
+
+Every course card, on the home page and the catalog page (`CourseCard` is shared), and the home list's empty state.
+
+- A `Course` badge over the image, always. In #169 `ENABLE_PATHWAY_PILOT_UI` gated it ("verify that course cards no longer show the `Course` badge" with the flag off). kdmccormick asked for the flag to go so the app would "gracefully degrade to 'no pathways'"; this PR removes the flag and leaves the badge on for everyone. Issue #152 does say "add badges to all cards", so it matches the design; what nobody has written down is whether a site with only courses should label each card "Course".
+- The org moves from a light `Badge` under the course number to small grey text above the title, inside the `Card.Header` title; the course number becomes the whole subtitle.
+- The card's `course-card` and `course-card-desktop` classes are removed. No stylesheet in `src` targets them at a734c56e18, so nothing in the app changes, but a theme could have. The body does not mention it.
+- The empty state changes from "No courses available" to "No items available", with new message ids (`category.catalog.alert.no-items-available`, `...-message`) replacing the old. The text changed, so new ids are right; the old translations are dropped.
+
+The body lists the badge, the header and the empty state. It has no screenshot, before or after; #169's body has two, taken before the split.
+
+### 5. Is the `CoursesList` rename that was deferred to this PR here?
+
+Status: open
+Rests on: `src/home/components/courses-list/CoursesList.tsx`, `src/slots/HomeCoursesListSlot/` at c35f8bfd52 (neither file renamed, the slot directory not in the diff); the #174 review's entry 4 and Brian's review body there (https://github.com/openedx/frontend-app-catalog/pull/174#pullrequestreview-5803908229)
+
+No. On #174 rpenido kept `CoursesList` because it rendered course cards only and offered `CatalogList` in #176 "if you think it is worth the churn". Brian's posted answer (2026-11-06): "Great call on `CoursesList`! I 100% agree waiting for #176 makes sense there." The ledger there adds that `HomeCoursesListSlot` goes with it, as a new identifier wrapping the old.
+
+At this head `CoursesList` renders pathway cards, and the component, its directory `courses-list`, its locals (`maxCourses`, `isCoursesLoading`, `isCoursesError`), `data-testid="courses-list"` and the slot `homeCoursesList.v1` keep their names. The body's line is "The home course list dispatches mixed results to the course or pathway card slot" and does not mention the rename. Whether the `HomeCoursesListSlot` half was ever said to rpenido on GitHub was not checked.
+
+### 6. Is `homePathwayCard.v1`'s contract what it should be?
+
+Status: open
+Rests on: `src/slots/HomePathwayCardSlot/index.tsx`, `src/generic/pathway-card/{index.tsx,types.ts}`, `src/slots/README.md`, `src/index.ts` at c35f8bfd52; `src/slots/HomeCourseCardSlot/` for the sibling shape; ADR 0003 "Category registry" and "Payloads"
+
+Fine on the rules: a new `v1` id with no `idAliases`, rendered once per pathway row with the card as default content, props type exported from `src/index.ts`, same flattened shape as `HomeCourseCardSlot`. Three things to look at:
+
+- `category` is a slot prop and a `PathwayCardProps` member that `PathwayCard` never reads; only `categoryLabel` and the colour pair are used. It may be wanted for a widget to match on the slug; nothing says so.
+- `HomePathwayCardSlotProps` and `PathwayCardProps` are the same twelve optional fields declared twice. `HomeCourseCardSlotProps` and `CourseCardProps` are duplicated the same way on master.
+- All four category props are optional and the card guards `(categoryLabel || '').trim()`, while `PathwayData` and the ADR make them required. The #175 review's entry 10 noted that with the fields required the card's empty-label branch "has nothing to guard".
+- `src/slots/README.md` gains a link to `./HomePathwayCardSlot/`, and that directory has `index.tsx` and `index.test.tsx` only. `HomeCourseCardSlot` has a `README.md` and `images/`. The draft #178 ("docs: document pathway card slots") presumably carries it; not read.
+
+### 7. `src/generic/course-image`: what is new behaviour, and what has no reader?
+
+Status: open
+Rests on: `src/generic/course-image/index.ts` and its test, `src/generic/course-card/utils.ts`, `src/course-about/course-intro/course-media/CourseMedia.tsx`, `src/slots/CourseAboutCourseImageSlot/index.tsx` at c35f8bfd52
+
+- `onImageLoadError` (lines 41-47) is exported and has no importer outside its own test. The body says the helper is "taken from #173 so that PR can rebase on top of this stack with minimal conflicts"; #173 is closed. Same shape as `PathwayCardProps` on #175 (comment 5 there: wait until something uses it).
+- `resolveImageUrl` is not `getFullImageUrl` renamed. Two changes for `CourseCard`: an absolute `http(s)` URL is returned as is (master prefixed `lmsBaseUrl` to everything), and a missing path returns the placeholder where master returned `''`. Both look like improvements; the body describes the module as "replacing `getFullImageUrl`".
+- The module is named `course-image` and its first non-course reader is `PathwayCard`; `IMAGE_PLACEHOLDER` is `no-course-image.svg`. Brian's principle on #174: things that are not course-specific do not get course names.
+- The two existing copies of this logic are untouched: `CourseMedia.tsx` line 17 builds the URL by hand and `CourseAboutCourseImageSlot` line 23 sets the placeholder in its own `onError`. Pre-existing, not this PR's to fix; it is where `onImageLoadError` would have a reader.
+
+### 8. Do course-only tests change because of the pathway rows?
+
+Status: open
+Rests on: `src/__mocks__/catalogSearch.ts`, `src/catalog/CatalogPage.test.tsx`, `src/catalog/__tests__/utils.test.ts` at c35f8bfd52; #175 comment 3 (https://github.com/openedx/frontend-app-catalog/pull/175#discussion_r4496568957)
+
+Yes. `mockPathwayResults` is added beside `mockCourseResults` as that comment described, and then both go into the shared `mockCatalogSearchResponse` (`results`, `total`, the `language` and `org` facet counts). Three `Showing 1 - 3` assertions in `CatalogPage.test.tsx` become `1 - 5` and three facet counts in `catalog/__tests__/utils.test.ts` change, in files this PR otherwise has no reason to touch. The comment on #175 said "the tests that only care about courses don't have to change". Small; a separate mixed response would avoid it.
+
+### 9. Small things, held for a quality pass
+
+Status: parked
+Rests on: the files named in each bullet at c35f8bfd52
+
+All from this change.
+
+- `generic.pathway-card.start-date` ("Starts: {startDate}") duplicates `generic.course-card.start-date`, and `PathwayCard` imports `getStartDateDisplay` from `../course-card/utils`.
+- The pathway count message is "{count} Courses" and the prop is `itemCount` (ADR: `item_count`). Whether a pathway item is always a course was not checked.
+- `CourseCard` hides its badge while loading; `PathwayCard` does not.
+- The Paragon-issue TODO comment on `d-flex` is copied into `PathwayCard`.
+- `PathwayCard` mixes `FormattedMessage` and `intl.formatMessage`.
+- `PathwayCard.test.tsx`: `document.querySelectorAll('.react-loading-skeleton')`, and one test asserting both the singular label and the link.
+- `HomePage.test.tsx`: `renders course cards with correct links` now covers pathway links too.
+- The doc comments in `course-image/index.ts` are long for what they explain; the one on `onImageLoadError` is hard to follow.
+- The body says "Review the 3 commits here" and cites #173, closed. #148, the original of this work (navinkarkera), is still open and not a draft.
+
+### 10. Checked and fine, or settled before this review
+
+Status: resolved, no comment
+Rests on: the diff at c35f8bfd52; the #175 review's entries 8, 9 and 10; the #174 review's entry 13
+
+- The pathway badge takes `categoryBackgroundColor` and `categoryTextColor` through an inline `style`. Decided (Brian, 2026-11-23, on openedx/frontend-app-learner-dashboard#879): a colour the operator configures on the backend and the app applies inline is a "who controls it" matter, not a theme-author cost. The contrast question stays on that PR (Brian, 2026-11-16, #174 entry 13). Not raised here.
+- The colour pair being required: settled on #174 (entry 13). Not raised here.
+- `CoursesList` fills the `pathway` case of the `switch` #175 asked for; `course` and `default` still render the course card.
+- `PathwayCardProps` arrives here with its first reader, as #175 comment 5 asked.
+- The slot is new, has no `idAliases`, and its props type is exported.
+- CI at the head: test, commitlint, version-check and both codecov checks pass.
