@@ -12,7 +12,7 @@ Not landed. GitHub reports the PR as CONFLICTING against master (f96913a): opene
 
 What the PR does: `fetchCourseListSearch` (`src/data/course-list-search/api.ts`) reads `getAppConfig(appId).ENABLE_COURSE_SORTING_BY_START_DATE` itself and sends `enable_course_sorting_by_start_date=true` only when the config is `true` and `searchString` is empty. The `enableCourseSortingByStartDate` parameter is removed from `useCourseListSearch`, `CourseListSearchParams` and `CoursesList.tsx`. On master the catalog page always sent `false`; the home page sent the config value.
 
-Left out of the approval: entry 1 (the hook tests pass only because of describe order) was not raised and is still open in the ledger; entry 5 (small things) stays parked. Entries 2, 7 and 8 are settled by the approval.
+Left out of the approval: entry 1 (the hook tests pass only because of describe order), now drafted as a comment in `review-183-comments.md` and not yet posted; entry 5 (small things) stays parked. Entries 2, 7 and 8 are settled by the approval.
 
 Run locally at 5b86e4350d: `npm run lint` passes; `npm run test -- src/data/course-list-search` passes (43 tests). Not run by this review: the app in a browser against a platform with mixed start dates.
 
@@ -31,7 +31,7 @@ One entry per question, newest last: `### N. <question>`, a `Status:` line, a `R
 ### 1. Do the `useCourseListSearch` tests still stand on their own?
 
 Status: open
-Not raised: Brian's approval of 2026-12-01 went up without it. Whether that was a choice has not been said.
+Brian's approval of 2026-12-01 went up without it; he then asked for it as a comment that says it is by Claude, with a proposed fix. Draft: `review-183-comments.md` comment 1. The fix (return value set in a `beforeEach` at the top-level describe) was applied in the code worktree and reverted: the hook describe alone gives 10 passed, the whole file 33 passed, lint passes.
 Rests on: `src/data/course-list-search/__tests__/courseListSearch.test.tsx`, `src/data/course-list-search/api.ts` at 5b86e4350d
 
 No, and the PR introduced it. The file now mocks `getAppConfig` as a bare `jest.fn()` for the whole module (new line 15), and `mockedGetAppConfig.mockReturnValue({ ENABLE_COURSE_SORTING_BY_START_DATE: true })` is set only in the `beforeEach` of `describe('fetchCourseListSearch')` (new lines 26-30). `describe('useCourseListSearch')` has its own `beforeEach` that calls `jest.clearAllMocks()`, which keeps mock implementations, so its tests pass only because the first describe ran before them and left the return value behind.
