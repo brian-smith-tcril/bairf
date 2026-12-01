@@ -18,6 +18,8 @@ Carried from the #175 review. The order is settled (Brian, 2026-11-17, #175's en
 
 2026-12-01 17:48 UTC: landed. rpenido rebased the branch onto `master` (adb7edf4e2) at 17:44 UTC, head a6a06c948c: one commit, two files, and `git range-diff e5407d9fd3~1..e5407d9fd3 a6a06c948c~1..a6a06c948c` reports it as `=`, the commit Brian approved. Brian squash-merged it as a734c56e18 (tree equal to the head's tree); it is in release 1.0.0-alpha.7 (the semantic-release bot's comment, 17:49 UTC). No comment or review after the approval. Entry 2 was never needed (the fix was not run by Brian or here) and entry 3 stays as decided: nothing raised. A backport to `release/ulmo` or `release/verawood` was not discussed after the approval and nothing is planned here. Brian's word to close this effort: 2026-12-01.
 
+Closed 2026-12-01: merged.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
