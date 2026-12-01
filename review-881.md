@@ -6,7 +6,13 @@ The record of this review. The state is rewritten, never appended; the passes ta
 
 ## State
 
-(current read of the PR)
+PR 4 of the four split out of openedx/frontend-app-learner-dashboard#875 (ChrisChV, open-craft fork) on 2026-10-28, and the top of the stack #879 → #880 → #881; #878 is separate. The body: "Only the last commit belongs to this PR", with a compare link `chris/course-card-pathways...chris/unenroll-pathways-warning`. Three commits: 4c24ac9131 (#879 as first opened), 37c79a2d7f (#880 as first opened), and its own, 8241af6b58, `feat: mention the pathway categories of the course in the unenroll modal` (5 files, +87/-15, all under `src/containers/UnenrollConfirmModal/` but one line pair in `src/data/services/lms/__mocks__/pathways.ts`). As a fork PR against `master` its diff on GitHub is the whole stack (52 files, +1793/-21).
+
+2026-12-01, effort opened at Brian's word, right after his comment (entry 1). Head 8241af6b58, unchanged since 2026-10-28; base `master` at 162fad7fde; six checks pass, merge state behind, mergeable; review requested from kdmccormick and brian-smith-tcril, no review from anyone. The branch is out of step with both PRs under it (entry 2): it has neither #879's current head d8e42cf31e nor #880's 66397839b5.
+
+What its own commit does (read from `git show 8241af6b58`, not run, suite not run, no code-quality pass; Brian has not said he read the code). In `ConfirmPane.jsx`: the header message `confirmHeader` ("Confirm Unenrollment") is removed and replaced for every course by `confirmHeaderWithCourse`, "Unenroll from {courseTitle}?"; when `useCoursePathways(cardId)` returns pathways with a `categoryLabelPlural`, the body is the new `confirmTextWithPathways` with the de-duplicated plural labels joined by `formatList(..., { type: 'conjunction' })`, otherwise the existing `confirmText`. The mock gains a seventh course with one pathway of each category.
+
+Open: the answer to Brian's comment (entry 1). Nothing else has been looked at.
 
 ## Passes
 
@@ -14,8 +20,36 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
-| 2026-12-01 | 162fad7fde | 8241af6b58 | | |
+| 2026-12-01 | 162fad7fde | 8241af6b58 | effort opened; the PR body and comments, the unenroll-modal discussion on #875, and `git show 8241af6b58` read once for what it changes; no line-by-line pass, not run, suite not run | none from a pass; Brian's comment on the wording, posted before the effort opened: https://github.com/openedx/frontend-app-learner-dashboard/pull/881#issuecomment-7318895583 |
 
 ## Ledger
 
 One entry per question, newest last: `### N. <question>`, a `Status:` line, a `Rests on:` line, then what was found, why no comment was needed, or what was posted. Status is one of: open; resolved, no comment; posted <thread url>; parked; stale. "Rests on" names the files and the head SHA the answer was reached at; a pass marks an entry stale when those files changed since.
+
+### 1. Does the modal's wording match the design, and is it product-approved?
+
+Status: posted https://github.com/openedx/frontend-app-learner-dashboard/pull/881#issuecomment-7318895583 (Brian, 2026-12-01 17:11 UTC, his own words, before this effort opened); waiting on an answer
+Rests on: src/containers/UnenrollConfirmModal/components/messages.js at 8241af6b58; the PR body; the #875 comments of 2026-10-07 to 2026-11-09
+
+Brian's comment: "The text here doesn't match what is shown in Figma. Does the wording in this PR have product approval?" The Figma file was not read here.
+
+Where the PR's wording comes from, on the public record (#875, read 2026-12-01 after the comment went up):
+
+- 2026-10-08, cassiezamparini (https://github.com/openedx/frontend-app-learner-dashboard/pull/875#issuecomment-6057531807): use the Figma design but "incorporate the new text", naming each pathway and its category.
+- 2026-10-08, ChrisChV: naming N pathways in the modal is a problem when a course is in many.
+- 2026-10-12, cassiezamparini (https://github.com/openedx/frontend-app-learner-dashboard/pull/875#issuecomment-6120996849): a counted version, "This course is part of 1 bootcamp and 1 tutorial. ..."
+- 2026-10-13, ChrisChV: counted category names need per-category plural forms entered by admins; proposes "This course is part of 2 learning experiences".
+- 2026-10-13, cassiezamparini (https://github.com/openedx/frontend-app-learner-dashboard/pull/875#issuecomment-6142628448, the comment this PR's body links as "Ref"): keep the category names, drop the count, reuse the plural label: "Unenroll from Python for Data Science? / This course is part of bootcamps and tutorials you’re enrolled in. You’ll lose access to the course until you enroll again. Re-enrolling may put you in a different session, and your progress might not carry over." "Would the above be workable for the pilot?"
+- 2026-10-13, rpenido: the decision log says no translations for the pilot, but a `title_plural` field. ChrisChV: "I will implement it this way."
+- 2026-11-06, itsjeyd asks whether #878 to #881 can be considered approved from a product perspective; 2026-11-09, cassiezamparini: "Leaving this to @ChrisChV to answer :)". No answer after that on #875.
+
+`confirmTextWithPathways` is that 2026-10-13 text word for word, with `{categories}` where it has "bootcamps and tutorials". Two differences from the quoted text, both in how it renders and neither in the message: the course title in the header is italic and in curly quotes (`courseTitle` in `ConfirmPane.jsx`, as on master's body text), and the category labels come out as stored (the mock has "Bootcamps", "Tutorials", "Certificates", capitalised).
+
+So the wording is cassiezamparini's own proposal from the #875 thread, not the Figma text; whether Figma was updated to it, and whether that proposal counts as product approval, are what Brian's comment asks and are his to judge from the answer. The explicit product-approval question for the four PRs (itsjeyd, 2026-11-06) is unanswered.
+
+### 2. Where does this branch sit on the PRs under it?
+
+Status: open: a fact for when the PRs under it move; nothing drafted
+Rests on: the commit lists of #879, #880 and #881 on 2026-12-01
+
+#881's commits are 4c24ac9131, 37c79a2d7f, 8241af6b58. #879's head is d8e42cf31e (`git merge-base --is-ancestor d8e42cf31e 8241af6b58` fails), so none of #879's review changes since it was opened are in this branch. #880's commits are 4c24ac9131, 37c79a2d7f, 66397839b5 (2026-11-19, `fix: place the "+N" pathways trigger right after the last visible label`), so #880's newest commit is not in this branch either, and #880 itself is not on #879's current head. The body's compare link is branch against branch, so it shows this PR's commit plus the reverse of whatever #880 has gained. A review of this PR alone is `git show 8241af6b58` until the branch is rebased.
