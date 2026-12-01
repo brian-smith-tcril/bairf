@@ -26,7 +26,7 @@ One entry per question, newest last: `### N. <question>`, a `Status:` line, a `R
 
 ### 1. Does e5407d9fd3 fix the bug, and does its test pin it?
 
-Status: open, Brian's read pending; nothing to ask for on Claude's read (2026-12-01)
+Status: resolved, no comment (Brian, 2026-12-01): he read the fix and it looks good to him, and he is ready to approve. Before that: nothing to ask for on Claude's read the same day
 Rests on: `git show e5407d9fd3`; src/data/catalog-search/api.ts, src/catalog/utils.ts and src/data/catalog-search/types.ts at e5407d9fd3; `@openedx/frontend-base` `dist/runtime/utils.js` (`modifyObjectKeys`, `camelCaseObject`) in the #175 worktree's `node_modules`
 
 The change is one line in `normalizeCatalogSearchResponse`: `terms: facet.terms` after `...camelCaseObject(facet)` (`api.ts` line 37), so each facet's `terms` map is the backend's own object and its keys are no longer passed through lodash `camelCase`; the doc comment above the function is reworded to name `terms` beside `labels`. `transformAggregationsToFilterChoices` (`src/catalog/utils.ts` lines 36-46) is unchanged and uses each term key as the filter `value`, which is what goes back to the backend. `camelCaseObject` is `modifyObjectKeys(object, camelCase)` and recurses into every object value, so before this commit the keys under `terms` were rewritten; that is the bug the body describes.
@@ -49,7 +49,7 @@ Also changed by the fix, not in the body: the filter choice labels. `transformAg
 Status: parked, Brian's call, none drafted
 Rests on: `git show e5407d9fd3`; the fixtures in src/__mocks__/catalogSearch.ts and src/catalog/__tests__/utils.test.ts at e5407d9fd3
 
-- The test's two keys are both hyphenated slugs; none is the mixed-case org shape (`HarvardX`, `MITx`), which entry 2 shows is altered too and is the common shape of a real org.
+- The test's two keys are both hyphenated slugs; none is the mixed-case org shape (`HarvardX`, `MITx`), which entry 2 shows is altered too and is the common shape of a real org. Decided (Brian, 2026-12-01): the test is fine as it is, with no real need to make it more robust; not asked, and not raised again.
 - `terms: facet.terms` is unconditional where the `labels` line beside it is conditional, so a facet the backend sends without `terms` gets an own `terms: undefined`; `Aggregations` types `terms` as required and the one reader does `aggValue.terms || {}`.
 - Backports: `release/ulmo` and `release/verawood` carry the bug in a different file on `@edx/frontend-platform` (#175's entry 12, 2026-11-17, not re-checked). Not this PR's to do; whether anyone is asked is Brian's.
 
