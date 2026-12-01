@@ -16,6 +16,8 @@ Carried from the #175 review. The order is settled (Brian, 2026-11-17, #175's en
 
 2026-12-01 17:39 UTC: #175 landed, squash-merged by Brian as adb7edf4e2 on `master`. Just before it (17:38 UTC) this branch was force-pushed from e5407d9fd3 to fdff8fab36: the same fix commit (range-diff `=`) on top of #175's last head a412eb4efd, which added the four README lines rpenido took from Brian's suggestions. Because #175 went in as a squash, this branch does not contain `master`'s tip: GitHub read at about 17:50 UTC is 42 files changed, merge state dirty, mergeable conflicting, review decision still approved. It needs a rebase onto `master` (adb7edf4e2), after which its diff is the one commit, two files. Then the merge, which is Brian's. The effort closes when this lands.
 
+2026-12-01 17:48 UTC: landed. rpenido rebased the branch onto `master` (adb7edf4e2) at 17:44 UTC, head a6a06c948c: one commit, two files, and `git range-diff e5407d9fd3~1..e5407d9fd3 a6a06c948c~1..a6a06c948c` reports it as `=`, the commit Brian approved. Brian squash-merged it as a734c56e18 (tree equal to the head's tree); it is in release 1.0.0-alpha.7 (the semantic-release bot's comment, 17:49 UTC). No comment or review after the approval. Entry 2 was never needed (the fix was not run by Brian or here) and entry 3 stays as decided: nothing raised. A backport to `release/ulmo` or `release/verawood` was not discussed after the approval and nothing is planned here. Brian's word to close this effort: 2026-12-01.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
@@ -24,6 +26,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 |------|------|------|-------|---------|
 | 2026-12-01 | 56bc146b91 | e5407d9fd3 | the PR's own commit, `git diff c3126bf2ce..e5407d9fd3` (two files), line by line; `api.ts` and `catalog/utils.ts` at the head, the `Aggregations` type, every `terms:` fixture in `src`; frontend-base's `camelCaseObject` and a run of lodash 4.18.1's `camelCase` over nineteen facet values (from the #175 worktree's `node_modules`); the PR body and comments; #175's entries 2 and 12; not run, suite not run; Brian's own read of the fix the same day | approve, by Brian: https://github.com/openedx/frontend-app-catalog/pull/185#pullrequestreview-6134890663 ("LGTM! I'll merge this once #175 lands!"), no comments |
 | 2026-12-01 | adb7edf4e2 | fdff8fab36 | the branch moved onto #175's last head a412eb4efd; `git range-diff e5407d9fd3~1..e5407d9fd3 fdff8fab36~1..fdff8fab36` reports the PR's own commit as `=` (unchanged); nothing else read, not run | none; Brian's approval of e5407d9fd3 still shows as the review decision |
+| 2026-12-01 | adb7edf4e2 | a6a06c948c | the rebase onto `master`: range-diff against the approved e5407d9fd3 reports `=`; read after the merge | none; merged by Brian at 17:48 UTC as a734c56e18 (squash) |
 
 ## Ledger
 
@@ -40,7 +43,7 @@ The test, "should preserve kebab-case aggregation term keys", posts through the 
 
 ### 2. Which facet values does master get wrong, and what does a manual test need?
 
-Status: open: for Brian if he runs it; nothing drafted
+Status: resolved, no comment: the PR landed on 2026-12-01 without a manual run by Brian or here. Before that: open, for Brian if he runs it; nothing drafted
 Rests on: `node -e` with `lodash/camelCase` 4.18.1 from the #175 worktree's `node_modules` (2026-12-01); src/catalog/utils.ts at e5407d9fd3; the PR body's testing instructions
 
 Run, not reasoned (#175's entry 2 had this from lodash's documented cases only). Altered by `camelCase`: `OpenedX` to `openedX`, `MITx` to `miTx`, `HarvardX` to `harvardX`, `open-edx` to `openEdx`, `professional-certificate` to `professionalCertificate`, `zh_HANS` to `zhHans`, `zh-cn` to `zhCn`, `es-419` to `es419`, `pt-br` to `ptBr`, `no-id-professional` to `noIdProfessional`, `Bootcamp` to `bootcamp`. Unchanged: `edX`, `en`, `es`, `audit`, `verified`, `honor`, `credit`, `professional`. So on master it is not only slugs with a hyphen: any org with a capital after the first letter, any language code with a region or script, and the `no-id-professional` mode are sent back altered.
