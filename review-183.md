@@ -6,17 +6,15 @@ The record of this review. The state is rewritten, never appended; the passes ta
 
 ## State
 
-First pass done at head 5b86e4350d, 2026-12-01. Nothing posted, no comments drafted.
+Brian approved at head 5b86e4350d on 2026-12-01: https://github.com/openedx/frontend-app-catalog/pull/183#pullrequestreview-6138144822. The review has a body and no inline comments. Body: "At first it wasn't clear why the refactor moving everything to `api.ts` was happening, but considering [ADR 0003 lines 68-69 at f96913a] it feels like that'll make for a cleaner move to the new API! LGTM!" With rpenido's approval of 2026-11-05 the PR's review decision is APPROVED.
 
-What the PR does: `fetchCourseListSearch` (`src/data/course-list-search/api.ts`) now reads `getAppConfig(appId).ENABLE_COURSE_SORTING_BY_START_DATE` itself and sends `enable_course_sorting_by_start_date=true` only when the config is `true` and `searchString` is empty. The `enableCourseSortingByStartDate` parameter is removed from `useCourseListSearch`, `CourseListSearchParams` and the one call site that passed it (`CoursesList.tsx`). On master, `CatalogPage.tsx` calls `useCourseListSearch({ searchString: searchQuery })` without the parameter, so the catalog page always sent `false`; the home page sent the config value.
+Not landed. GitHub reports the PR as CONFLICTING against master (f96913a): openedx/frontend-app-catalog#174 renamed `src/data/course-list-search` to `src/data/catalog-search`, and #175 and #185 changed that directory since the PR's base, so the author has to rebase before it can merge. A rebase moves the head past the approved SHA; `bin/review sync` then, and the pass is the range-diff.
 
-Where it stands on GitHub: rpenido requested changes on 2026-11-04 (the first commit computed the value in `CatalogPage.tsx` and `useState` froze it), the author took rpenido's preferred refactor in 5b86e43, rpenido approved on 2026-11-05 with "tested using the instructions from the PR". CI is green. The author asked Brian on 2026-11-30 when he might look.
+What the PR does: `fetchCourseListSearch` (`src/data/course-list-search/api.ts`) reads `getAppConfig(appId).ENABLE_COURSE_SORTING_BY_START_DATE` itself and sends `enable_course_sorting_by_start_date=true` only when the config is `true` and `searchString` is empty. The `enableCourseSortingByStartDate` parameter is removed from `useCourseListSearch`, `CourseListSearchParams` and `CoursesList.tsx`. On master the catalog page always sent `false`; the home page sent the config value.
 
-Against master (f96913a, 2026-12-01): GitHub reports the PR as CONFLICTING. openedx/frontend-app-catalog#174 (merged 2026-11-16) renamed `src/data/course-list-search` to `src/data/catalog-search`, so every file the PR touches there has moved. The same PR added `docs/decisions/0003-use-a-generic-catalog-search-endpoint.rst` (status Proposed), which says the replacement endpoint ignores `enable_course_sorting_by_start_date` and the frontend removes it (entry 7).
+Left out of the approval: entry 1 (the hook tests pass only because of describe order) was not raised and is still open in the ledger; entry 5 (small things) stays parked. Entries 2, 7 and 8 are settled by the approval.
 
-Read of it: the change is correct and small. One finding introduced by the PR (entry 1: the hook tests now pass only because of describe order). Two questions that are Brian's call: entry 2 (with `ENABLE_COURSE_DISCOVERY` on, legacy never sorted the courses page by start date, and master matches that) and entry 7 (ADR 0003 plans to remove the flag this PR extends). Nothing in the history states why master sorts only the home page (entry 6). The rest is small (entry 5).
-
-Run locally at this head: `npm run lint` passes; `npm run test -- src/data/course-list-search` passes (43 tests). Not run: the app in a browser against a platform with mixed start dates; that rests on rpenido's approval checklist only.
+Run locally at 5b86e4350d: `npm run lint` passes; `npm run test -- src/data/course-list-search` passes (43 tests). Not run by this review: the app in a browser against a platform with mixed start dates.
 
 ## Passes
 
@@ -24,7 +22,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
-| 2026-12-01 | 586f5f6d7f | 5b86e4350d | whole diff, PR body, all comments and the one review thread | none yet; ledger entries 1 and 2 open |
+| 2026-12-01 | 586f5f6d7f | 5b86e4350d | whole diff, PR body, all comments and the one review thread; history of the sort flag; master and ADR 0003 | approve (Brian, pullrequestreview-6138144822); entry 1 not raised |
 
 ## Ledger
 
@@ -33,6 +31,7 @@ One entry per question, newest last: `### N. <question>`, a `Status:` line, a `R
 ### 1. Do the `useCourseListSearch` tests still stand on their own?
 
 Status: open
+Not raised: Brian's approval of 2026-12-01 went up without it. Whether that was a choice has not been said.
 Rests on: `src/data/course-list-search/__tests__/courseListSearch.test.tsx`, `src/data/course-list-search/api.ts` at 5b86e4350d
 
 No, and the PR introduced it. The file now mocks `getAppConfig` as a bare `jest.fn()` for the whole module (new line 15), and `mockedGetAppConfig.mockReturnValue({ ENABLE_COURSE_SORTING_BY_START_DATE: true })` is set only in the `beforeEach` of `describe('fetchCourseListSearch')` (new lines 26-30). `describe('useCourseListSearch')` has its own `beforeEach` that calls `jest.clearAllMocks()`, which keeps mock implementations, so its tests pass only because the first describe ran before them and left the return value behind.
@@ -43,7 +42,8 @@ On master the hook tests do not touch `getAppConfig` (api.ts has no call to it),
 
 ### 2. Is sorting the catalog page by start date what legacy did?
 
-Status: open (Brian's call whether to raise)
+Status: resolved, no comment
+Decided: Brian approved on 2026-12-01 without raising the legacy difference.
 Rests on: `src/data/course-list-search/api.ts` at 5b86e4350d; openedx/openedx-platform `lms/djangoapps/courseware/views/views.py` and `lms/static/js/discovery/models/search_state.js`, openedx/edx-search `src/search/views.py` and `src/search/api.py`, default branches read 2026-12-01
 
 Depends on `ENABLE_COURSE_DISCOVERY`.
@@ -99,7 +99,8 @@ So no PR, commit message or comment says "the catalog page is deliberately not s
 
 ### 7. Does ADR 0003 on master make this change short-lived?
 
-Status: open (Brian's call)
+Status: resolved, no comment
+Decided: Brian approved on 2026-12-01 and cited the ADR's lines 68-69 in the review body as the reason the refactor makes sense, not as a reason to hold the PR.
 Rests on: openedx/frontend-app-catalog master at f96913a, `docs/decisions/0003-use-a-generic-catalog-search-endpoint.rst`, `src/data/catalog-search/urls.ts`
 
 The ADR arrived with openedx/frontend-app-catalog#174 (rpenido, merged 2026-11-16, after rpenido's approval of this PR on 2026-11-05). Status: Proposed, with a section "Unresolved backend assumptions (keep ADR Proposed)". It replaces `/search/unstable/v0/course_list_search/` with `/search/v1/catalog_search/` and says:
@@ -116,6 +117,7 @@ The rebase itself is a path change: the PR's edits to `src/data/course-list-sear
 ### 8. Why is the change in `api.ts` and not in `CatalogPage.tsx`?
 
 Status: resolved, no comment
+Decided: Brian's review body of 2026-12-01 states his reading publicly, that moving everything to `api.ts` "will make for a cleaner move to the new API" given ADR 0003.
 Rests on: commits cb9c456 and 5b86e43 of the PR, review thread https://github.com/openedx/frontend-app-catalog/pull/183#discussion_r4469544984, commits of openedx/frontend-app-catalog#174
 
 The first commit (cb9c456) did change only `CatalogPage.tsx`: it passed `enableCourseSortingByStartDate: !searchQuery ? getAppConfig(appId).ENABLE_COURSE_SORTING_BY_START_DATE === true : false` to `useCourseListSearch`. That did not work, because the value depends on the search query and the hook keeps the parameter in `useState` (read once on mount) and `fetchData` copies `prevParams.enableCourseSortingByStartDate` (from 0413582), so typing or clearing a query never changed what was sent. rpenido's thread reports this and offers two fixes: keep the parameter, pass the config unchanged, and apply `!searchString` in `fetchCourseListSearch`; or ("which I prefer") drop the parameter everywhere and read the config in `fetchCourseListSearch`. The author took the second in 5b86e43.
