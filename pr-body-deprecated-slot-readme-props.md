@@ -1,8 +1,6 @@
 ## Summary
 
-Follow-up to #175. The pages documenting the deprecated `courseCatalogDataTable.v1` and `courseCatalogDataTableCardView.v1` slot ids list `displayData` as a `CatalogSearchResponse`. Those ids are passed a course-only `CourseListSearchResponse` (`CatalogDataTableSlot/index.tsx` and `CatalogDataTableCardViewSlot/index.tsx`), so the Slot Props line in each page now says that. **Documentation only.**
-
-These are the two suggestions from the #175 review that were not applied before it merged: https://github.com/openedx/frontend-app-catalog/pull/175#discussion_r4755684692 and https://github.com/openedx/frontend-app-catalog/pull/175#discussion_r4755673082.
+I was a little quick to hit the merge button on #175. This covers a couple suggestions that hadn't made it in there before I landed it.
 
 ## What changed
 
