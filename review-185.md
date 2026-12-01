@@ -21,6 +21,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
 | 2026-12-01 | 56bc146b91 | e5407d9fd3 | the PR's own commit, `git diff c3126bf2ce..e5407d9fd3` (two files), line by line; `api.ts` and `catalog/utils.ts` at the head, the `Aggregations` type, every `terms:` fixture in `src`; frontend-base's `camelCaseObject` and a run of lodash 4.18.1's `camelCase` over nineteen facet values (from the #175 worktree's `node_modules`); the PR body and comments; #175's entries 2 and 12; not run, suite not run; Brian's own read of the fix the same day | approve, by Brian: https://github.com/openedx/frontend-app-catalog/pull/185#pullrequestreview-6134890663 ("LGTM! I'll merge this once #175 lands!"), no comments |
+| 2026-12-01 | 56bc146b91 | fdff8fab36 | | |
 
 ## Ledger
 
