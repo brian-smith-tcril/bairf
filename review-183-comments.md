@@ -13,7 +13,7 @@ Status: none. The one comment carries its own disclosure, at Brian's request, so
 File: `src/data/course-list-search/__tests__/courseListSearch.test.tsx`
 Lines: 24 to 30 (`describe('Course List Search Data Layer', ...` through the closing `});` of the first `beforeEach`), side RIGHT
 Ledger: entry 1
-Status: pending https://github.com/openedx/frontend-app-catalog/pull/183#discussion_r4759533269 (2026-12-01, in pending review https://github.com/openedx/frontend-app-catalog/pull/183#pullrequestreview-6138230424, comment node id `PRRC_kwDOOlAPAs8AAAABG7C21Q`)
+Status: posted https://github.com/openedx/frontend-app-catalog/pull/183#discussion_r4759533269 (2026-12-01, in review https://github.com/openedx/frontend-app-catalog/pull/183#pullrequestreview-6138230424, submitted as a comment review with no body)
 
 Diff context (`>` marks the anchor lines):
 
