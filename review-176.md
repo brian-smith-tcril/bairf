@@ -26,7 +26,7 @@ One entry per question, newest last: `### N. <question>`, a `Status:` line, a `R
 
 ### 1. What is a pathway card at this head, when no route has `pathwayDetailRole`?
 
-Status: open
+Status: pending https://github.com/openedx/frontend-app-catalog/pull/176#discussion_r4760674274 (Brian's own comment, written on GitHub in a pending review started 2026-12-01 20:40 UTC, not drafted here; anchored on `src/generic/pathway-card/index.tsx` lines 43-48; it quotes the body's "non-clickable div" and links Paragon's `clickable` class and its `cursor: pointer` and box shadow at bef2e1461c; it does not mention `tabIndex`, the tests or #173)
 Rests on: `src/generic/pathway-card/index.tsx`, `src/constants.ts`, `src/routes.tsx` at c35f8bfd52; `@openedx/frontend-base` 2.0.0-alpha.15 `dist/runtime/routing/utils.js` lines 74-81; `@openedx/paragon` 23.23.0 `src/Card/index.jsx` lines 36-43 and `src/Card/index.scss` lines 94-106
 
 A focusable `div` with hover and focus styling that does nothing when clicked or activated. Not run; this is from the source.
