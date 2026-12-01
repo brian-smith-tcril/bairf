@@ -12,13 +12,15 @@ Carried from the #175 review. The order is settled (Brian, 2026-11-17, #175's en
 
 2026-12-01, effort opened and first pass (Claude's read of e5407d9fd3; not run, suite not run; Brian has not read it). Head e5407d9fd3, sitting on #175's current head c3126bf2ce; base `master` at 56bc146b91; all six checks pass, merge state clean, Brian's review requested, no review or comment from anyone but the bot. The fix does what the body says and its test would fail without it (entry 1). Nothing found to ask for. For Brian: his own read, whether to run it (entry 2 has which facet values are affected and what is not known about the backend), the small things in entry 3, and whether a backport is wanted. When #175 merges this branch needs a rebase onto master, after which GitHub's diff is the one commit.
 
+2026-12-01 15:55 UTC: Brian approved at e5407d9fd3, https://github.com/openedx/frontend-app-catalog/pull/185#pullrequestreview-6134890663, his own words, nothing drafted here: "LGTM! I'll merge this once #175 lands!" No inline comments. He had read the fix (entry 1) and decided the test stays as it is (entry 3); it was not run locally by him or here. GitHub read after it: review decision approved, no review request open, head and checks unchanged, merge state clean. Waiting on #175: rpenido takes or leaves the README suggestions there, Brian merges it, this branch is rebased onto master, and Brian merges this. The effort closes when this lands.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
 
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
-| 2026-12-01 | 56bc146b91 | e5407d9fd3 | the PR's own commit, `git diff c3126bf2ce..e5407d9fd3` (two files), line by line; `api.ts` and `catalog/utils.ts` at the head, the `Aggregations` type, every `terms:` fixture in `src`; frontend-base's `camelCaseObject` and a run of lodash 4.18.1's `camelCase` over nineteen facet values (from the #175 worktree's `node_modules`); the PR body and comments; #175's entries 2 and 12; not run, suite not run | none yet: entries 1 to 3 wait for Brian |
+| 2026-12-01 | 56bc146b91 | e5407d9fd3 | the PR's own commit, `git diff c3126bf2ce..e5407d9fd3` (two files), line by line; `api.ts` and `catalog/utils.ts` at the head, the `Aggregations` type, every `terms:` fixture in `src`; frontend-base's `camelCaseObject` and a run of lodash 4.18.1's `camelCase` over nineteen facet values (from the #175 worktree's `node_modules`); the PR body and comments; #175's entries 2 and 12; not run, suite not run; Brian's own read of the fix the same day | approve, by Brian: https://github.com/openedx/frontend-app-catalog/pull/185#pullrequestreview-6134890663 ("LGTM! I'll merge this once #175 lands!"), no comments |
 
 ## Ledger
 
