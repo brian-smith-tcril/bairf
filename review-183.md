@@ -12,7 +12,9 @@ What the PR does: `fetchCourseListSearch` (`src/data/course-list-search/api.ts`)
 
 Where it stands on GitHub: rpenido requested changes on 2026-11-04 (the first commit computed the value in `CatalogPage.tsx` and `useState` froze it), the author took rpenido's preferred refactor in 5b86e43, rpenido approved on 2026-11-05 with "tested using the instructions from the PR". CI is green. The author asked Brian on 2026-11-30 when he might look.
 
-Read of it: the change is correct and small. One finding introduced by the PR (entry 1: the hook tests now pass only because of describe order). One question that is Brian's call (entry 2: with `ENABLE_COURSE_DISCOVERY` on, legacy never sorted the courses page by start date). The rest is small (entry 5).
+Against master (f96913a, 2026-12-01): GitHub reports the PR as CONFLICTING. openedx/frontend-app-catalog#174 (merged 2026-11-16) renamed `src/data/course-list-search` to `src/data/catalog-search`, so every file the PR touches there has moved. The same PR added `docs/decisions/0003-use-a-generic-catalog-search-endpoint.rst` (status Proposed), which says the replacement endpoint ignores `enable_course_sorting_by_start_date` and the frontend removes it (entry 7).
+
+Read of it: the change is correct and small. One finding introduced by the PR (entry 1: the hook tests now pass only because of describe order). Two questions that are Brian's call: entry 2 (with `ENABLE_COURSE_DISCOVERY` on, legacy never sorted the courses page by start date, and master matches that) and entry 7 (ADR 0003 plans to remove the flag this PR extends). Nothing in the history states why master sorts only the home page (entry 6). The rest is small (entry 5).
 
 Run locally at this head: `npm run lint` passes; `npm run test -- src/data/course-list-search` passes (43 tests). Not run: the app in a browser against a platform with mixed start dates; that rests on rpenido's approval checklist only.
 
@@ -49,7 +51,7 @@ Depends on `ENABLE_COURSE_DISCOVERY`.
 - Discovery off: legacy `courses()` builds the list server-side and sorts it, `sort_by_start_date` when `ENABLE_COURSE_SORTING_BY_START_DATE` is on, `sort_by_announcement` otherwise (views.py lines 307-317). The MFE has no server-side list; `CatalogPage` always goes through the search endpoint, and `ENABLE_COURSE_DISCOVERY` only gates the search field (`CourseCatalogSearchFieldSlot`) and `isFilterable` on the data table. So on master the MFE lost the start-date sort in this configuration, and the PR restores it.
 - Discovery on: legacy `courses()` skips the sort, and the legacy discovery JS posts `search_string`, `page_size`, `page_index` and the filter terms to `/search/course_discovery/` with no sort field (`search_state.js` lines 63-69). `enable_course_sorting_by_start_date` did not exist in edx-search until openedx/edx-search#205 (merged 2025-09-03, FC-86). So legacy never sorted the discovery-enabled courses page by start date, with or without a query. The PR sorts it by start date when the query is empty. That is new behaviour relative to legacy in this configuration; the PR description states the intention (same order as the home page, relevance when there is a query) but does not mention legacy.
 
-Backend side is fine: `course_discovery` runs the value through `normalize_bool` (openedx/edx-search#239), so the string `'false'` is false, and `course_discovery_search` adds `SortField(name="start", ...)` only when it is true.
+Backend side is fine. The MFE posts to `/search/unstable/v0/course_list_search/`, served by `course_list_search`, which like `course_discovery` delegates to `_course_discovery` (`src/search/views.py` lines 142-154). That function runs the value through `normalize_bool` (openedx/edx-search#239), so the string `'false'` is false, and `course_discovery_search` adds `SortField(name="start", ...)` only when it is true.
 
 Not checked: the sort direction of that `SortField` against legacy `sort_by_start_date`. The home page already sends the flag on master, so that is not this PR's change.
 
@@ -79,3 +81,34 @@ All from this change.
 - `api.ts` line 36: the `: boolean` annotation is inferred already.
 - `README.rst` line 143 says "Enable start-date sorting in the catalog search." and does not say the flag is ignored when there is a search query. The PR does not touch the README.
 - A whitespace-only `searchString` is truthy, so it would turn the sort off; nothing in `src/catalog` trims. Pre-existing handling of the string, new consequence.
+
+### 6. Does the history say why master sorts only the home page?
+
+Status: resolved, no comment (nothing stated; what follows is what the history shows)
+Rests on: full clone of openedx/frontend-app-catalog at f96913a; PRs openedx/frontend-app-catalog#18 and #33, openedx/edx-search#205, openedx/openedx-platform#37130, bodies and comments read 2026-12-01
+
+`git log -S"enableCourseSortingByStartDate" --all` lists three commits:
+
+- 1cf6194, openedx/frontend-app-catalog#18 (2025-10-03, peterkulko), "Home page course list section". Moved the catalog page's data layer from `src/catalog/data` to the shared `src/data/course-list-search`, added the parameter there with a default of `false`, and passed the config value from the new `CoursesList.tsx` only. `CatalogPage.tsx` in the same commit calls `useCourseListSearch()` with no arguments. The body does not mention sorting; under "Legacy templates" it links `courses_list.html` and `course.html`. No review comment or reply on the PR is about sorting.
+- a71048e, openedx/frontend-app-catalog#33 (2025-10-22, peterkulko), "Added filtration for Catalog page". Reshaped the parameter into the hook's params object and the type; `CatalogPage.tsx` still passes nothing. Body and comments do not mention sorting.
+- 0413582 (2026-08-30, arbrandes), "fix: keep the sort setting across course list refetches". Message: "fetchData rebuilt the query params without enableCourseSortingByStartDate, so a caller's choice reverted to false on the first refetch." It preserves the per-caller design and calls it "a caller's choice".
+
+The backend parameter came from openedx/edx-search#205 (merged 2025-09-03), whose body says it lets "consumers ... opt into sorting course results by start date". ormsbee asked there why it is a separate variable instead of a `sort_by` parameter. openedx/openedx-platform#37130 exposed the setting to the MFE with no statement of which pages use it.
+
+So no PR, commit message or comment says "the catalog page is deliberately not sorted". Inference, mine: master is the shape legacy had with `ENABLE_COURSE_DISCOVERY` on. Legacy `index()` (`common/djangoapps/student/views/management.py` lines 166-174) sorts the home page list by the flag; legacy `courses()` does not sort when discovery is on (entry 2). The FC-86 work ported page by page from the legacy templates, which fits a faithful port better than an oversight, but nobody wrote that down.
+
+### 7. Does ADR 0003 on master make this change short-lived?
+
+Status: open (Brian's call)
+Rests on: openedx/frontend-app-catalog master at f96913a, `docs/decisions/0003-use-a-generic-catalog-search-endpoint.rst`, `src/data/catalog-search/urls.ts`
+
+The ADR arrived with openedx/frontend-app-catalog#174 (rpenido, merged 2026-11-16, after rpenido's approval of this PR on 2026-11-05). Status: Proposed, with a section "Unresolved backend assumptions (keep ADR Proposed)". It replaces `/search/unstable/v0/course_list_search/` with `/search/v1/catalog_search/` and says:
+
+- "``enable_course_sorting_by_start_date`` is not part of the contract: the endpoint tolerates and ignores it, and the frontend removes it."
+- Ordering: "With a search string: backend relevance, descending. Without a search string: backend-defined catalog ranking."
+- Frontend cutover: "Switch the request URL to ``/search/v1/catalog_search/`` in the same release as the backend change, remove the sort flag ..."
+
+Master still posts to the old endpoint (`getCatalogSearchUrl` in `src/data/catalog-search/urls.ts`, with a comment that the URL switches once the new endpoint is available) and still has the parameter in `api.ts`, `hooks.ts`, `types.ts` and `CoursesList.tsx`. So today the PR's change would work after a rebase, and under the ADR as proposed the flag stops having any effect at cutover, on the home page as well. The ADR does not say whether `ENABLE_COURSE_SORTING_BY_START_DATE` feeds the "backend-defined catalog ranking".
+
+The rebase itself is a path change: the PR's edits to `src/data/course-list-search/{api,hooks,types}.ts` and its test file land on the renamed `src/data/catalog-search` files; #175 and #185 also changed that directory since the PR's base.
+
