@@ -174,3 +174,19 @@ Rests on: the diff at c35f8bfd52; the #175 review's entries 8, 9 and 10; the #17
 - `PathwayCardProps` arrives here with its first reader, as #175 comment 5 asked.
 - The slot is new, has no `idAliases`, and its props type is exported.
 - CI at 71a7a32816: test, commitlint, version-check, cla and both codecov checks pass (read once, 2026-12-02). Locally at the same head: `npm run lint` exits 0, `npm run test` 452 pass.
+
+### 11. Does moving the org above the title change what a screen reader gets?
+
+Status: pending https://github.com/openedx/frontend-app-catalog/pull/176#discussion_r4771370611 (Brian's own draft, written on GitHub 2026-12-02 14:47 UTC in a pending review at 71a7a32816, not drafted here; anchored on `src/generic/course-card/index.tsx` lines 60-69, the `Card.Header` block; it shows the header before and after, asks whether the reordering and the move out of a `Badge` were "intentional based on the Figma" and whether "that decision [is] documented somewhere", then says the reading order goes from Name, Number, Org to Org, Name, Number, that a learner now passes card type and org before the course name, that he will not block on it, and that an issue to investigate is probably worth making)
+Rests on: `src/generic/course-card/index.tsx` at 71a7a32816 and at a734c56e18; the running app at 71a7a32816 (Chrome's accessibility tree, read 2026-12-02; no screen reader was run, and master was not run)
+
+It changes the middle of what is read, not the start. `Card.ImageCap` is the card's first child on master and here, with `srcAlt={`${courseName} ${courseNumber}`}` unchanged, so the image's alt text comes before everything else in both.
+
+- At 71a7a32816, from the running page: the first course card is one link whose computed name is "Test course 1 123 Course OpenEdx Test course 1 123 Starts: Winter 2025". Children in order: image "Test course 1 123", "Course", "OpenEdx", "Test course 1", "123", "Starts: Winter 2025".
+- On master, from the source (not run): image alt "name number", then the title (name), then the subtitle (number, then the org `Badge`), then the footer. So "Test course 1 123 Test course 1 123 OpenEdx Starts: Winter 2025".
+- So the name and number are announced first in both, by way of the alt text, and twice in both. What this PR adds is "Course" and the org between the alt text and the visible title, and the org moves from after the number to before the name.
+- The title is a `div` (`pgn__card-header-title-sm`), not a heading, on master and here; the org is a `div` inside it.
+- The pathway card has the same order (image "Full Stack Web Development", "Bootcamp", "dev", the name, "12 Courses", the start date) and is new, so nothing regresses there. It is not a link at this head, so it has no single computed name.
+
+Where the reordering comes from: entry 4, the picture in rpenido's comment on #152; no Figma link or written reason was found.
+
