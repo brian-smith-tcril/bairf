@@ -20,7 +20,15 @@ Checked 2026-12-02. The conversion is openedx/frontend-app-learning#2267 (`ea021
 - Learning's `renovate.json` has no such rule. Code search for `rangeStrategy` across the openedx org returns only frontend-base's `renovate.json`.
 - Not proven for today's shape: the `|| 0.0.0-dev` range and the duplicate `devDependencies` entry arrived in frontend-base on 2026-09-02 (`6c8ac148`), and frontend-base has had no Renovate PR of any kind since 2026-04-21 (#239). Its lock is at Paragon 23.23.0. Why Renovate went quiet there was not looked into.
 
+### Outcome (2026-12-02)
+
+- openedx/frontend-app-learning#2282 added the frontend-base rule to learning's `renovate.json` (merged as `d78c0029`).
+- Renovate then opened openedx/frontend-app-learning#2284, Paragon to 23.24.0 (merged as `ed620369`). So the `peerDependencies` rule alone is enough with the `^23 || 0.0.0-dev` range and the duplicate `devDependencies` entry.
+
 ## Required `coverage` check never reports
+
+Resolved 2026-12-02: Brian removed `coverage` from master's required checks.
+
 
 - Master's branch protection requires 7 contexts: `openedx/cla`, `commitlint / commitlint`, `version-check / version-check`, `coverage`, `codecov/project`, `codecov/patch`, `tests`. `coverage` and `tests` are bound to the GitHub Actions app.
 - Before #2267, `.github/workflows/validate.yml` had two jobs, `tests` and `coverage` (the second downloaded the coverage artifact and ran `codecov/codecov-action`).
