@@ -11,6 +11,15 @@ Checked 2026-12-02. The conversion is openedx/frontend-app-learning#2267 (`ea021
 - Inferred, not observed: that the hosted app takes the `widen` branch for the `devDependencies` entry (depends on `parseRange('^23 || 0.0.0-dev').length > 1`), and that `config:base` sets no `rangeStrategy`. The Dependency Dashboard (openedx/frontend-app-learning#615) was last updated 2026-04-13, so it does not show today's state.
 - `@openedx/frontend-base` is declared the same way (`^2.0.0-alpha.20 || 0.0.0-dev`).
 
+### Prior art (Brian's, April 2026)
+
+- openedx/paragon#4224 (merged 2026-04-14): dropped `:preserveSemverRanges`, which set `rangeStrategy: "replace"` and skipped in-range updates.
+- openedx/frontend-base#233 (merged 2026-04-21): same `widen` mechanism for `peerDependencies`. Split rules by update type; Renovate rejected the config: "packageRules cannot combine both matchUpdateTypes and rangeStrategy".
+- openedx/frontend-base#235 (merged 2026-04-21): the fix that stuck, still in frontend-base's `renovate.json`: `{ "matchDepTypes": ["peerDependencies"], "rangeStrategy": "update-lockfile" }`. Stated cost: a major peer update is proposed as replace (`^10` to `^11`), not widen.
+- Evidence it worked: openedx/frontend-base#236, opened the same day, a Paragon bump touching only `package-lock.json`.
+- Learning's `renovate.json` has no such rule. Code search for `rangeStrategy` across the openedx org returns only frontend-base's `renovate.json`.
+- Not proven for today's shape: the `|| 0.0.0-dev` range and the duplicate `devDependencies` entry arrived in frontend-base on 2026-09-02 (`6c8ac148`), and frontend-base has had no Renovate PR of any kind since 2026-04-21 (#239). Its lock is at Paragon 23.23.0. Why Renovate went quiet there was not looked into.
+
 ## Required `coverage` check never reports
 
 - Master's branch protection requires 7 contexts: `openedx/cla`, `commitlint / commitlint`, `version-check / version-check`, `coverage`, `codecov/project`, `codecov/patch`, `tests`. `coverage` and `tests` are bound to the GitHub Actions app.
