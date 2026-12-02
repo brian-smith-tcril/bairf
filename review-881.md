@@ -14,7 +14,9 @@ What its own commit does (read from `git show 8241af6b58`, not run, suite not ru
 
 2026-12-01 17:28 UTC: Brian reviewed at 8241af6b58, https://github.com/openedx/frontend-app-learner-dashboard/pull/881#pullrequestreview-6136405150, a comment review (not an approval), his own words, nothing drafted here: "Overall this looks great! / One small question about using the `FormattedMessage` component instead of the `formatMessage` hook, but otherwise this looks good to land!" One inline thread, on the `FormattedMessage` import in `ConfirmPane.jsx` (entry 3). GitHub read after it: review decision still review required, kdmccormick's review still requested and Brian's no longer, head unchanged.
 
-Waiting on: ChrisChV's answer on the `FormattedMessage` thread (entry 3); cassiezamparini's Figma update, asked for in Brian's edited comment (entry 1). The PR cannot land before #879 and #880, and its branch is behind both (entry 2).
+2026-12-02 00:44 UTC: ChrisChV answered the `FormattedMessage` thread (entry 3): no functional difference, chosen for readability, the component where a message is only rendered as JSX children and the hook where a string is needed. Brian resolved the thread and at 20:33 UTC approved at 8241af6b58, https://github.com/openedx/frontend-app-learner-dashboard/pull/881#pullrequestreview-6158473653, his own words, no inline comments: "I'll land this one once the other PRs in the stack land and it's rebased!" GitHub read after it: review decision approved, head unchanged, merge state behind, mergeable, kdmccormick's review still requested, labels "product review" and "open-source-contribution", the one review thread resolved.
+
+Waiting on: #879 and #880 landing, then ChrisChV's rebase of this branch (entry 2). A rebase moves the head past the approved SHA; `bin/review sync` then. Also open, and not Brian's to do: cassiezamparini's Figma update, asked for in Brian's edited comment, with no reply on the PR (entry 1).
 
 ## Passes
 
@@ -22,7 +24,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
-| 2026-12-01 | 162fad7fde | 8241af6b58 | effort opened; the PR body and comments, the unenroll-modal discussion on #875, and `git show 8241af6b58` read once for what it changes; no line-by-line pass here, not run, suite not run; `ConfirmPane.jsx` read for the `FormattedMessage` question (entry 3); Brian's own read | comments, by Brian: his comment on the wording, https://github.com/openedx/frontend-app-learner-dashboard/pull/881#issuecomment-7318895583 (posted before the effort opened, edited 17:19 UTC), then a comment review with one inline thread, https://github.com/openedx/frontend-app-learner-dashboard/pull/881#pullrequestreview-6136405150 ("otherwise this looks good to land!") |
+| 2026-12-01 | 162fad7fde | 8241af6b58 | effort opened; the PR body and comments, the unenroll-modal discussion on #875, and `git show 8241af6b58` read once for what it changes; no line-by-line pass here, not run, suite not run; `ConfirmPane.jsx` read for the `FormattedMessage` question (entry 3); Brian's own read | comments, by Brian: his comment on the wording, https://github.com/openedx/frontend-app-learner-dashboard/pull/881#issuecomment-7318895583 (posted before the effort opened, edited 17:19 UTC), then a comment review with one inline thread, https://github.com/openedx/frontend-app-learner-dashboard/pull/881#pullrequestreview-6136405150 ("otherwise this looks good to land!"); 2026-12-02, same head, nothing new read here: ChrisChV's answer on the thread, the thread resolved by Brian, then approve (Brian, https://github.com/openedx/frontend-app-learner-dashboard/pull/881#pullrequestreview-6158473653, 20:33 UTC) |
 
 ## Ledger
 
@@ -58,9 +60,11 @@ Rests on: the commit lists of #879, #880 and #881 on 2026-12-01
 
 #881's commits are 4c24ac9131, 37c79a2d7f, 8241af6b58. #879's head is d8e42cf31e (`git merge-base --is-ancestor d8e42cf31e 8241af6b58` fails), so none of #879's review changes since it was opened are in this branch. #880's commits are 4c24ac9131, 37c79a2d7f, 66397839b5 (2026-11-19, `fix: place the "+N" pathways trigger right after the last visible label`), so #880's newest commit is not in this branch either, and #880 itself is not on #879's current head. The body's compare link is branch against branch, so it shows this PR's commit plus the reverse of whatever #880 has gained. A review of this PR alone is `git show 8241af6b58` until the branch is rebased.
 
+2026-12-02: #879's head has moved again, to 564e722838 (7f83b3ed8b and a merge of master, both 2026-12-01), and this branch is unchanged. Brian's approval body puts the landing after this: "I'll land this one once the other PRs in the stack land and it's rebased!"
+
 ### 3. Why `<FormattedMessage>` in `ConfirmPane.jsx` and not `formatMessage`?
 
-Status: posted https://github.com/openedx/frontend-app-learner-dashboard/pull/881#discussion_r4758130251 (Brian, 2026-12-01 17:24 UTC, his own words, on line 6 of `ConfirmPane.jsx`, the import); waiting on ChrisChV
+Status: posted https://github.com/openedx/frontend-app-learner-dashboard/pull/881#discussion_r4758130251 (Brian, 2026-12-01 17:24 UTC, his own words, on line 6 of `ConfirmPane.jsx`, the import); answered by ChrisChV on 2026-12-02 and resolved by Brian, no change asked for
 Rests on: src/containers/UnenrollConfirmModal/components/ at 8241af6b58; `git grep '<FormattedMessage'` at 8241af6b58 and at master 162fad7fde; react-intl 10.1.24 `index.js` (from the #878 worktree's `node_modules`)
 
 Nothing in the commit needs the component form.
@@ -73,3 +77,7 @@ What the choice costs in this diff: the commit drops `formatMessage` from the `u
 Repo-wide: master has no `<FormattedMessage` in non-test `src` (43 non-test files use `formatMessage(`). At this head there are four files with it, all from this stack: `PathwayCard/index.tsx` and `CourseCard/components/CourseHeaderActions.tsx` (#879), `CourseCard/components/CourseCardPathways/index.tsx` (#880), and this one. So the evidence points to the author's habit in new code, not a need; why they chose it is not on the record anywhere read. It was not raised on #879, where the two uses are in new files with no siblings to differ from; here it rewrites existing lines.
 
 Brian's comment: "Curious about the switch to using the `FormattedMessage` component here instead of the `formatMessage` hook. / I don't think the component is used anywhere on `master`, and I don't see anything the hook can't do." It is a question, not a change request; the review body calls it "one small question" and says the PR otherwise "looks good to land".
+
+2026-12-02 00:44 UTC, ChrisChV's answer (https://github.com/openedx/frontend-app-learner-dashboard/pull/881#discussion_r4763150380): "Good question! There's no functional difference. The choice was about readability." In this component the messages are only rendered as JSX children, none is used as a string (an attribute such as `aria-label`, `placeholder` or `title`, or logic outside the render), and there "the declarative component is cleaner: it reads as "this message goes here", just like the rest of the JSX"; "The hook makes more sense when we actually need a string." He adds that it is a common pattern across Open edX MFEs, naming `frontend-app-authoring` and `frontend-app-learning`, "often together with the hook in the same file (component for rendered text, hook for strings)"; that claim was not checked here. So the reason is the author's preference, as the evidence above pointed to, now on the record.
+
+Brian resolved the thread with no reply (when is not in the thread data; it was resolved on the GitHub read after his approval of 2026-12-02 20:33 UTC) and approved with the code as it is.
