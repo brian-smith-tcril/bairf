@@ -6,15 +6,19 @@ The record of this review. The state is rewritten, never appended; the passes ta
 
 ## State
 
-PR 4 in the stack split out of openedx/frontend-app-catalog#169 (rpenido, open-craft fork): #174, #175 and #185 are merged, this is next, then the drafts #177 and #178. Three commits on `master` at a734c56e18, 27 files, +631/-117. All checks pass, no review from anyone, review decision empty. rpenido commented 2026-12-01 17:59 UTC that this is the next one in the stack and has not been reviewed.
+PR 4 in the stack split out of openedx/frontend-app-catalog#169 (rpenido, open-craft fork): #174, #175 and #185 are merged, this is next, then the drafts #177 and #178. Six commits on `master` at a734c56e18, head 71a7a32816, 28 files, +659/-118. All checks pass at the head; review decision empty.
 
 What it does: adds `PathwayCard` (`src/generic/pathway-card`) and the `homePathwayCard.v1` slot, fills the `pathway` case of the `switch` in `CoursesList.tsx`, restyles `CourseCard` (a `Course` badge over the image, the org as small text above the title instead of a light badge), adds `src/generic/course-image` in place of `getFullImageUrl`, adds `pathwayDetailRole`, and rewords the home list's empty state to "No items available".
 
 2026-12-01, effort opened and first pass (Claude's read of the whole diff at c35f8bfd52; nothing run, `npm ci` not done in the code worktree). Found, in order, entries 1 to 8: the pathway card cannot link at this head and still presents as clickable (1), and the tests mock the link into existence (2); `cards.scss` and two `:root` variables restate what Paragon has (3); every course card on every site changes look with no screenshot in the body (4); the `CoursesList` rename and the `HomeCoursesListSlot` identifier accepted for this PR on #174 are not here (5); the slot's props and missing README (6); `course-image` (7); the shared mock (8). Entry 9 is small things, parked. Entry 10 lists what was checked and is fine or already settled.
 
-2026-12-01 21:01 UTC: Brian submitted a comment review at c35f8bfd52, https://github.com/openedx/frontend-app-catalog/pull/176#pullrequestreview-6139758200, written by him on GitHub with nothing drafted here. Body: "Overall this is looking pretty good! I left a couple comments. One about clickability and one about new tokens being added. I also see quite a bit of custom styling being added in this PR. I'm going to poke at the code a bit to see if I can reduce the amount of custom `css` needed and leave a comment with my findings." Two inline comments: the clickable `div` (entry 1) and the `--catalog-course-badge-*` variables against the learner-dashboard#879 answers (entry 3). Review decision still empty; no reply yet.
+2026-12-01 21:01 UTC: Brian submitted a comment review at c35f8bfd52, https://github.com/openedx/frontend-app-catalog/pull/176#pullrequestreview-6139758200, written by him on GitHub with nothing drafted here. Body: "Overall this is looking pretty good! I left a couple comments. One about clickability and one about new tokens being added. I also see quite a bit of custom styling being added in this PR. I'm going to poke at the code a bit to see if I can reduce the amount of custom `css` needed and leave a comment with my findings." Two inline comments: the clickable `div` (entry 1) and the `--catalog-course-badge-*` variables against the learner-dashboard#879 answers (entry 3). 
 
-Next is Brian's: his own look at how much of the custom CSS can go, and a comment with what he finds (the `cards.scss` half of entry 3). Not raised with rpenido: the tests (2), what is left of 4 (the dropped `course-card` classes, no screenshot), the `CoursesList` rename (5), the slot props and README (6), `course-image` (7), the mock (8). The Course badge on every site is decided and not raised (entry 4).
+2026-12-01 22:03 to 23:25 UTC: rpenido pushed three commits on top of c35f8bfd52, no rebase, and replied on both threads. d26963e687 makes `isClickable` follow the link (entry 1). 7e066819c0 drops the two `--catalog-course-badge-*` variables and `.course-card-badge` for `bg-light-500 text-dark-900` (entry 3). 71a7a32816 answers the review body's custom-CSS paragraph before Brian got to it: a new `CatalogCardBadge` component (`src/generic/catalog-card-badge`), `cards.scss` down to the badge's two offsets, the org line on `x-small font-weight-normal text-gray-700`. His comment (https://github.com/openedx/frontend-app-catalog/pull/176#issuecomment-7329328784) ends with a question for Brian: the org line's classes are now repeated inline in `PathwayCard` and `CourseCard`, "Do you think I should extract those as a component as well?" Neither thread is resolved.
+
+2026-12-02, second pass at 71a7a32816 (Claude): read the three commits, then ran it. `npm ci` on Node 24.22.3; `npm run lint` exits 0 with one warning in `src/slots/CourseCatalogDataTableSlots/__tests__/slotContracts.test.tsx`, a file this PR does not touch; `npm run test` 45 suites, 452 tests pass. `npm run dev` with the body's demo patch applied compiles with no TypeScript errors, and the home page at http://apps.local.openedx.io:1998/catalog/ was loaded in headless Chrome (signed out) at 1440px and 400px. Observed: three course cards with a `Course` badge and two pathway cards (`Bootcamp`, `Tutorial`), each with org, title, count and start date. Both fixes hold in the page (entries 1 and 3). One thing changed that the commit message does not say: the org line is 13.5px where the removed rule had 11px (entry 3).
+
+Open for Brian: an answer to rpenido's question about extracting the org line, and whether the org size is worth a word. Still not raised with rpenido: what is left of the tests (2), what is left of 4 (the dropped `course-card` classes, no screenshot), the `CoursesList` rename (5), the slot props and README (6), `course-image` (7), the mock (8). The Course badge on every site is decided and not raised (entry 4).
 
 ## Passes
 
@@ -23,7 +27,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
 | 2026-12-01 | a734c56e18 | c35f8bfd52 | whole diff, PR body and all comments (no review threads exist); the #174, #175 and #185 review records; #169's body, comments and reviews; issues #152 and #153; ADR 0003; Paragon 23.23.0 and frontend-base 2.0.0-alpha.15 source read from the #183 worktree's `node_modules`; nothing run | comment review by Brian, https://github.com/openedx/frontend-app-catalog/pull/176#pullrequestreview-6139758200 (2026-12-01 21:01 UTC): two inline comments, entries 1 and 3; the body promises a follow-up comment on the custom CSS |
-| 2026-12-02 | a734c56e18 | 71a7a32816 | | |
+| 2026-12-02 | a734c56e18 | 71a7a32816 | `git diff c35f8bfd52..71a7a32816` (three commits, 7 files), both thread replies and rpenido's comment of 2026-12-01 23:25 UTC; `npm ci`, `npm run lint`, `npm run test`; `npm run dev` with the body's demo patch, home page loaded in headless Chrome at 1440px and 400px with computed styles read | none yet |
 
 ## Ledger
 
@@ -31,7 +35,7 @@ One entry per question, newest last: `### N. <question>`, a `Status:` line, a `R
 
 ### 1. What is a pathway card at this head, when no route has `pathwayDetailRole`?
 
-Status: posted https://github.com/openedx/frontend-app-catalog/pull/176#discussion_r4760674274 (Brian's own comment, written on GitHub and submitted in his review of 2026-12-01 21:01 UTC, not drafted here; anchored on `src/generic/pathway-card/index.tsx` lines 43-48; it quotes the body's "non-clickable div" and links Paragon's `clickable` class and its `cursor: pointer` and box shadow at bef2e1461c; it does not mention `tabIndex`, the tests or #173)
+Status: posted https://github.com/openedx/frontend-app-catalog/pull/176#discussion_r4760674274; fixed in d26963e687 and seen fixed in the browser at 71a7a32816, thread not resolved (Brian's own comment, written on GitHub and submitted in his review of 2026-12-01 21:01 UTC, not drafted here; anchored on `src/generic/pathway-card/index.tsx` lines 43-48; it quotes the body's "non-clickable div" and links Paragon's `clickable` class and its `cursor: pointer` and box shadow at bef2e1461c; it does not mention `tabIndex`, the tests or #173)
 Rests on: `src/generic/pathway-card/index.tsx`, `src/constants.ts`, `src/routes.tsx` at c35f8bfd52; `@openedx/frontend-base` 2.0.0-alpha.15 `dist/runtime/routing/utils.js` lines 74-81; `@openedx/paragon` 23.23.0 `src/Card/index.jsx` lines 36-43 and `src/Card/index.scss` lines 94-106
 
 A focusable `div` with hover and focus styling that does nothing when clicked or activated. Not run; this is from the source.
@@ -42,14 +46,18 @@ A focusable `div` with hover and focus styling that does nothing when clicked or
 
 The body says "a pathway card renders as a non-clickable div instead of a broken link"; the `div` half is true and the non-clickable half is not. `CourseCard` has the same `as`/`isClickable` pair on master, but its role always resolves, so the pair never disagreed before.
 
+Fixed, 2026-12-02 at 71a7a32816. d26963e687 changes the prop to `isClickable={!isLoading && Boolean(pathwayDetailUrl)}` and adds a test (`does not look clickable when the pathway detail route is missing`). rpenido's reply: "Fixed here: d26963e" (https://github.com/openedx/frontend-app-catalog/pull/176#discussion_r4762120605). In the running app both pathway cards are `<div class="d-flex pgn__card pgn__card-light card" tabindex="-1">` with no `href`, no `clickable` class and computed `cursor: auto`; the three course cards are `<a ... class="... clickable ..." tabindex="0">` with `cursor: pointer`. Hover was not exercised; the hover and focus rules hang off `.clickable`, which is absent.
+
 The body names #173 as where the route lands. #173 is closed (draft, navinkarkera); the open draft with that title is #181. So merged alone, this PR renders pathway rows on the home page that lead nowhere until a draft outside this stack lands. Fix size if only the mismatch is addressed: one expression, `isClickable={!isLoading && !!pathwayDetailUrl}`.
 
 ### 2. Do the tests cover the state the app is in at this head?
 
-Status: open
-Rests on: `src/generic/pathway-card/PathwayCard.test.tsx`, `src/home/HomePage.test.tsx`, `src/slots/HomePathwayCardSlot/index.test.tsx` at c35f8bfd52
+Status: open; partly answered by d26963e687
+Rests on: `src/generic/pathway-card/PathwayCard.test.tsx` at 71a7a32816; `src/home/HomePage.test.tsx`, `src/slots/HomePathwayCardSlot/index.test.tsx` at c35f8bfd52 (unchanged since)
 
-No. All from this change.
+At 71a7a32816: the card's own test now does. `does not look clickable when the pathway detail route is missing` has the mock return `undefined` once (the real function returns `null`; `?.url` treats both alike) and asserts the card is a `DIV` without the `clickable` class. It does not assert `tabindex`. What is left: `HomePage.test.tsx` still asserts one link per result with the mocked pathway URL, and the two "Bootcamp" assertions below are unchanged. The bullets that follow are the first pass's, at c35f8bfd52.
+
+All from this change.
 
 - `PathwayCard.test.tsx` lines 10-16 and `HomePage.test.tsx` lines 22-26 mock `resolveRouteByRole` to return `/catalog/pathways/<id>` for the pathway role. `HomePage.test.tsx` then asserts `getAllByRole('link')` has one entry per result, pathways included, and that each pathway `href` is that URL. No route in the app produces it (entry 1).
 - The one test for the `div` branch passes `pathwayId={undefined}`. The branch the app takes today, a pathway id with a role that resolves to `null`, has no test, and nothing asserts on `isClickable` or `tabindex` for it.
@@ -57,7 +65,7 @@ No. All from this change.
 
 ### 3. What does `cards.scss` add that Paragon does not already have?
 
-Status: the `:root` variables half is posted https://github.com/openedx/frontend-app-catalog/pull/176#discussion_r4760823836 (Brian's own comment, written on GitHub and submitted in his review of 2026-12-01 21:01 UTC, not drafted here; anchored on `src/style.scss` lines 7-10; it recalls his colour-ownership question on openedx/frontend-app-learner-dashboard#879 and the two answers there, then states the trade-off as a fact with no ask: application-level tokens let a theme author change the catalog's badge without changing everything on `light-500` and `dark-900`, "but then the badges on learner dash wouldn't match"); the `cards.scss` half (`.catalog-card-org`, `.catalog-card-badge`, `.course-card-badge`) is open: the review body says Brian will try reducing the custom CSS himself and comment with what he finds
+Status: both halves answered in code at 71a7a32816, thread not resolved; open on the org line's size and rpenido's question (below). The `:root` variables half was posted https://github.com/openedx/frontend-app-catalog/pull/176#discussion_r4760823836 (Brian's own comment, written on GitHub and submitted in his review of 2026-12-01 21:01 UTC, not drafted here; anchored on `src/style.scss` lines 7-10; it recalls his colour-ownership question on openedx/frontend-app-learner-dashboard#879 and the two answers there, then states the trade-off as a fact with no ask: application-level tokens let a theme author change the catalog's badge without changing everything on `light-500` and `dark-900`, "but then the badges on learner dash wouldn't match"); the `cards.scss` half (`.catalog-card-org`, `.catalog-card-badge`, `.course-card-badge`) is open: the review body says Brian will try reducing the custom CSS himself and comment with what he finds
 Rests on: `src/generic/cards.scss`, `src/style.scss`, `src/generic/course-card/index.tsx`, `src/generic/pathway-card/index.tsx` at c35f8bfd52; `@openedx/paragon` 23.23.0 `styles/scss/core/_utilities.scss` lines 24-32, `styles/css/core/variables.css` line 340, `styles/css/themes/light/variables.css` lines 705-708 and 984, `src/Card/CardImageCap.jsx`
 
 Only the badge's position over the image. The rest restates Paragon. New in this change: `src/generic/cards.scss` (16 lines, three classes) and a `:root` block in `src/style.scss` declaring `--catalog-course-badge-background-color` and `--catalog-course-badge-color`.
@@ -67,6 +75,14 @@ Only the badge's position over the image. The rest restates Paragon. New in this
 - `.catalog-card-badge` is `top: 1rem; inset-inline-start: 1rem; font-weight: 400` on a `position-absolute` `Badge` rendered as a sibling of `Card.ImageCap`. `font-weight-normal` covers the weight. The offsets have no utility, and `Card.ImageCap` takes no children (it has `logoSrc` only), so a badge over the image cap is a real gap in Paragon.
 
 The same badge in the sister PR needs no stylesheet. openedx/frontend-app-learner-dashboard#879 at d8e42cf31e, `src/containers/CourseCard/components/CourseHeaderActions.tsx` line 9: `<Badge className="p-1.5 text-dark-900 bg-light-500">` (read 2026-12-01). That is the product's fixed grey, changeable "through instance-level theming" by way of the Paragon tokens the utilities read (entry 4 has the decision). So the product decision explains the colours here, light/500 with black text, and does not need `--catalog-course-badge-*`: the two variables are a second, app-specific way to theme one badge, and the two apps would then theme the same "Course" badge differently.
+
+At 71a7a32816 (2026-12-02), read and run:
+
+- Variables: 7e066819c0 removes the `:root` block and `.course-card-badge`; the course badge is `className="bg-light-500 text-dark-900"`, the same pair as the dashboard PR. rpenido's reply: "I missed that. We had it in the dashboard before, and I didn't remove it here when we dropped it." (https://github.com/openedx/frontend-app-catalog/pull/176#discussion_r4762175375). In the page the badge computes to `rgb(225, 221, 219)` on `rgb(27, 44, 33)`: the text is now `dark-900` where the variable had the literal `black`.
+- `cards.scss`: 71a7a32816 leaves `.catalog-card-badge { top: 1rem; inset-inline-start: 1rem; }` and nothing else, which is the part with no utility (Paragon 23.23.0's `dist/core.css` has no `.top-*`, `.start-*`, `.left-*` or `.inset-*` class). In the page every badge sits 16px in from the card's top and left, at 1440px and at 400px.
+- New component: `src/generic/catalog-card-badge/index.tsx`, a Paragon `Badge` with `catalog-card-badge position-absolute py-1 px-2 font-weight-normal`, an optional `className`, and an inline `style` only when both `backgroundColor` and `textColor` are given. Both cards use it. Badges compute to 13.5px, weight 400, in both cards.
+- Org line: `.catalog-card-org` became `x-small font-weight-normal text-gray-700` in both cards. `.x-small` is `font-size: 75%` of the parent, and the parent is `pgn__card-header-title-sm` at 18px, so the org computes to **13.5px**; the removed rule was `font-size: 11px`. Weight 400 and colour `rgb(69, 69, 69)` are as before. Swapping classes in the live page: `micro text-gray-700` computes to 11.008px, weight 400, the same colour, line-height 15.008px, and the card header is 6px shorter (100.8px against 106.8px); `font-weight-normal` adds nothing on top of `micro`. Whether the design wants 11px was not checked against the Figma; 11px is the author's own earlier value.
+- rpenido's question (https://github.com/openedx/frontend-app-catalog/pull/176#issuecomment-7329328784): the org line's three classes are repeated in `PathwayCard` and `CourseCard`; extract a component as was done for the badge? Brian's to answer. Facts: it is one `div` with a class list and one text child, in two files; with `micro` it is two classes.
 
 History: on #169 ChrisChV asked on `src/style.scss` "Why does the course badge have custom tokens, while the pathway badge doesn't (the default colors)?" (2026-10-14) and rpenido answered by adding pathway tokens too. Those went again when the pathway colours moved to the backend (commit c35f8bf here); the course pair stayed. Issue #152 says "Course badge has fixed color as seen in the design".
 
@@ -141,7 +157,9 @@ All from this change.
 - `PathwayCard.test.tsx`: `document.querySelectorAll('.react-loading-skeleton')`, and one test asserting both the singular label and the link.
 - `HomePage.test.tsx`: `renders course cards with correct links` now covers pathway links too.
 - The doc comments in `course-image/index.ts` are long for what they explain; the one on `onImageLoadError` is hard to follow.
-- The body says "Review the 3 commits here" and cites #173, closed. #148, the original of this work (navinkarkera), is still open and not a draft.
+- At 71a7a32816 the course and pathway badges keep Paragon's default `badge-primary` class under the overriding utilities and inline style; the dashboard PR's badge does the same.
+- rpenido's comment cites 6619b49 for the custom-CSS commit; the commit on the branch is 71a7a32816.
+- The body now says "Review the 6 commits here"; it still says pathway cards render "as a non-clickable div" (true at this head) and cites #173, closed. #148, the original of this work (navinkarkera), is still open and not a draft.
 
 ### 10. Checked and fine, or settled before this review
 
@@ -153,4 +171,4 @@ Rests on: the diff at c35f8bfd52; the #175 review's entries 8, 9 and 10; the #17
 - `CoursesList` fills the `pathway` case of the `switch` #175 asked for; `course` and `default` still render the course card.
 - `PathwayCardProps` arrives here with its first reader, as #175 comment 5 asked.
 - The slot is new, has no `idAliases`, and its props type is exported.
-- CI at the head: test, commitlint, version-check and both codecov checks pass.
+- CI at 71a7a32816: test, commitlint, version-check, cla and both codecov checks pass (read once, 2026-12-02). Locally at the same head: `npm run lint` exits 0, `npm run test` 452 pass.
