@@ -27,11 +27,38 @@ Install timeline, from the journal, the trash and file times:
 
 Observation about the 12:11:31 file: 1920x1080 equals the screenshot UI's default selection on the primary monitor (a quarter of 3840x2160 logical, 960x540) at scale 2. The extension's crop path would give 960x540 for that selection.
 
-## Not yet established
+## Mechanism
 
-- Whether the extension was loaded and enabled in shell pid 717663 when the 12:11:31 screenshot was saved.
-- Which screenshot showed the size change, and whether it came from the screenshot UI or through Gradia.
-- Whether the 12:11:31 PNG is a 2x upscale (pixel test not run).
-- Whether gnome-shell 51.1's `screenshot.js` still has the members `extension.js` patches and reads.
-- Whether `global.stage.paint_to_content(rect, scale, ...)` in mutter 51.1 paints a scale-1 monitor 1:1.
-- Whether `gradia-integration` patches `ScreenshotUI` or takes its own capture.
+`gradia-integration` replaces the save path on the instance, so the prototype patch in `extension.js` is never reached.
+
+- `extension.js:96` here assigns `ScreenshotUI.prototype._saveScreenshot`, and `:78` assigns `ScreenshotUI.prototype.open`.
+- `/usr/share/gnome-shell/extensions/gradia-integration@alexandervanhee.github.io/extension.js:406` and `:413` assign `Main.screenshotUI.open` and `Main.screenshotUI._saveScreenshot` as own properties of the instance. An own property shadows the prototype's.
+- Gradia's `_saveScreenshot` calls its own `_captureScreenshot` (`:529`). For area and screen mode that crops `ui._stageScreenshot.get_content()` at `ui._getSelectedGeometry(true)` and `ui._scale` (`:605`-`:627`): the shared capture at the highest monitor scale.
+- `_originalSaveScreenshot` is bound at `:385` and restored in `disable()` at `:430`; it is called nowhere.
+- Enable order does not change the saved pixels. Gradia first: its bound `_originalOpen` is the stock `open`, so the per-monitor captures are not even taken. This extension first: Gradia's `_originalOpen` is the patched `open`, the per-monitor captures are taken, and nothing reads them.
+
+Pixel test on today's screenshots (`3*o[2i] - o[2i-1] == 3*o[2i+1] - o[2i+2]` holds along a row for a 2x bilinear upscale; counted where the 4-pixel window spans at least 24 levels):
+
+| file | size | even-x mean residual | even-x within 4 | odd-x mean residual | odd-x within 4 |
+|---|---|---|---|---|---|
+| 12-11-31 | 1920x1080 | 0.94 | 0.998 | 28.44 | 0.155 |
+| 11-53-51 | 1510x688 | 0.88 | 1.000 | 39.05 | 0.100 |
+| 10-15-19 | 1184x272 | 0.88 | 1.000 | 42.74 | 0.072 |
+| 09-34-21 | 1146x428 | 0.75 | 1.000 | 35.68 | 0.085 |
+
+The 12:11:31 file is a 2x bilinear upscale like the three taken before the extension existed on this machine: it is the stock scale-2 capture, not the crop path of `extension.js`.
+
+gnome-shell 51.1 `screenshot.js` (extracted from `/usr/lib64/gnome-shell/libshell-51.so`) still matches what `extension.js` assumes: `open()` at 1999 with the `!this.visible` capture branch at 2013, `this._scale` set at 2049, `_finishClosing()` at 2111, `_getSelectedGeometry(rescale)` at 2287, `_saveScreenshot()` at 2327, `captureScreenshot(texture, geometry, scale, cursor)` exported at 2802 and calling `Shell.Screenshot.composite_to_stream` at 2812.
+
+`extensionSystem.js:297` `disableExtension(uuid)` returns before writing `disabled-extensions` unless the running shell has the uuid in `this._extensions`, so `sharp-screenshots@local` being in that key means a shell had it loaded under that uuid at some point.
+
+Gradia's annotation overlay scales strokes by `pixbuf.get_width() / selW` (`_compositeStrokesOntoPixbuf`, `:778`-`:786`), not by `ui._scale`.
+
+## Not established
+
+- Which screenshot showed the size change. The only file saved since the extension could have loaded is the stock-sized 12:11:31 one; with `gradia-integration` enabled this extension cannot change the saved size.
+- Whether `extension.js`'s crop path is sharp when it does run. Nothing on this machine has exercised it: `global.stage.paint_to_content(rect, scale, ...)` in mutter 51.1 was not read, and no screenshot was taken with `gradia-integration` disabled.
+
+## Separate finding
+
+A GitHub zip unpacks to `GNOME-Sharp-Screenshots-main`, which the shell refuses because the directory name must equal the uuid `sharp-screenshots@local`. `make install` and `make link` produce the right name.
