@@ -61,3 +61,12 @@ Paragon's `Icon` has no `defaultProps` at 23.23.1, so the react-share silence is
 
 - Whether each of the 29 actually fires in learning's test suite (a run with line 24 removed would say). `FormControlDecorator` is the one with only an indirect path.
 - React 19 behavior for the 41 `forwardRef` components.
+
+## After the Paragon 23.24.0 bump (2026-12-02)
+
+Master at `ed620369` (openedx/frontend-app-learning#2284) locks Paragon 23.24.0; react-bootstrap is still 1.6.8. Checked in a fresh fork clone with `npm ci`.
+
+- Static, installed `dist/`: `CollapsibleBody`, `CollapsibleTrigger`, `CollapsibleVisible`, `FormControlDecorator`, `StatefulButton` have no `defaultProps`. The other 24 names on the #3043 line are still plain functions with `defaultProps`.
+- Observed, one full `npm run test` with a temporary log line in `silenceMessage` (302 silenced messages): on the #3043 line exactly those 24 names fired and none of the five. Every name on the other lines fired too: `Icon`, `Exam`, `ExamWrapper`, `LtiProviderExamInstructions`, `RestProviderInstructions`, `Overlay`, `OverlayTrigger`, `findDOMNode`, both React Router flags. No pattern in the list is dead.
+- With the five names removed, a full run printed 0 "Support for defaultProps" lines and 0 "Expected test not to call console." failures.
+- `src/product-tours/ProductTours.test.jsx` failed in both full local runs (2 to 4 tests: "Exceeded timeout of 5000 ms" and "Unable to find role=button name Okay"), with and without the removal. Alone, the file passed 1 of 2 runs and the "for eligible existing users" block passed 3 of 3. CI `tests` on `ed620369` is green. Local load was high (8 cores, load average 13). Read as a load-sensitive flake, not looked into further.
