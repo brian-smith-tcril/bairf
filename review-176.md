@@ -84,6 +84,24 @@ At 71a7a32816 (2026-12-02), read and run:
 - Org line: `.catalog-card-org` became `x-small font-weight-normal text-gray-700` in both cards. `.x-small` is `font-size: 75%` of the parent, and the parent is `pgn__card-header-title-sm` at 18px, so the org computes to **13.5px**; the removed rule was `font-size: 11px`. Weight 400 and colour `rgb(69, 69, 69)` are as before. Swapping classes in the live page: `micro text-gray-700` computes to 11.008px, weight 400, the same colour, line-height 15.008px, and the card header is 6px shorter (100.8px against 106.8px); `font-weight-normal` adds nothing on top of `micro`. Whether the design wants 11px was not checked against the Figma; 11px is the author's own earlier value.
 - rpenido's question (https://github.com/openedx/frontend-app-catalog/pull/176#issuecomment-7329328784): the org line's three classes are repeated in `PathwayCard` and `CourseCard`; extract a component as was done for the badge? Brian's to answer. Facts: it is one `div` with a class list and one text child, in two files; with `micro` it is two classes.
 
+Can the last two declarations go too (Brian, 2026-12-02: "it seems like margin should work instead and then we might be able to drop the only .scss file this PR is adding", margin in place of the custom CSS, not in place of absolute)? Yes, in Chrome. Measured in the running page at 71a7a32816 by swapping classes on all five badges, at 1440px and 400px, with `<html dir>` set to `ltr` and to `rtl` (offsets are the badge's box from its card's top edge and inline-start edge):
+
+| classes on the badge | top | inline-start |
+|---|---|---|
+| `catalog-card-badge position-absolute` (the PR) | 16px | 16px |
+| `position-absolute` | 0 | 0 |
+| `position-absolute m-2` | 8px | 8px |
+| `position-absolute m-3` | 16px | 16px |
+| neither (in flow) | 140px, under the image, full width; the card grows 21.5px | 0 |
+
+Same numbers at both widths, and in `rtl` the inline-start edge is the right one for every row. So `position-absolute m-3` lands exactly where `top: 1rem; inset-inline-start: 1rem` does, and `cards.scss` and its `@use` in `style.scss` can go.
+
+- Why it works: the card computes to `display: flex; flex-direction: column; position: relative`, and the badge is its direct child. With `top` and the inline offsets left `auto`, an absolutely positioned box sits at its static position, and CSS Flexible Box Layout Level 1, section 4.1 "Absolutely-Positioned Flex Children" (https://www.w3.org/TR/css-flexbox-1/#abspos-items, fetched 2026-12-02) says: "The cross-axis edges of the static-position rectangle of an absolutely-positioned child of a flex container are the content edges of the flex container. The main-axis edges of the static-position rectangle are where the margin edges of the child would be positioned if it were the sole flex item in the flex container". So it starts at the card's top inline-start corner whatever precedes it in the DOM, and its margin moves it in.
+- What it rests on that the custom rule does not: the badge staying a direct child of an element that is a flex container. In a block container the static position would be under the image. Paragon's `Card` being a flex column is Bootstrap's `.card`.
+- Absolute itself: the only way found to put the badge over the image. In flow it is a full-width row under the image. `Card.ImageCap` takes no children, so there is nothing of Paragon's to put it in.
+- Not checked: Firefox and Safari. `CourseCard.test.tsx` asserts `toHaveClass('catalog-card-badge', ...)` and would change with it.
+- Brian is trying this in the code worktree as this is written: `src/generic/catalog-card-badge/index.tsx` uncommitted, `'position-absolute m-2 py-1 px-2 font-weight-normal'`. `m-2` is 8px; `m-3` is the PR's 16px.
+
 History: on #169 ChrisChV asked on `src/style.scss` "Why does the course badge have custom tokens, while the pathway badge doesn't (the default colors)?" (2026-10-14) and rpenido answered by adding pathway tokens too. Those went again when the pathway colours moved to the backend (commit c35f8bf here); the course pair stayed. Issue #152 says "Course badge has fixed color as seen in the design".
 
 Not part of this entry: the inline `style` carrying `categoryBackgroundColor` and `categoryTextColor` on the pathway badge (entry 10).
