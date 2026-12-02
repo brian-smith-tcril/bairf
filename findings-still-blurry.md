@@ -54,6 +54,16 @@ gnome-shell 51.1 `screenshot.js` (extracted from `/usr/lib64/gnome-shell/libshel
 
 Gradia's annotation overlay scales strokes by `pixbuf.get_width() / selW` (`_compositeStrokesOntoPixbuf`, `:778`-`:786`), not by `ui._scale`.
 
+## Upstream state of gradia-capture (checked 2026-12-02)
+
+`AlexanderVanhee/gradia-capture` (renamed from `gradia-companion`), `master` at `0b7e47e` (2026-10-16):
+
+- The installed `extension.js`, `screenshotStore.js`, `gradiaIntegration.js` and `settings.js` are byte-identical to `src/` at `0b7e47e`.
+- `src/extension.js:406` and `:413` still assign `Main.screenshotUI.open` and `Main.screenshotUI._saveScreenshot` on the instance; `:618`-`:619` still crop at `ui._getSelectedGeometry(true)` and `ui._scale`. No file in `src/` calls `get_monitor_scale` or takes a per-monitor capture.
+- All 23 issues and 21 pull requests, listed by title: none is about blur, sharpness, scale or mixed-scale monitors.
+- Open PR `AlexanderVanhee/gradia-capture#40` ("Fix regressions on GNOME 51"): no added or removed line touches `_saveScreenshot`, `_scale`, `_stageScreenshot`, `_getSelectedGeometry` or `composite_to_stream`.
+- Branches `pin`, `selection`, `save-as`: no diff against `master` on `ui._scale` or `_stageScreenshot`.
+
 ## Not established
 
 - Which screenshot showed the size change. The only file saved since the extension could have loaded is the stock-sized 12:11:31 one; with `gradia-integration` enabled this extension cannot change the saved size.
