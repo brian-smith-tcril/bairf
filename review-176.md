@@ -190,3 +190,15 @@ It changes the middle of what is read, not the start. `Card.ImageCap` is the car
 
 Where the reordering comes from: entry 4, the picture in rpenido's comment on #152; no Figma link or written reason was found.
 
+### 12. Can the `Course` badge be seen on the placeholder image?
+
+Status: pending https://github.com/openedx/frontend-app-catalog/pull/176#discussion_r4771600766 (Brian's own draft, written on GitHub 2026-12-02 in the same pending review at 71a7a32816, not drafted here; anchored on `src/generic/course-card/index.tsx` line 56, the badge's `className="bg-light-500 text-dark-900"`; a Figma and This PR picture side by side; it says the Figma seems to assume a different placeholder colour and the badge blends into the placeholder here, that changing the badge colours would stop them matching other MFEs, and that changing the placeholder looks like the only real option, "but I'd like to hear from design on that one")
+Rests on: `src/assets/images/no-course-image.svg`, `src/generic/course-image/index.ts`, `src/generic/course-card/index.tsx` at 71a7a32816; the running app at 71a7a32816
+
+Its background cannot. The two colours are the same value.
+
+- `no-course-image.svg` fills its whole area with `#E1DDDB`. The badge's `bg-light-500` computes to `rgb(225, 221, 219)` in the page, which is `#E1DDDB`. Only the badge's text shows.
+- The placeholder is not from this PR: it arrived in 32e3438 ("Home page banner section (#7)", 2025-09-04) and this PR does not change it. The badge is what is new. The same file is also the course about page's placeholder (`CourseMedia.tsx`, `CourseAboutCourseImageSlot`), so changing it changes that page too.
+- It shows only where a course or pathway has no image or the image fails to load. In the demo all five cards fall back, because the mock's image paths do not exist on the LMS.
+- "Other MFEs": checked for one, openedx/frontend-app-learner-dashboard#879 (`bg-light-500`, `text-dark-900`; entry 3). No other app was checked.
+
