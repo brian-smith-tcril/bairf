@@ -4,3 +4,4 @@ issues:
 
 prs:
 openedx/frontend-app-learning#2282
+openedx/frontend-app-learning#2287
