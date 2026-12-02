@@ -102,6 +102,16 @@ Same numbers at both widths, and in `rtl` the inline-start edge is the right one
 - Not checked: Firefox and Safari. `CourseCard.test.tsx` asserts `toHaveClass('catalog-card-badge', ...)` and would change with it.
 - Brian is trying this in the code worktree as this is written: `src/generic/catalog-card-badge/index.tsx` uncommitted, `'position-absolute m-2 py-1 px-2 font-weight-normal'`. `m-2` is 8px; `m-3` is the PR's 16px.
 
+rpenido's extraction question, looked into 2026-12-02 at Brian's request (the answer is Brian's to give; nothing drafted):
+
+- What is duplicated: one `div` with a class list and one text child, at `src/generic/course-card/index.tsx` line 63 and `src/generic/pathway-card/index.tsx` line 70. Three classes now; two (`micro text-gray-700`) if Brian's `micro` comment lands without the redundant `font-weight-normal`.
+- What rpenido calls "inline styles" are Paragon utility classes, each already a named value in the design system. What can drift between the two files is which named size and colour was picked.
+- The comparison rpenido draws, `CatalogCardBadge`: 35 lines, a Paragon `Badge`, four classes, and one piece of logic (the inline colours apply only when both are given). No test file of its own. If Brian's badge comment lands in full it is down to `position-absolute m-3` and that one condition.
+- The org line is the smallest thing the two cards share. Also the same in both at 71a7a32816: the `Card`'s `as`/`to`/`className` and the copied Paragon TODO comment, `Card.ImageCap` with the same three props, the title's shape (org above name), the empty `Card.Section`, and the footer's start date (same message text under two ids, `getStartDateDisplay` imported across from `course-card/utils`; entry 9). A component for the org line leaves all of that as it is.
+- Neither `CatalogCardBadge` nor an org component would be public: `src/generic/index.ts` exports `CourseCard` and `PathwayCard`, and the slots wrap whole cards.
+- Paragon's `Card.Header` takes `title`, `subtitle`, `actions` and `size`; it has nothing for a line above the title, which is why the org sits inside `title`.
+- The ways to answer: leave the two lines as they are; a component for the org line alone; a component for the title (org above name), which is the shared structure and not only the shared classes; or a shared frame for both cards, which is a refactor of its own and not this PR's.
+
 Brian's pending comments on this entry (2026-12-02, his own, written on GitHub in the pending review at 71a7a32816, not drafted here):
 
 - pending https://github.com/openedx/frontend-app-catalog/pull/176#discussion_r4771787229, `src/generic/course-card/index.tsx` line 63: "It looks like Figma has this as micro", a picture of the Figma, and a suggestion replacing the line with `<div className="micro font-weight-normal text-gray-700">{courseOrg}</div>`. Facts beside it: `font-weight-normal` adds nothing on top of `micro` (measured above); `src/generic/pathway-card/index.tsx` line 70 has the same three classes on `{org}` and the suggestion does not reach it.
