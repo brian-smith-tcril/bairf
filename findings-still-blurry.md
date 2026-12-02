@@ -64,6 +64,29 @@ Gradia's annotation overlay scales strokes by `pixbuf.get_width() / selW` (`_com
 - Open PR `AlexanderVanhee/gradia-capture#40` ("Fix regressions on GNOME 51"): no added or removed line touches `_saveScreenshot`, `_scale`, `_stageScreenshot`, `_getSelectedGeometry` or `composite_to_stream`.
 - Branches `pin`, `selection`, `save-as`: no diff against `master` on `ui._scale` or `_stageScreenshot`.
 
+## Load order and hook points (read 2026-12-02)
+
+Enable order, gnome-shell 51.1 `extensionSystem.js`:
+
+- `_getEnabledExtensions()` (`:548`) is the session-mode extensions, then `enabled-extensions` in list order, sorted by `_compareExtensions` (`:688`): more `session-modes` entries first. Neither `metadata.json` lists `session-modes`, so list order decides.
+- `enableExtension(uuid)` (`:277`) pushes a newly enabled uuid on the end of `enabled-extensions`. `gradia-integration` is already in the list, so `sharp-screenshots@local` is enabled after it, at runtime and at every login.
+- `_callExtensionDisableWithRebase` (`:195`): disabling an extension first disables every extension enabled after it, in reverse, then re-enables them.
+
+With Gradia enabled first, its `_originalOpen` (`:384`) is the stock `open` bound to the instance, so neither prototype patch in `extension.js` (`open` at `:78`, `_saveScreenshot` at `:96`) is reached.
+
+Gradia entry points that call `_captureScreenshot` without going through `_saveScreenshot`: OCR (`:1266`), Ctrl+C (`:1301`), save-as (`:1311`).
+
+Calls that neither extension shadows, both looked up at call time:
+
+- `this._shooter.screenshot_stage_to_content()` in stock `open()` (`screenshot.js:2047`). `shell_screenshot_screenshot_stage_to_content` (`shell-screenshot.c`, tag 51.1) calls `grab_screenshot_content` synchronously, which calls `clutter_stage_paint_to_content (stage, &screenshot_rect, scale, NULL, CLUTTER_PAINT_FLAG_NO_CURSORS, &error)` with the whole-stage rect and the scale from `clutter_stage_get_capture_final_size` (maximum over the views the rect touches). `captureMonitors()` in `extension.js:43` makes the same call with one monitor's rect and scale.
+- `Shell.Screenshot.composite_to_stream(...)`, called by stock `captureScreenshot` (`screenshot.js:2812`) and by Gradia's `captureAndStoreScreenshot` (`screenshotStore.js:254`). In C it crops with `cogl_sub_texture_new (ctx, texture, x, y, width, height)` and paints the cursor at `((cursor_x - x) / scale, (cursor_y - y) / scale)` on a surface whose device scale is `scale`; nothing is resampled.
+- `Gio._promisify` returns early when `_original_<name>` already exists on the object, and `screenshot.js:23`-`:24` has already promisified both methods.
+- `ScreenshotUI` emits `closed` at the end of `_finishClosing()` (`screenshot.js:2132`).
+
+`clutter_stage_paint_to_content` (mutter 51.1 `clutter-stage.c:2824`) allocates a `round(rect.width * scale)` by `round(rect.height * scale)` texture and paints the stage with the viewport offset by `-(rect.x * scale)`, `-(rect.y * scale)`.
+
+Gradia's size label (`resolutionOverlay.js:99`-`:111`) shows the selection times the highest monitor scale.
+
 ## Not established
 
 - Which screenshot showed the size change. The only file saved since the extension could have loaded is the stock-sized 12:11:31 one; with `gradia-integration` enabled this extension cannot change the saved size.
