@@ -23,6 +23,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
 | 2026-12-01 | a734c56e18 | c35f8bfd52 | whole diff, PR body and all comments (no review threads exist); the #174, #175 and #185 review records; #169's body, comments and reviews; issues #152 and #153; ADR 0003; Paragon 23.23.0 and frontend-base 2.0.0-alpha.15 source read from the #183 worktree's `node_modules`; nothing run | comment review by Brian, https://github.com/openedx/frontend-app-catalog/pull/176#pullrequestreview-6139758200 (2026-12-01 21:01 UTC): two inline comments, entries 1 and 3; the body promises a follow-up comment on the custom CSS |
+| 2026-12-02 | a734c56e18 | 71a7a32816 | | |
 
 ## Ledger
 
