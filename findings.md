@@ -70,3 +70,7 @@ Master at `ed620369` (openedx/frontend-app-learning#2284) locks Paragon 23.24.0;
 - Observed, one full `npm run test` with a temporary log line in `silenceMessage` (302 silenced messages): on the #3043 line exactly those 24 names fired and none of the five. Every name on the other lines fired too: `Icon`, `Exam`, `ExamWrapper`, `LtiProviderExamInstructions`, `RestProviderInstructions`, `Overlay`, `OverlayTrigger`, `findDOMNode`, both React Router flags. No pattern in the list is dead.
 - With the five names removed, a full run printed 0 "Support for defaultProps" lines and 0 "Expected test not to call console." failures.
 - `src/product-tours/ProductTours.test.jsx` failed in both full local runs (2 to 4 tests: "Exceeded timeout of 5000 ms" and "Unable to find role=button name Okay"), with and without the removal. Alone, the file passed 1 of 2 runs and the "for eligible existing users" block passed 3 of 3. CI `tests` on `ed620369` is green. Local load was high (8 cores, load average 13). Read as a load-sensitive flake, not looked into further.
+
+## Outcome (2026-12-03)
+
+openedx/frontend-app-learning#2289 removes the five names (`577aa30e` on fork branch `drop-fixed-paragon-silences`, based on master `9b69394f`). Tests were run on `ed620369`; `9b69394f` locks the same Paragon 23.24.0 and react-bootstrap 1.6.8. Not re-run on the new base.
