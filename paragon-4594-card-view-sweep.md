@@ -2,6 +2,8 @@
 
 For openedx/paragon#4594. Done 2026-12-04, from source on each repo's default branch; nothing was rendered or measured in a browser.
 
+Decided (Brian, 2026-12-04): Paragon 22 is ignored. It is not addressed there and not mentioned in the issue. The Paragon 22 rows below stay as a record of what was read; the four Paragon 23 call sites are summarised on their own under "On Paragon 23 only".
+
 ## What in a card inherits the wrapper's size
 
 `.pgn__card` sets no `font-size` of its own (Paragon 23.23.0, `dist/core.min.css`), so the wrapper's size reaches every piece of card text that does not pin its own.
@@ -41,6 +43,14 @@ An org code search for `CardView` (`CardView org:openedx`, 173 file hits, result
 - **The widest hits are un-sized body text on Paragon 22:** `OrgMemberCard`'s email, date and count, and the public catalog `CourseCard`'s price and pacing line, are 14px where the same markup outside a `DataTable` is 18px.
 - **`Card.Footer`'s text is the most common hit:** four call sites (catalog, learning, and two in admin-portal).
 - **No app resets the wrapper's size.** None of the five apps has a rule on `.pgn__data-table-wrapper` or `.pgn__data-table-card-view` that sets `font-size`. Two cards pin individual text in pixels instead: `TaxonomyCard`'s `18px` (there since openedx/frontend-app-authoring#622, 2023-10; it equals the base size) and `GalleryCard`'s `12px`. openedx/frontend-app-catalog#176 adds the first reset, on its own class.
+
+## On Paragon 23 only
+
+Four call sites: frontend-app-catalog, frontend-app-learning, and two in frontend-app-authoring.
+
+- **Three of the four have card text scaled by the wrapper,** and every hit is percent-sized text: `Card.Footer` text in catalog and learning, the `Chip` label in authoring's `GalleryCard`.
+- **No un-sized card text was found at these four.** Un-sized text would inherit the wrapper's size (15.75px where 18px), but none of these cards has any: `TaxonomyCard`'s description is the one candidate and it is pinned at `18px`.
+- **No reset** in any of the three apps; openedx/frontend-app-catalog#176 adds the first.
 
 ## What this did not cover
 
