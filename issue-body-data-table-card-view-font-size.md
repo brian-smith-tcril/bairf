@@ -23,6 +23,14 @@ The small size was added for the table. #1009 (released in 17.3.1) describes it 
 }
 ```
 
+**Where it hits:** a code search of the openedx org for `CardView` (default branches, 2026-12-04) finds four call sites on Paragon 23. Three have card text scaled by the wrapper, all of it percent-sized:
+
+- openedx/frontend-app-catalog, the catalog page on `master`: [`Card.Footer`'s start date](https://github.com/openedx/frontend-app-catalog/blob/f96913aba7ec72e1686066d5655a73838bf30e51/src/generic/course-card/index.tsx#L64), rendered by [this `CardView`](https://github.com/openedx/frontend-app-catalog/blob/f96913aba7ec72e1686066d5655a73838bf30e51/src/slots/CourseCatalogDataTableSlots/CatalogDataTableCardViewSlot/index.tsx#L31).
+- openedx/frontend-app-learning, the course-exit recommendations: [`Card.Footer`'s text](https://github.com/openedx/frontend-app-learning/blob/a40b7da88615ea7b5f831d3b7043eeea6b606a8f/src/courseware/course/course-exit/CourseRecommendations.jsx#L110), rendered by [this `CardView`](https://github.com/openedx/frontend-app-learning/blob/a40b7da88615ea7b5f831d3b7043eeea6b606a8f/src/courseware/course/course-exit/CourseRecommendations.jsx#L187).
+- openedx/frontend-app-authoring, the files and videos tables: [the `Chip` label in `GalleryCard`](https://github.com/openedx/frontend-app-authoring/blob/475a3dff896fdcd5f66eb0395c8e3176ee92d016/src/files-and-videos/generic/table-components/GalleryCard.jsx#L82-L84), rendered by [this `CardView`](https://github.com/openedx/frontend-app-authoring/blob/475a3dff896fdcd5f66eb0395c8e3176ee92d016/src/files-and-videos/generic/FileTable.jsx#L292).
+
+The fourth, [authoring's taxonomy list](https://github.com/openedx/frontend-app-authoring/blob/475a3dff896fdcd5f66eb0395c8e3176ee92d016/src/taxonomy/TaxonomyListPage.tsx#L216), has nothing scaled: `TaxonomyCard` pins its description at [`18px`](https://github.com/openedx/frontend-app-authoring/blob/475a3dff896fdcd5f66eb0395c8e3176ee92d016/src/taxonomy/taxonomy-card/TaxonomyCard.scss#L20). None of the four cards has text with no size of its own, which would inherit the wrapper's size as well, since `.pgn__card` sets no `font-size`. None of the three apps resets the wrapper's size; the rule in openedx/frontend-app-catalog#176 is the first.
+
 **Open question:** a fix changes the rendered text size of every existing `CardView`. Whether that is a `fix:` on `release-23.x` or waits for a major release is for the maintainers.
 
 <details>
