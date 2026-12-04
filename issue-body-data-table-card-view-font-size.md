@@ -31,7 +31,7 @@ The small size was added for the table. #1009 (released in 17.3.1) describes it 
 
 The fourth, [authoring's taxonomy list](https://github.com/openedx/frontend-app-authoring/blob/475a3dff896fdcd5f66eb0395c8e3176ee92d016/src/taxonomy/TaxonomyListPage.tsx#L216), has nothing scaled: `TaxonomyCard` pins its description at [`18px`](https://github.com/openedx/frontend-app-authoring/blob/475a3dff896fdcd5f66eb0395c8e3176ee92d016/src/taxonomy/taxonomy-card/TaxonomyCard.scss#L20). None of the four cards has text with no size of its own, which would inherit the wrapper's size as well, since `.pgn__card` sets no `font-size`.
 
-**Open question:** a fix changes the rendered text size of every existing `CardView`. Whether that is a `fix:` on `release-23.x` or waits for a major release is for the maintainers.
+**Release:** this is a `fix:` on `release-23.x`. It changes the rendered text size of existing `CardView` cards, so the PR includes before and after screenshots to show that the visual difference is small.
 
 <details>
 <summary> Claude Plan </summary>
@@ -41,6 +41,6 @@ Two candidate fixes, to choose between:
 1. **Reset in the card view.** Add `font-size: var(--pgn-typography-font-size-base)` to `.pgn__data-table-card-view` in `src/DataTable/index.scss`. One rule, and the table, status lines and footer keep the small size. It pins card text to the base size whatever the `DataTable` is nested in.
 2. **Scope the small size to the table.** Move `font-size` off `.pgn__data-table-wrapper` and onto the parts the #1009 review named: the table contents and the "Showing x of y" status text above and below them. Cards then inherit from the page like any other card. It touches more selectors, and anything else in the wrapper that relied on the inherited small size has to be checked.
 
-Either way: compare the `DataTable` docs page's table and card view examples before and after, and note the change in rendered card text size in the release notes.
+Either way: screenshot the `DataTable` docs page's table and card view examples before and after for the PR, and note the change in rendered card text size in the release notes.
 
 </details>
