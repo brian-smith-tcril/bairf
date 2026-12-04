@@ -148,6 +148,7 @@ Brian, 2026-12-04, on what is left of `cards.scss` at e739287ac6, the `.catalog-
 - The rule resets to a Paragon token, so it follows a theme. Master's catalog page has had the shrunken card text all along; this rule changes that page's existing course cards as well as fixing the new badge.
 - Two searches of openedx/paragon's issues ("CardView font-size", "DataTable CardView font size small cards") found nothing filed.
 - Drafted for Paragon on Brian's word (2026-12-04): `issue-body-data-table-card-view-font-size.md`, row in `UPSTREAM.md`; created on his word the same day as openedx/paragon#4594, https://github.com/openedx/paragon/issues/4594, status in-review. Title: "DataTable's small font size also shrinks the text in CardView cards". The rule and the wrapper were checked on `release-23.x` at bef2e1461c (`src/DataTable/index.scss` lines 13-14, `src/DataTable/index.jsx` line 229).
+- Org sweep for openedx/paragon#4594 (Brian's ask, 2026-12-04): `paragon-4594-card-view-sweep.md`. Ten `CardView` call sites in five apps; nine have card text scaled by the wrapper, and no app resets the wrapper's size. Two things it found that the issue body as posted gets wrong or leaves out, not yet edited there: un-sized card text inherits the wrapper's size too (`.pgn__card` sets no `font-size`), where the body says "every percent-sized piece of text"; and on Paragon 22 the wrapper is `.875rem` (14px), not `87.5%`.
 
 ### 4. What changes for a site that has no pathways?
 
