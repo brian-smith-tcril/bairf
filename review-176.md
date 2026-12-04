@@ -147,7 +147,7 @@ Brian, 2026-12-04, on what is left of `cards.scss` at e739287ac6, the `.catalog-
 - What it shrinks in a card is whatever is sized in percent: the badge (`--pgn-typography-badge-font-size: 75%`), `Card.Footer`'s text (`--pgn-typography-footer-text-font-size`, which is `--pgn-typography-font-size-xs`, `75%`) and anything on `x-small`. Computed from the default theme's tokens, 18px base: 13.5px outside a `DataTable`, 11.8px inside one. Rem-sized text (`micro`, `0.688rem`) is not affected.
 - The rule resets to a Paragon token, so it follows a theme. Master's catalog page has had the shrunken card text all along; this rule changes that page's existing course cards as well as fixing the new badge.
 - Two searches of openedx/paragon's issues ("CardView font-size", "DataTable CardView font size small cards") found nothing filed.
-- Drafted for Paragon on Brian's word (2026-12-04): `issue-body-data-table-card-view-font-size.md`, row in `UPSTREAM.md`, status unpublished, not created. Proposed title: "DataTable's small font size also shrinks the text in CardView cards". The rule and the wrapper were checked on `release-23.x` at bef2e1461c (`src/DataTable/index.scss` lines 13-14, `src/DataTable/index.jsx` line 229).
+- Drafted for Paragon on Brian's word (2026-12-04): `issue-body-data-table-card-view-font-size.md`, row in `UPSTREAM.md`; created on his word the same day as openedx/paragon#4594, https://github.com/openedx/paragon/issues/4594, status in-review. Title: "DataTable's small font size also shrinks the text in CardView cards". The rule and the wrapper were checked on `release-23.x` at bef2e1461c (`src/DataTable/index.scss` lines 13-14, `src/DataTable/index.jsx` line 229).
 
 ### 4. What changes for a site that has no pathways?
 
