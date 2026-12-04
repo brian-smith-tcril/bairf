@@ -139,6 +139,15 @@ History: on #169 ChrisChV asked on `src/style.scss` "Why does the course badge h
 
 Not part of this entry: the inline `style` carrying `categoryBackgroundColor` and `categoryTextColor` on the pathway badge (entry 10).
 
+Brian, 2026-12-04, on what is left of `cards.scss` at e739287ac6, the `.catalog-card-view { font-size: var(--pgn-typography-font-size-base); }` rule from that commit, applied through `CardView`'s `className` in `CatalogDataTableCardViewSlot/index.tsx` line 32: his gut is that it is reasonable, and he asked why Paragon shrinks the text in the first place. Where it comes from:
+
+- `src/DataTable/index.scss` line 14 in `@openedx/paragon` 23.23.0: `.pgn__data-table-wrapper { font-size: var(--pgn-typography-font-size-sm); }`, and that token is `87.5%`. The wrapper holds everything `DataTable` renders, `CardView` included.
+- It was added on purpose, for tables, in openedx/paragon#1009 (monteri, merged 2022-01-06, released in 17.3.1; one line, `font-size: $font-size-sm`). The body: "Font size equals to `$font-size-sm` for all elements in the table." adamstankiewicz's review (https://github.com/openedx/paragon/pull/1009#discussion_r779556156) asked for it to follow the Figma spec for `DataTable`: "the font sizes within the filters and actions stay normal size, but the "Showing 1 - 50..." both above and below the table contents and the table contents themselves should have `$font-size-sm`". monteri: "Now I placed `font-size: $font-size-sm;` only for the wrapper so it made the expected result as in the Figma".
+- `CardView.jsx` already existed in `src/DataTable` at that commit (a7f487f12d). Nothing in the PR's body, comments or review mentions cards. So the small text is intentional for the table and its status lines; cards inside the same wrapper inherit it as a side effect no one decided.
+- What it shrinks in a card is whatever is sized in percent: the badge (`75%` through `--pgn-typography-font-size-xs`) and anything on `x-small` or the footer text token. Rem-sized text (`micro`, `0.688rem`) is not affected.
+- The rule resets to a Paragon token, so it follows a theme. Master's catalog page has had the shrunken card text all along; this rule changes that page's existing course cards as well as fixing the new badge.
+- Two searches of openedx/paragon's issues ("CardView font-size", "DataTable CardView font size small cards") found nothing filed.
+
 ### 4. What changes for a site that has no pathways?
 
 Status: open
