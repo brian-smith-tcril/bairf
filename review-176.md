@@ -32,6 +32,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 |------|------|------|-------|---------|
 | 2026-12-01 | a734c56e18 | c35f8bfd52 | whole diff, PR body and all comments (no review threads exist); the #174, #175 and #185 review records; #169's body, comments and reviews; issues #152 and #153; ADR 0003; Paragon 23.23.0 and frontend-base 2.0.0-alpha.15 source read from the #183 worktree's `node_modules`; nothing run | comment review by Brian, https://github.com/openedx/frontend-app-catalog/pull/176#pullrequestreview-6139758200 (2026-12-01 21:01 UTC): two inline comments, entries 1 and 3; the body promises a follow-up comment on the custom CSS |
 | 2026-12-02 | a734c56e18 | 71a7a32816 | `git diff c35f8bfd52..71a7a32816` (three commits, 7 files), both thread replies and rpenido's comment of 2026-12-01 23:25 UTC; `npm ci`, `npm run lint`, `npm run test`; `npm run dev` with the body's demo patch, home page loaded in headless Chrome at 1440px and 400px with computed styles read; later the same day the cards' accessibility tree, the badge's position under five class variants in LTR and RTL, #5's review for the `course-card` classes, issue #152's pictures | comment review by Brian, https://github.com/openedx/frontend-app-catalog/pull/176#pullrequestreview-6153110532 (2026-12-02 17:28 UTC): four inline comments, entries 3 (two), 11 and 12; the body answers rpenido's extraction question |
+| 2026-12-04 | a734c56e18 | e739287ac6 | | |
 
 ## Ledger
 
