@@ -248,3 +248,21 @@ Its background cannot. The two colours are the same value.
 - It shows only where a course or pathway has no image or the image fails to load. In the demo all five cards fall back, because the mock's image paths do not exist on the LMS.
 - "Other MFEs": checked for one, openedx/frontend-app-learner-dashboard#879 (`bg-light-500`, `text-dark-900`; entry 3). No other app was checked.
 
+
+### 13. What would a shared `CatalogCard` under `CourseCard` and `PathwayCard` look like?
+
+Status: open: Brian's exploration (2026-12-04), not a blocker and not drafted. His review body of 2026-12-02 already told rpenido "I could see making a new `CatalogCard` component that gets used by both `CourseCard` and `PathwayCard`, but that's totally up to you. I'm perfectly happy with having the 2 card components separate for this PR." His concern is the two diverging, not the line count
+Rests on: `src/generic/course-card/index.tsx`, `src/generic/pathway-card/index.tsx`, both `messages.ts`, `src/generic/catalog-card-badge/index.tsx`, the three slots that render the cards, at e739287ac6; the sketch is `catalog-card-example.diff` in this worktree
+
+The two components render the same Paragon `Card` skeleton: `Card` as a `Link` or a `div`, `Card.ImageCap` with `resolveImageUrl` and `IMAGE_PLACEHOLDER`, a `CatalogCardBadge`, `Card.Header` with the org in a small `div` above the title, an empty `Card.Section`, and a `Card.Footer` with "Starts: {startDate}" from `getStartDateDisplay`.
+
+- What differs because the two things differ: the route role and its parameter, the `data-testid`, the image's alt text (name and number, or name), the badge (a fixed "Course" on theme classes, or the category's label and colours), and the subtitle (the course number, or an icon and a course count).
+- What differs for no stated reason, at e739287ac6:
+  - The org line is `micro` on `CourseCard` (line 63) and `x-small` on `PathwayCard` (line 70). Brian's `micro` comment (https://github.com/openedx/frontend-app-catalog/pull/176#discussion_r4771787229) was a suggestion block on the `CourseCard` line; 3d3fcd3135 applied it there and nowhere else. The two cards already diverged inside this PR.
+  - `isClickable` is `!isLoading` on `CourseCard` (line 44, a context line, master's) and `!isLoading && Boolean(pathwayDetailUrl)` on `PathwayCard` (line 50, entry 1's fix). A course card with no resolved route is a `div` that still presents as clickable.
+  - The badge is hidden while loading on `CourseCard` (`!isLoading &&`, line 54) and shown whenever there is a label on `PathwayCard` (line 60).
+  - `startDate` is two messages with the same text, `generic.course-card.start-date` (master's) and `generic.pathway-card.start-date` (new here).
+  - `PathwayCard` imports `getStartDateDisplay` from `../course-card/utils`.
+- The sketch: `src/generic/catalog-card/index.tsx` owns the skeleton and takes `isLoading`, `url`, `badge` (a node), `org`, `title`, `subtitle` (a node), `imageUrl`, `imageAlt`, `startDate`, `advertisedStart` and `data-testid`. `CourseCard` and `PathwayCard` keep their names, props and exports and become adapters that resolve the route, build the badge and the subtitle, and render `CatalogCard`; the three slots and their props are untouched. Six files, +125/-108: `CatalogCard` is 81 lines, `CourseCard` goes from 77 to 46, `PathwayCard` from 90 to 56.
+- What the sketch decides, each a behaviour change on one card: the org line is `micro` on both (changes `PathwayCard`); `isClickable` needs a URL on both (changes `CourseCard` when no route resolves); the badge is hidden while loading on both (changes `PathwayCard` only if it is given a label while loading); one `startDate` message under a new id, `generic.catalog-card.start-date`, which drops an id that exists on master. It leaves `getStartDateDisplay` in `course-card/utils`.
+- The diff applies cleanly to e739287ac6 (`git apply --check`). Not applied to the code worktree, not type-checked, not run, tests untouched.
