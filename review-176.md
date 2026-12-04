@@ -169,13 +169,14 @@ Fine on the rules: a new `v1` id with no `idAliases`, rendered once per pathway 
 
 ### 7. `src/generic/course-image`: what is new behaviour, and what has no reader?
 
-Status: open
+Status: open; Brian's read of the absolute-URL branch (2026-12-04) is the last bullet, a candidate comment, not drafted
 Rests on: `src/generic/course-image/index.ts` and its test, `src/generic/course-card/utils.ts`, `src/course-about/course-intro/course-media/CourseMedia.tsx`, `src/slots/CourseAboutCourseImageSlot/index.tsx` at c35f8bfd52
 
 - `onImageLoadError` (lines 41-47) is exported and has no importer outside its own test. The body says the helper is "taken from #173 so that PR can rebase on top of this stack with minimal conflicts"; #173 is closed. Same shape as `PathwayCardProps` on #175 (comment 5 there: wait until something uses it).
 - `resolveImageUrl` is not `getFullImageUrl` renamed. Two changes for `CourseCard`: an absolute `http(s)` URL is returned as is (master prefixed `lmsBaseUrl` to everything), and a missing path returns the placeholder where master returned `''`. Both look like improvements; the body describes the module as "replacing `getFullImageUrl`".
 - The module is named `course-image` and its first non-course reader is `PathwayCard`; `IMAGE_PLACEHOLDER` is `no-course-image.svg`. Brian's principle on #174: things that are not course-specific do not get course names.
 - The two existing copies of this logic are untouched: `CourseMedia.tsx` line 17 builds the URL by hand and `CourseAboutCourseImageSlot` line 23 sets the placeholder in its own `onError`. Pre-existing, not this PR's to fix; it is where `onImageLoadError` would have a reader.
+- Brian, 2026-12-04, on the absolute-URL branch of `resolveImageUrl` (lines 26-28): "a sprouted feature masquerading as a bugfix hiding in this PR". He came to it from the four `getFullImageUrl` tests removed from `src/generic/course-card/__tests__/utils.test.ts`: the prefixing case carried over to `courseImage.test.ts` (line 16, with a literal path), the three empty-path cases became one that expects the placeholder instead of `''` (line 10), and the absolute-URL case is new (line 22). What the PR offers for the branch, read at 71a7a32816 (the two commits since, 3d3fcd3135 and e739287ac6, touch none of these files by their file lists): the module arrives in 143557d, `feat: add pathway card and catalog card badges`, whose message has no body; the PR body says only "replacing `getFullImageUrl`" and that the helper is "taken from #173", which is closed (navinkarkera, 2026-11-02) and whose body does not mention image URLs. Every `imageUrl` in `src/__mocks__` at that head is site-relative, course and pathway alike, so the only absolute URL the branch ever sees is the `cdn.example.com` one in its own test. Its two callers are `CourseCard` (line 49) and `PathwayCard` (line 55). Not checked: whether the platform's search endpoint can return an absolute `image_url` on any configuration.
 
 ### 8. Do course-only tests change because of the pathway rows?
 
