@@ -275,3 +275,15 @@ A third render, at Brian's ask (2026-12-07, "what does the PR code look like wit
 Without `mb-3` the first card starts where the container's 8 pixels of bottom padding end. Against master at 1440 that is 3.75 more under the heading text and 6 less under the button. Stuck, the two PR renders are the same at every width (container 60 tall, same positions), as the margin is outside the bar. Images: `images/renders-adff1ce5dc/compare-mb3-1440.png` (master, PR, PR without `mb-3`, top to bottom) and `compare-mb3-375.png` (same order, left to right).
 
 Brian's read of the three renders (2026-12-07), two findings for the categorizing step, neither drafted. (a) Between master and the PR as it is, what differs is the gap from the bottom of the Refine button to the first card, which is bigger on the PR (14 against 24 at 1440). (b) Separately: on master "My Courses" and Refine look vertically aligned, and on the PR "Courses" sits raised against the button's centre (0 against -4.25; entry 13's item 4). Both are this PR's, from 8885265, and hold at every width rendered. For (b) the raise is the `h3` class's 8 pixel bottom margin on the `Stack`, centred with it in the row; it is in the stuck renders too.
+
+The Figma's frame for the same row (Brian's screenshot, 2026-12-07, `images/figma-courses-heading-2026-12-07.png`, 2576 by 341 pixels: the icon and "Courses" at the left, Refine at the right, the top of the first course card below). Measured from the image's pixels by script; the scale is not known and was taken as 2.4 to 2.5 image pixels per CSS pixel, from the Refine button's height (106 image pixels against the app's 44) and the heading's capital letter (41 image pixels at a 22px font). The same three quantities were re-measured from the renders' pixels, letter and border edges, so they compare like for like:
+
+| CSS pixels | Figma | master | PR | PR without `mb-3` |
+|---|---|---|---|---|
+| Refine button bottom to first card | 27 to 28 | 14 | 24 | 8 |
+| heading capital's centre minus button centre | about -0.75 | 0 | -4.75 | -4.75 |
+| heading icon's centre minus button centre | about -0.1 | no icon | -3 | -3 |
+
+So the Figma's gap under Refine is the PR's or slightly more, nowhere near master's, and without `mb-3` the PR would be about 19 short of it. The Figma has the heading, its icon and the button on one centre line; the PR's heading and icon ride 3 to 5 high (finding (b)).
+
+Also in the frame, from sampled pixels: the icon is a light grey, about `#A7A7A7`, and the heading text about `#434343`; the PR renders both in `rgb(69, 69, 69)`. That is entry 8's held colour question, and the Figma still shows the lighter icon after its 2026-11-26 edit. The icon's ink is about 26.5 by 19 against the render's 22 by 17; rough, at this scale, and not chased.
