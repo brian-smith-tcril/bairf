@@ -29,6 +29,34 @@ In the three openedx applications on Paragon 23 that use `CardView`, rendered wi
 
 On the catalog page the footer becomes the size it already is on the catalog home page, where the same card is outside a `DataTable`.
 
+## Screenshots
+
+Docs site, the card view example on the `DataTable` data views page:
+
+| Before | After |
+|---|---|
+| <!-- card-view-before.png --> | <!-- card-view-after.png --> |
+
+frontend-app-catalog, the catalog page:
+
+| Before | After |
+|---|---|
+| <!-- catalog-courses-before.png --> | <!-- catalog-courses-after.png --> |
+
+frontend-app-learning, the course-exit recommendations:
+
+| Before | After |
+|---|---|
+| <!-- learning-recommendations-before.png --> | <!-- learning-recommendations-after.png --> |
+
+frontend-app-authoring, the Files gallery:
+
+| Before | After |
+|---|---|
+| <!-- authoring-files-before.png --> | <!-- authoring-files-after.png --> |
+
+The application renders use made-up data; how each was made is under "Manual testing". The docs site's table example, the catalog home page and authoring's taxonomy list are not shown because their before and after renders are byte-identical.
+
 ## Testing
 
 - `npm run lint`: passes (stylelint, eslint, and the workspaces' own lint).
