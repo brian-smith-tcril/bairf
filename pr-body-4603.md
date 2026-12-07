@@ -41,21 +41,29 @@ frontend-app-catalog, the catalog page:
 
 | Before | After |
 |---|---|
-| <!-- catalog-courses-before.png --> | <!-- catalog-courses-after.png --> |
+| <img width="2144" height="985" alt="catalog-courses-before" src="https://github.com/user-attachments/assets/3234cafa-8036-4885-b1b6-0d3ec2d42362" /> | <img width="2144" height="990" alt="catalog-courses-after" src="https://github.com/user-attachments/assets/9c28ce8f-f67b-47d0-af21-3aa7eb48045d" /> |
 
 frontend-app-learning, the course-exit recommendations:
 
 | Before | After |
 |---|---|
-| <!-- learning-recommendations-before.png --> | <!-- learning-recommendations-after.png --> |
+| <img width="2624" height="1016" alt="learning-recommendations-before" src="https://github.com/user-attachments/assets/044bb386-4690-4dd3-af3e-cec4536b9196" /> | <img width="2624" height="1022" alt="learning-recommendations-after" src="https://github.com/user-attachments/assets/756a3d23-caf3-4515-95e3-dd593dccef09" /> |
 
 frontend-app-authoring, the Files gallery:
 
 | Before | After |
 |---|---|
-| <!-- authoring-files-before.png --> | <!-- authoring-files-after.png --> |
+| <img width="2560" height="1171" alt="authoring-files-before" src="https://github.com/user-attachments/assets/9e1db0c4-2a83-4e17-bf3b-329a76e9e5e1" /> | <img width="2560" height="1171" alt="authoring-files-after" src="https://github.com/user-attachments/assets/565f005a-c916-4d7f-bcff-9fd8abae118d" /> |
 
-The application renders use made-up data; how each was made is under "Manual testing". The docs site's table example, the catalog home page and authoring's taxonomy list are not shown because their before and after renders are byte-identical.
+frontend-app-catalog, the home page, where the same card is outside a `DataTable` (identical before and after):
+
+<img width="2528" height="753" alt="catalog-home-after" src="https://github.com/user-attachments/assets/608428e6-5125-4d1f-81a5-8670f9af6848" />
+
+frontend-app-authoring, the taxonomy list (identical before and after):
+
+<img width="2560" height="858" alt="authoring-taxonomy-after" src="https://github.com/user-attachments/assets/25482039-39c2-4e07-a59a-4215ab18089c" />
+
+The application renders use made-up data; how each was made is under "Manual testing". The docs site's table example is not shown because its before and after renders are byte-identical.
 
 ## Testing
 
