@@ -1,0 +1,23 @@
+{
+  "mode": "cardview",
+  "path": "/card-view-harness",
+  "wrapperFontSize": "15.75px",
+  "cardViewFontSize": "18px",
+  "cardViewRule": [
+    ".pgn__data-table-card-view { font-size: var(--pgn-typography-font-size-base); padding: 0 var(--pgn-spacing-data-table-padding-x); }"
+  ],
+  "cards": 3,
+  "sizes": {
+    "div.pgn__card-header-title-sm = 18px": "Introduction to Data Analysis",
+    "span.sr-only = 14px": "Schools and Partners",
+    "div.pgn__card-header-subtitle-sm = 14px": "OpenedX",
+    "div.pgn__card-footer-text.vertical = 13.5px": "Course"
+  },
+  "height": 478.765625,
+  "clip": {
+    "x": 0,
+    "y": 50,
+    "width": 1312,
+    "height": 510.765625
+  }
+}

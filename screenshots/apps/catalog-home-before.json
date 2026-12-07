@@ -1,0 +1,23 @@
+{
+  "mode": "plain",
+  "path": "/catalog/",
+  "wrapperFontSize": null,
+  "cardViewFontSize": null,
+  "cardViewRule": [
+    ".pgn__data-table-card-view { padding: 0 var(--pgn-spacing-data-table-padding-x); }"
+  ],
+  "cards": 3,
+  "sizes": {
+    "div.pgn__card-header-title-sm = 18px": "Test course 1",
+    "div = 14px": "123",
+    "span.badge.badge-light = 10.5px": "OpenEdx",
+    "div.pgn__card-footer-text.vertical = 13.5px": "Starts: Winter 2025"
+  },
+  "height": 344.53125,
+  "clip": {
+    "x": 8,
+    "y": 484.984375,
+    "width": 1264,
+    "height": 376.53125
+  }
+}

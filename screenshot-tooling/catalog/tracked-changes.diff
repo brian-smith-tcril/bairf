@@ -1,0 +1,49 @@
+diff --git a/package.json b/package.json
+index d5360bf..c391ab0 100644
+--- a/package.json
++++ b/package.json
+@@ -35,7 +35,7 @@
+     "build:packages": "make build-packages",
+     "clean": "make clean",
+     "clean:packages": "make clean-packages",
+-    "dev": "PORT=1998 PUBLIC_PATH=/catalog openedx dev",
++    "dev": "PORT=1997 PUBLIC_PATH=/catalog openedx dev",
+     "dev:site": "make dev-site",
+     "dev:packages": "make dev-packages",
+     "i18n_extract": "openedx formatjs extract",
+diff --git a/site.config.dev.tsx b/site.config.dev.tsx
+index ac98eb6..ef6958a 100644
+--- a/site.config.dev.tsx
++++ b/site.config.dev.tsx
+@@ -7,7 +7,7 @@ import '@openedx/frontend-base/shell/style';
+ const siteConfig: SiteConfig = {
+   siteId: 'catalog-dev',
+   siteName: 'Catalog Dev',
+-  baseUrl: 'http://apps.local.openedx.io:1998',
++  baseUrl: 'http://apps.local.openedx.io:1997',
+   lmsBaseUrl: 'http://local.openedx.io:8000',
+   cmsBaseUrl: 'http://studio.local.openedx.io:8001',
+   loginUrl: 'http://local.openedx.io:8000/login',
+diff --git a/src/data/catalog-search/api.ts b/src/data/catalog-search/api.ts
+index 29ad6de..db402dc 100644
+--- a/src/data/catalog-search/api.ts
++++ b/src/data/catalog-search/api.ts
+@@ -1,5 +1,7 @@
+ import { camelCaseObject, getAuthenticatedHttpClient } from '@openedx/frontend-base';
+ 
++import { mockCatalogSearchResponse } from '@src/__mocks__';
++
+ import { DEFAULT_PAGE_SIZE, DEFAULT_PAGE_INDEX } from './constants';
+ import { getCatalogSearchUrl } from './urls';
+ import { addFiltersToFormData } from './utils';
+@@ -59,6 +61,10 @@ const normalizeCatalogSearchResponse = (data: any): CatalogSearchResponse => {
+ export const fetchCatalogSearch = async (
+   params: CatalogSearchParams,
+ ): Promise<CatalogSearchResponse> => {
++  // Demo only: serve the bundled mock instead of the backend, so the pathway
++  // cards can be reviewed without a backend that returns pathways.
++  return mockCatalogSearchResponse;
++
+   const {
+     enableCourseSortingByStartDate = false,
+     filters = {},

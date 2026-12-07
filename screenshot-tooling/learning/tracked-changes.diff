@@ -1,0 +1,30 @@
+diff --git a/site.config.dev.tsx b/site.config.dev.tsx
+index 105534c..7361547 100644
+--- a/site.config.dev.tsx
++++ b/site.config.dev.tsx
+@@ -1,6 +1,7 @@
+ import { EnvironmentTypes, SiteConfig, footerApp, headerApp, shellApp } from '@openedx/frontend-base';
+ 
+ import { learningApp } from './src';
++import CardViewHarness from './src/CardViewHarness';
+ 
+ import '@openedx/frontend-base/shell/style';
+ 
+@@ -19,6 +20,7 @@ const siteConfig: SiteConfig = {
+     headerApp,
+     footerApp,
+     learningApp,
++    { appId: 'card-view-harness', routes: [{ path: '/card-view-harness', Component: CardViewHarness }] },
+   ],
+   // The other apps Learning links to, where Tutor's development mode serves them.
+   externalRoutes: [
+diff --git a/src/courseware/course/course-exit/CourseRecommendations.jsx b/src/courseware/course/course-exit/CourseRecommendations.jsx
+index 16f8233..b5c551e 100644
+--- a/src/courseware/course/course-exit/CourseRecommendations.jsx
++++ b/src/courseware/course/course-exit/CourseRecommendations.jsx
+@@ -204,4 +204,5 @@ CourseRecommendations.propTypes = {
+   variant: PropTypes.string.isRequired,
+ };
+ 
++export { CourseCard }; // throwaway: for the card view harness
+ export default CourseRecommendations;

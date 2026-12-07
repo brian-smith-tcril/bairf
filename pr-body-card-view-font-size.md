@@ -18,12 +18,24 @@ Computed font sizes on the docs site's `DataTable` data views page, default them
 
 The table example on the same page renders byte-identically before and after.
 
+In the three openedx applications on Paragon 23 that use `CardView`, rendered with made-up data:
+
+| Application | Card view | What changes | Before | After |
+|---|---|---|---|---|
+| frontend-app-catalog | Catalog page | `Card.Footer` text (the start date) | 11.8px | 13.5px |
+| frontend-app-learning | Course-exit recommendations | `Card.Footer` text ("Course") | 11.8px | 13.5px |
+| frontend-app-authoring | Files gallery | File-type `Chip` label | 11.8px | 13.5px |
+| frontend-app-authoring | Taxonomy list | Nothing; byte-identical | | |
+
+On the catalog page the footer becomes the size it already is on the catalog home page, where the same card is outside a `DataTable`.
+
 ## Testing
 
 - `npm run lint`: passes (stylelint, eslint, and the workspaces' own lint).
 - `npm run test`: 144 suites, 1003 tests, 97 snapshots pass.
 - Docs site, `/components/datatable/dataviews/`, with and without the change: the measurements above, in full under "Manual testing".
-- Not tested: themes other than the docs site's default, a right-to-left layout, the `example` app, a consuming application.
+- frontend-app-catalog, frontend-app-learning and frontend-app-authoring, with and without the change: the table above, in full under "Manual testing".
+- Not tested: themes other than the docs site's default, a right-to-left layout, the `example` app, and the learning and authoring pages against a backend with real data.
 
 ## Decisions
 
@@ -82,13 +94,41 @@ The sample card has no `Badge` and no `Card.Footer` text, so these were measured
 | `<span class="badge badge-light">` | in `body`, outside any `DataTable` | 13.5px |
 | `Card.Footer`'s text element (`.pgn__card-footer-text` in `.pgn__card-footer`) | in a card inside the card view | 13.5px |
 
+## Consuming applications
+
+The three openedx applications on Paragon 23 that render cards with `CardView`, each at its default branch on 2026-12-07 with the Paragon version in its lockfile. No backend and no sign-in were used; the rows are made up.
+
+"Before" is the application as installed. "After" is the same install with the one declaration this change adds to Paragon's built `core.min.css` inserted into the application's installed copy of that file: `font-size:var(--pgn-typography-font-size-base);` in `.pgn__data-table-card-view`. Paragon was built with and without the change, and that inserted declaration is the only difference between the two `core.min.css` files. Each page's stylesheets were read back to confirm which form of the rule was live.
+
+How each was rendered:
+
+- **frontend-app-catalog** (f96913a, Paragon 23.23.0): the real catalog page (`/catalog/courses`) and home page (`/catalog/`), with `fetchCatalogSearch` returning the repository's bundled `mockCatalogSearchResponse`.
+- **frontend-app-learning** (817d7a4, Paragon 23.24.0): the `CourseCard` from `CourseRecommendations.jsx` on a temporary route, inside a `DataTable` and `CardView` with the same props and wrapping markup as `CourseRecommendations`, with four made-up courses.
+- **frontend-app-authoring** (9e0c4fcc, Paragon 23.23.3): `GalleryCard` and `TaxonomyCard` on a temporary page, each inside a `DataTable` and `CardView` with the props copied from `FileTable.jsx` and `TaxonomyListPage.tsx`, with made-up files and taxonomies. Paragon's and the brand's stylesheets were linked at the start of `<head>`, where frontend-platform puts them. The Files toolbar's sort and view controls are not in the render.
+
+| Application | Card view | Text | Before | After |
+|---|---|---|---|---|
+| catalog | Catalog page, `CourseCard` | `Card.Footer` text ("Starts: Winter 2025") | 11.8125px | 13.5px |
+| catalog | Catalog page, `CourseCard` | Title, course number, org badge | 18px, 14px, 10.5px | 18px, 14px, 10.5px |
+| catalog | Catalog page | Height of the `DataTable` wrapper | 460.4px | 463.0px |
+| catalog | Home page, the same card outside a `DataTable` | `Card.Footer` text | 13.5px | 13.5px |
+| learning | Course-exit recommendations, `CourseCard` | `Card.Footer` text ("Course") | 11.8125px | 13.5px |
+| learning | Course-exit recommendations, `CourseCard` | Title, subtitle | 18px, 14px | 18px, 14px |
+| learning | Course-exit recommendations | Height of the `DataTable` wrapper | 476.1px | 478.8px |
+| authoring | Files gallery, `GalleryCard` | File-type `Chip` label | 11.8125px | 13.5px |
+| authoring | Files gallery, `GalleryCard` | File name | 12px | 12px |
+| authoring | Files gallery | Height of the rendered section | 585.5px | 585.5px |
+| authoring | Taxonomy list, `TaxonomyCard` | Title, org count, description, "Read only" badge | 22px, 18px, 18px, 12px | 22px, 18px, 18px, 12px |
+
+After the change the catalog page's card footer is the size it already is on the home page. The catalog home page and the authoring taxonomy list render byte-identically before and after.
+
 ## Not tested
 
 - Any theme other than the docs site's default.
 - A right-to-left layout.
 - The `example` app.
-- A consuming application.
-- `Card.Footer`'s text before the change was not measured; it uses the same 75% size as `Badge`.
+- The learning and authoring pages themselves, with a backend and real data; the Videos page, which uses the same `GalleryCard`.
+- `Card.Footer`'s text before the change was not measured on the docs site; in catalog and learning it was 11.8125px.
 
 </details>
 
