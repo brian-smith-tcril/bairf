@@ -1,0 +1,21 @@
+{
+  "container": {
+    "rect": {
+      "top": 0
+    }
+  },
+  "scrollY": 746,
+  "stuckClass": true,
+  "barTop": 0,
+  "barZIndex": "auto",
+  "cardsOverlappingBarBox": 2,
+  "topmostAtSamplePoints": {
+    "BAR": 30,
+    "CARD": 20
+  },
+  "notBarExamples": {
+    "CARD: img.pgn__card-image-cap.w-100.show": 8,
+    "CARD: div.pgn__card-header": 11,
+    "CARD: button.btn-icon.btn-icon-primary.btn-icon-md": 1
+  }
+}

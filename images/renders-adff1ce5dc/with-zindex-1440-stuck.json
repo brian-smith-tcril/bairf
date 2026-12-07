@@ -1,0 +1,16 @@
+{
+  "container": {
+    "rect": {
+      "top": 0
+    }
+  },
+  "scrollY": 746,
+  "stuckClass": true,
+  "barTop": 0,
+  "barZIndex": "2",
+  "cardsOverlappingBarBox": 2,
+  "topmostAtSamplePoints": {
+    "BAR": 50
+  },
+  "notBarExamples": {}
+}
