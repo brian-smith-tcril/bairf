@@ -154,6 +154,7 @@ Brian, 2026-12-04, on what is left of `cards.scss` at e739287ac6, the `.catalog-
 - Decided (Brian, 2026-12-04): the issue does not say that no app resets the wrapper's size or that openedx/frontend-app-catalog#176's rule is the first; the goal of the issue is that nobody needs that workaround. The sentence was posted at 20:05 UTC and removed from the body the same day.
 - Decided (Brian, 2026-12-04): the fix is a `fix:`, not a change that waits for a major release; the PR should carry comparison screenshots to show the visual difference is minimal. The body draft's "Open question" paragraph is rewritten as "Release" to say so, and the plan's last line asks for the screenshots; drafted in `issue-body-data-table-card-view-font-size.md` and posted to the issue on Brian's word the same day.
 - Settled (Brian, 2026-12-04): openedx/paragon#4594's body has stopped moving; its `UPSTREAM.md` row reads `settled`. No plan or implementation has been asked for.
+- Taken up (Brian, 2026-12-04): the fix for openedx/paragon#4594 is its own effort, `task/card-view-font-size`. From then on the live mirror of the issue body is the copy in that effort's worktree; the copy here is the body as it stood on 2026-12-04 and is not updated again. Brian chose the card-view reset over scoping the small size to the table.
 
 ### 4. What changes for a site that has no pathways?
 
