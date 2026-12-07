@@ -234,6 +234,26 @@ Not from adff1ce5dc: 8885265, the PR's first commit (2026-10-28), replaced maste
 
 Size of a fix: the one element in `CoursesPanel/index.jsx`. The text goes in an `h3` element (the level under "My Learning"), with the icon beside it in the row; the `h3` then carries the heading margin itself, which is also where item 4 of entry 13 gets settled. Not written or tried.
 
+A candidate for the block, at Brian's ask ("how would we change this block to have an actual semantic h3? would we do h3 in an h3 styled div?", 2026-12-07); built up from no classes and rendered by the same script, one class at a time, edits thrown away afterwards (`screenshot-tooling/real-h3-candidate.diff`). Not an `h3` inside an `h3`-styled `div`: with a real `h3` holding the text, the `h3` class on the `Stack` does nothing the element does not, and its margin would add to the element's. `Stack` cannot be the `h3` (it renders a `div` and has no element prop), and a `div` inside an `h3` is not valid, so the `h3` goes inside the `Stack`, around the text only.
+
+```jsx
+<Stack direction='horizontal' gap={2}>
+  <Icon src={ImportContacts} />
+  <h3 className='mb-0 text-gray-700'>
+    <FormattedMessage {...messages.coursesTitle} />
+  </h3>
+</Stack>
+```
+
+- No classes at all: the text is an `H3` at 22px bold, in the headings colour (black), with the 8 pixel heading margin, so it sits 4.25 above the button's centre. The icon is already 24 by 24, `rgb(69, 69, 69)` (the body colour) and on the button's centre, so the `Stack` needs neither `h3` nor `text-gray-700`.
+- `mb-0` on the `h3`: the text goes to -0.25 from the button's centre.
+- `text-gray-700` on the `h3`: the text goes from black to `rgb(69, 69, 69)`.
+
+With both, the page is pixel for pixel the render of the PR with `mb-0` added to its `Stack` (`magick compare -metric AE` gives 0 at 1440 and 375 not stuck and at 1440 stuck), so the only visible change against the PR is the alignment fix, and the heading is in the outline. Also rendered at 600 and at 375 stuck: same centring, gap to the first card still 24, no horizontal overflow.
+
+The outline that results, from the rendered page: `H1` "Learner Home" (`sr-only`), `H2` "My Learning", `H3` "Courses", then each course title, which is also an `H3`. So "Courses" would be a sibling of the course titles under it, where master has them one level under its `H2`. The course titles are not in this PR's diff.
+
+
 ### 15. The `mb-3` on the heading container, and the space under the heading against master
 
 Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/878#discussion_r4830862727 (Brian's own words, nothing drafted here; one comment on `CoursesPanel/index.jsx` line 61, the `Sticky` line, in his pending review 6228188550, created 2026-12-07 19:29 UTC, not submitted, no body yet). It gives the three gaps (Figma 28, master 14, this PR 24), says `mb-3.5` matches the Figma exactly and `mb-1.5` matches master, and asks which is meant: `mb-3.5` if the extra margin against master is intentional, `mb-1.5` if not; `compare-mb-variants-1440.png` is under a details fold. Finding (b), the heading's vertical alignment, is not in it. Began as Brian's first finding on his fresh read ("the mb-3 stands out to me")

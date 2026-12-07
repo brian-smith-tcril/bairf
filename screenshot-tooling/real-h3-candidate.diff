@@ -1,0 +1,16 @@
+diff --git a/src/containers/CoursesPanel/index.jsx b/src/containers/CoursesPanel/index.jsx
+index c405f22..a764ec5 100644
+--- a/src/containers/CoursesPanel/index.jsx
++++ b/src/containers/CoursesPanel/index.jsx
+@@ -59,9 +59,9 @@ export const CoursesPanel = () => {
+   return (
+     <div className="course-list-container">
+       <Sticky className="course-list-heading-container mb-3">
+-        <Stack direction='horizontal' className='h3 text-gray-700' gap={2}>
++        <Stack direction='horizontal' gap={2}>
+           <Icon src={ImportContacts} />
+-          <FormattedMessage {...messages.coursesTitle} />
++          <h3 className='mb-0 text-gray-700'><FormattedMessage {...messages.coursesTitle} /></h3>
+         </Stack>
+         <div className="course-filter-controls-container">
+           <CourseFilterControls />
