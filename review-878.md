@@ -280,10 +280,12 @@ The Figma's frame for the same row (Brian's screenshot, 2026-12-07, `images/figm
 
 | CSS pixels | Figma | master | PR | PR without `mb-3` |
 |---|---|---|---|---|
-| Refine button bottom to first card | 27 to 28 | 14 | 24 | 8 |
-| heading capital's centre minus button centre | about -0.75 | 0 | -4.75 | -4.75 |
-| heading icon's centre minus button centre | about -0.1 | no icon | -3 | -3 |
+| Refine button bottom to first card | 28 | 14 | 24 | 8 |
+| heading capital's centre minus button centre | about -0.6 | 0 | -4.75 | -4.75 |
+| heading icon's centre minus button centre | about -0.3 | no icon | -3 | -3 |
 
-So the Figma's gap under Refine is the PR's or slightly more, nowhere near master's, and without `mb-3` the PR would be about 19 short of it. The Figma has the heading, its icon and the button on one centre line; the PR's heading and icon ride 3 to 5 high (finding (b)).
+So the Figma's gap under Refine is 4 more than the PR's and twice master's, and without `mb-3` the PR would be 20 short of it. The Figma has the heading, its icon and the button on one centre line; the PR's heading and icon ride 3 to 5 high (finding (b)).
 
 Also in the frame, from sampled pixels: the icon is a light grey, about `#A7A7A7`, and the heading text about `#434343`; the PR renders both in `rgb(69, 69, 69)`. That is entry 8's held colour question, and the Figma still shows the lighter icon after its 2026-11-26 edit. The icon's ink is about 26.5 by 19 against the render's 22 by 17; rough, at this scale, and not chased.
+
+A second screenshot of the same frame, taken with Figma at 100% zoom (Brian, 2026-12-07, `images/figma-courses-heading-100pct-2026-12-07.png`, 1734 by 238 pixels), with his warning that screenshot scaling may still apply. It does: taking the Refine button as 44 tall, the image is 1.63 pixels per CSS pixel, not 1 or 2, and the first screenshot is 2.41 (their ratio, 1.48, is also the ratio of the two images' widths). The 44 is supported from inside the image: at that scale the heading's capital letter is 16 tall, which is Inter's cap height at 22px, the `h3` size. Both screenshots then give the same numbers, and the table above was corrected to them: 28 from the Refine button's bottom edge to the card's top edge (28.1 and 28.0), the heading's capital about 0.6 above the button's centre and the icon about 0.3 above it. The card's top edge is where its fill begins under a soft shadow, so the 28 is good to about one pixel. The icon's ink is 27 by 19 in both, against the render's 22 by 17.
