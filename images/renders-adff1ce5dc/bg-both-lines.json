@@ -1,0 +1,12 @@
+{
+  "container": {
+    "rect": {
+      "top": 0
+    }
+  },
+  "scrollY": 700,
+  "stuckClass": true,
+  "pageBackground": "rgb(207, 227, 247)",
+  "barBackground": "rgb(207, 227, 247)",
+  "bandBackground": "rgb(207, 227, 247)"
+}
