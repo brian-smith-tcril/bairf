@@ -256,6 +256,8 @@ With both, the page is pixel for pixel the render of the PR with `mb-0` added to
 The outline that results, from the rendered page: `H1` "Learner Home" (`sr-only`), `H2` "My Learning", `H3` "Courses", then each course title, which is also an `H3`. So "Courses" would be a sibling of the course titles under it, where master has them one level under its `H2`. The course titles are not in this PR's diff.
 
 
+Rendered at Brian's ask (2026-12-07, one render at 1440, not stuck, no comparison set): the same block with `className='text-gray-300'` on the `Icon` (`screenshot-tooling/real-h3-gray-300-icon-candidate.diff`, thrown away afterwards). The icon is 24 by 24 in `rgb(173, 173, 173)` and on the button's centre; the text is an `H3` at 22px in `rgb(69, 69, 69)`, 0.25 above the button's centre; the gap from Refine to the first card is still 24. Image: `images/renders-adff1ce5dc/render-h3-gray300-1440.png`.
+
 ### 15. The `mb-3` on the heading container, and the space under the heading against master
 
 Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/878#discussion_r4830862727 (Brian's own words, nothing drafted here; one comment on `CoursesPanel/index.jsx` line 61, the `Sticky` line, in his pending review 6228188550, created 2026-12-07 19:29 UTC, not submitted, no body yet). It gives the three gaps (Figma 28, master 14, this PR 24), says `mb-3.5` matches the Figma exactly and `mb-1.5` matches master, and asks which is meant: `mb-3.5` if the extra margin against master is intentional, `mb-1.5` if not; `compare-mb-variants-1440.png` is under a details fold. Finding (b), the heading's vertical alignment, is not in it. Began as Brian's first finding on his fresh read ("the mb-3 stands out to me")
