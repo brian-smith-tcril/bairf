@@ -1,0 +1,25 @@
+{
+  "scrollY": 376,
+  "barStuck": true,
+  "barZIndex": "2",
+  "bar": {
+    "top": 0,
+    "bottom": 60
+  },
+  "ribbon": {
+    "top": 10,
+    "bottom": 50,
+    "left": 232,
+    "right": 272,
+    "zIndex": "1000"
+  },
+  "ribbonInsideBarBox": true,
+  "topmostAtFivePointsOnTheRibbon": [
+    "RIBBON",
+    "RIBBON",
+    "RIBBON",
+    "RIBBON",
+    "RIBBON"
+  ],
+  "topmostAtStripCentre": "BAR"
+}
