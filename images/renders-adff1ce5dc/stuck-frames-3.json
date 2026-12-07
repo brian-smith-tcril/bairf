@@ -1,0 +1,72 @@
+{
+  "runs": [
+    {
+      "jumpTo": 300,
+      "before": {
+        "top": 146,
+        "stuckClass": false
+      },
+      "framesPinnedWithoutTheBand": 0,
+      "frames": [
+        {
+          "frame": 1,
+          "barTop": 0,
+          "stuckClass": true,
+          "band": true
+        },
+        {
+          "frame": 2,
+          "barTop": 0,
+          "stuckClass": true,
+          "band": true
+        },
+        {
+          "frame": 3,
+          "barTop": 0,
+          "stuckClass": true,
+          "band": true
+        },
+        {
+          "frame": 4,
+          "barTop": 0,
+          "stuckClass": true,
+          "band": true
+        }
+      ]
+    },
+    {
+      "jumpTo": 1200,
+      "before": {
+        "top": 146,
+        "stuckClass": false
+      },
+      "framesPinnedWithoutTheBand": 0,
+      "frames": [
+        {
+          "frame": 1,
+          "barTop": 0,
+          "stuckClass": true,
+          "band": true
+        },
+        {
+          "frame": 2,
+          "barTop": 0,
+          "stuckClass": true,
+          "band": true
+        },
+        {
+          "frame": 3,
+          "barTop": 0,
+          "stuckClass": true,
+          "band": true
+        },
+        {
+          "frame": 4,
+          "barTop": 0,
+          "stuckClass": true,
+          "band": true
+        }
+      ]
+    }
+  ]
+}
