@@ -1,0 +1,64 @@
+diff --git a/src/containers/CoursesPanel/index.scss b/src/containers/CoursesPanel/index.scss
+index 34bab3f..dc051da 100644
+--- a/src/containers/CoursesPanel/index.scss
++++ b/src/containers/CoursesPanel/index.scss
+@@ -31,13 +31,17 @@
+ }
+ 
+ @media (--pgn-size-breakpoint-min-width-xl) {
+-  // Next to the sidebar, the stuck heading grows over it so that Refine lines
+-  // up with the sidebar's right edge. The sidebar column is half as wide as
+-  // the main column, measured with their paddings.
+-  .main-column.with-sidebar .course-list-heading-container.pgn__sticky-shadow {
++  // The row that holds both columns is a query container, so 100cqi is its width.
++  .dashboard-row {
++    container-type: inline-size;
++  }
++
++  // The stuck heading grows over the sidebar so that Refine lines up with the
++  // sidebar's right edge: the row's width, less the two paddings.
++  .course-list-heading-container.pgn__sticky-shadow {
+     width: calc(
+-      150%
+-      + 2 * var(--dashboard-main-column-padding-x)
++      100cqi
++      - var(--dashboard-main-column-padding-x)
+       - var(--dashboard-sidebar-column-padding-end)
+     );
+   }
+diff --git a/src/containers/Dashboard/DashboardLayout.jsx b/src/containers/Dashboard/DashboardLayout.jsx
+index 383022e..75bda32 100644
+--- a/src/containers/Dashboard/DashboardLayout.jsx
++++ b/src/containers/Dashboard/DashboardLayout.jsx
+@@ -36,8 +36,8 @@ export const DashboardLayout = ({ children }) => {
+ 
+   return (
+     <Container fluid size="xl">
+-      <Row>
+-        <Col {...mainColumnProps} className={['main-column', sidebarShowing && 'with-sidebar']}>
++      <Row className="dashboard-row">
++        <Col {...mainColumnProps} className="main-column">
+           {children}
+         </Col>
+         <Col {...columnConfig.sidebar} className={['sidebar-column', !isCollapsed && 'not-collapsed']}>
+diff --git a/src/containers/Dashboard/DashboardLayout.test.jsx b/src/containers/Dashboard/DashboardLayout.test.jsx
+index 3750dde..284bbd6 100644
+--- a/src/containers/Dashboard/DashboardLayout.test.jsx
++++ b/src/containers/Dashboard/DashboardLayout.test.jsx
+@@ -60,7 +60,7 @@ describe('DashboardLayout', () => {
+   const testSidebarLayout = ({ isCollapsed }) => {
+     it('displays withSidebar width for the main column', () => {
+       const mainCol = screen.getByText('test children').parentElement;
+-      expect(mainCol).toHaveClass('col-xl-8', 'with-sidebar');
++      expect(mainCol).toHaveClass('col-xl-8');
+       const sidebarCol = mainCol.nextSibling;
+       expect(sidebarCol).toHaveClass('sidebar-column', !isCollapsed && 'not-collapsed');
+     });
+@@ -69,7 +69,6 @@ describe('DashboardLayout', () => {
+     it('displays noSidebar width for the main column', () => {
+       const mainCol = screen.getByText('test children').parentElement;
+       expect(mainCol).toHaveClass('col-xl-12');
+-      expect(mainCol).not.toHaveClass('with-sidebar');
+       const sidebarCol = mainCol.nextSibling;
+       expect(sidebarCol).toHaveClass('sidebar-column', !isCollapsed && 'not-collapsed');
+     });
