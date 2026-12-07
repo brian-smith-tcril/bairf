@@ -1,0 +1,25 @@
+diff --git a/src/containers/CoursesPanel/index.jsx b/src/containers/CoursesPanel/index.jsx
+index c405f22..be422ff 100644
+--- a/src/containers/CoursesPanel/index.jsx
++++ b/src/containers/CoursesPanel/index.jsx
+@@ -58,7 +58,7 @@ export const CoursesPanel = () => {
+ 
+   return (
+     <div className="course-list-container">
+-      <Sticky className="course-list-heading-container mb-3">
++      <Sticky className="course-list-heading-container mb-3 py-2">
+         <Stack direction='horizontal' className='h3 text-gray-700' gap={2}>
+           <Icon src={ImportContacts} />
+           <FormattedMessage {...messages.coursesTitle} />
+diff --git a/src/containers/CoursesPanel/index.scss b/src/containers/CoursesPanel/index.scss
+index 34bab3f..4c8ab73 100644
+--- a/src/containers/CoursesPanel/index.scss
++++ b/src/containers/CoursesPanel/index.scss
+@@ -7,7 +7,6 @@
+   align-items: center;
+   z-index: 2;
+   background-color: var(--pgn-color-white);
+-  padding: var(--pgn-spacing-spacer-2) 0;
+ 
+   // While stuck, the divider and shadow span the whole viewport instead of
+   // only the main column. Paragon puts the shadow on the element itself, so
