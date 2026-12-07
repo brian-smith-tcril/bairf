@@ -1,0 +1,30 @@
+{
+  "fix": false,
+  "stickyClass": "pgn__sticky pgn__sticky-top bg-white p-3",
+  "stickyPosition": "sticky",
+  "stickyZIndex": "auto",
+  "cardPosition": "relative",
+  "cardZIndex": "auto",
+  "cardClass": "m-3 pgn__card pgn__card-light card",
+  "scrollTop": 60,
+  "stickyBox": {
+    "top": 68,
+    "height": 60
+  },
+  "cardsOverlappingStickyBox": 1,
+  "topmostAt30Points": {
+    "STICKY": 6,
+    "CARD": 24,
+    "OTHER": 0
+  },
+  "notStickyExamples": {
+    "div.pgn__card-header": 18,
+    "div.pgn__card-header-title-md": 6
+  },
+  "clip": {
+    "x": -8,
+    "y": 58,
+    "width": 1016,
+    "height": 316
+  }
+}

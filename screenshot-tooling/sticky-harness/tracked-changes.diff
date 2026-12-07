@@ -1,0 +1,22 @@
+diff --git a/site.config.dev.tsx b/site.config.dev.tsx
+index 76e6f21..05d3687 100644
+--- a/site.config.dev.tsx
++++ b/site.config.dev.tsx
+@@ -1,6 +1,7 @@
+ import { EnvironmentTypes, SiteConfig, footerApp, headerApp, shellApp } from '@openedx/frontend-base';
+ 
+ import { learnerDashboardApp } from './src';
++import StickyHarness from './src/StickyHarness';
+ 
+ import '@openedx/frontend-base/shell/style';
+ 
+@@ -17,7 +18,8 @@ const siteConfig: SiteConfig = {
+     shellApp,
+     headerApp,
+     footerApp,
+-    learnerDashboardApp
++    learnerDashboardApp,
++    { appId: 'sticky-harness', routes: [{ path: '/sticky-harness', Component: StickyHarness }] },
+   ],
+   externalRoutes: [
+     {

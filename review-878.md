@@ -338,3 +338,9 @@ Paragon's history for `sticky-top` against `pgn__sticky-top`, at Brian's ask (20
 - No issue or pull request in openedx/paragon turns up for "Sticky z-index", "pgn__sticky" or "zindex-sticky" (searched 2026-12-07).
 
 So nothing in the record says the component was meant to stack differently from the utility; the name `pgn__sticky-top` is the component's own position naming, and the missing `z-index` reads as an omission that was never raised. (That last clause is Claude's reading.)
+
+Brian, 2026-12-07: "let's make an issue on Paragon about the z-index problem". Drafted as `issue-body-sticky-z-index.md` (row `sticky-z-index` in `UPSTREAM.md`, unpublished; not created, waiting for Brian's word on the body). What was checked for it:
+
+- Bootstrap 4.6.2 has no `sticky-bottom` utility (Brian assumed one with a `z-index`): `scss/utilities/_position.scss` has `fixed-top`, `fixed-bottom` and `sticky-top` only, and Paragon's compiled stylesheet has no `.sticky-bottom` rule.
+- No application in the openedx org uses `Sticky` on a default branch: code search for `<Sticky`, `pgn__sticky`, and `Sticky` with either Paragon package name finds only openedx/paragon's own files (the docs site's `AutoToc.tsx`, `PageLayout.tsx` and `Toc.tsx`, the README and the tests). #878 would be the first.
+- A Paragon-only repro, rendered by script (`screenshot-tooling/sticky-harness/`, a throwaway route on the dashboard's dev site with nothing but a `Sticky` and four `Card`s in a scrolling box, Paragon 23.23.0, headless Chrome 158): of 30 points sampled across the sticky element's box a card is topmost at 24; with `.pgn__sticky { z-index: var(--pgn-elevation-zindex-sticky); }` injected the sticky element is topmost at all 30. Images in `images/sticky-z-index/`, for Brian to upload if the body keeps its image table.
