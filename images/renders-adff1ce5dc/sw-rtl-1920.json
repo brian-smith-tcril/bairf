@@ -1,0 +1,33 @@
+{
+  "container": {
+    "rect": {
+      "top": 0
+    }
+  },
+  "window": 1920,
+  "direction": "rtl",
+  "stuck": true,
+  "sidebarBesideMain": true,
+  "mainColumn": {
+    "left": 716,
+    "right": 1692,
+    "width": 976,
+    "padL": 24,
+    "padR": 24
+  },
+  "sidebarColumn": {
+    "left": 228,
+    "right": 716,
+    "width": 488,
+    "padL": 16,
+    "padR": 4
+  },
+  "bar": {
+    "left": 244,
+    "right": 1668,
+    "width": 1424
+  },
+  "refineEdgeMinusSidebarContentEdge": 0,
+  "headingEdgeMinusCardEdge": 0,
+  "horizontalOverflow": 0
+}
