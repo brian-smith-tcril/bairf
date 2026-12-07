@@ -1,0 +1,134 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "scrollY": 0
+  },
+  "horizontalOverflow": 0,
+  "stuckClass": false,
+  "container": {
+    "tag": "DIV",
+    "className": "pgn__sticky pgn__sticky-top course-list-heading-container mb-3.5",
+    "rect": {
+      "top": 146,
+      "bottom": 206,
+      "left": 32,
+      "right": 933.33,
+      "width": 901.33,
+      "height": 60
+    },
+    "style": {
+      "display": "flex",
+      "flex-direction": "row",
+      "flex-wrap": "nowrap",
+      "position": "sticky",
+      "margin-bottom": "20px",
+      "padding-top": "8px",
+      "padding-bottom": "8px",
+      "box-shadow": "none"
+    }
+  },
+  "heading": {
+    "tag": "DIV",
+    "className": "pgn__hstack pgn__stack-gap--2 h3 text-gray-700",
+    "text": "Courses",
+    "rect": {
+      "top": 154,
+      "bottom": 190,
+      "left": 32,
+      "right": 152.05,
+      "width": 120.05,
+      "height": 36
+    },
+    "textRect": {
+      "top": 159.25,
+      "bottom": 184.25,
+      "left": 64,
+      "right": 152.05,
+      "width": 88.05,
+      "height": 25
+    },
+    "style": {
+      "font-size": "22px",
+      "line-height": "27.5px",
+      "margin-top": "0px",
+      "margin-bottom": "8px",
+      "margin-left": "0px",
+      "color": "rgb(69, 69, 69)"
+    }
+  },
+  "icon": {
+    "rect": {
+      "top": 160,
+      "bottom": 184,
+      "left": 32,
+      "right": 56,
+      "width": 24,
+      "height": 24
+    },
+    "color": "rgb(69, 69, 69)"
+  },
+  "controls": {
+    "rect": {
+      "top": 154,
+      "bottom": 198,
+      "left": 819.8,
+      "right": 933.33,
+      "width": 113.53,
+      "height": 44
+    },
+    "className": "course-filter-controls-container"
+  },
+  "button": {
+    "rect": {
+      "top": 154,
+      "bottom": 198,
+      "left": 819.8,
+      "right": 933.33,
+      "width": 113.53,
+      "height": 44
+    },
+    "text": "Refine"
+  },
+  "dashboardTitle": {
+    "tag": "H2",
+    "text": "My Learning",
+    "rect": {
+      "top": 90,
+      "bottom": 130,
+      "left": 32,
+      "right": 933.33,
+      "width": 901.33,
+      "height": 40
+    }
+  },
+  "firstCard": {
+    "top": 226,
+    "bottom": 474.48,
+    "left": 32,
+    "right": 933.33,
+    "width": 901.33,
+    "height": 248.48
+  },
+  "mainColumn": {
+    "className": "main-column with-sidebar col-xl-8 col-lg-12 offset-xl-0 offset-lg-0",
+    "rect": {
+      "top": 74,
+      "bottom": 1572.42,
+      "left": 8,
+      "right": 957.33,
+      "width": 949.33,
+      "height": 1498.42
+    }
+  },
+  "gaps": {
+    "containerBottomToCard": 20,
+    "buttonBottomToCard": 28,
+    "headingBoxBottomToCard": 36,
+    "headingTextBottomToCard": 41.75,
+    "textCentreMinusButtonCentre": -4.25,
+    "headingLeftMinusCardLeft": 0,
+    "buttonRightMinusCardRight": 0,
+    "titleBottomToContainerTop": 16
+  }
+}
