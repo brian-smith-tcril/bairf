@@ -1,0 +1,113 @@
+{
+  "viewport": {
+    "width": 375,
+    "height": 900,
+    "scrollY": 0
+  },
+  "horizontalOverflow": 0,
+  "stuckClass": false,
+  "container": {
+    "tag": "DIV",
+    "className": "course-list-heading-container",
+    "rect": {
+      "top": 74,
+      "bottom": 161.5,
+      "left": 32,
+      "right": 343,
+      "width": 311,
+      "height": 87.5
+    },
+    "style": {
+      "display": "flex",
+      "flex-direction": "column-reverse",
+      "flex-wrap": "nowrap",
+      "position": "static",
+      "margin-bottom": "0px",
+      "padding-top": "0px",
+      "padding-bottom": "0px",
+      "box-shadow": "none"
+    }
+  },
+  "heading": {
+    "tag": "H2",
+    "className": "course-list-title",
+    "text": "My Courses",
+    "rect": {
+      "top": 126,
+      "bottom": 153.5,
+      "left": 32,
+      "right": 156.72,
+      "width": 124.72,
+      "height": 27.5
+    },
+    "textRect": {
+      "top": 127,
+      "bottom": 152,
+      "left": 32,
+      "right": 156.72,
+      "width": 124.72,
+      "height": 25
+    },
+    "style": {
+      "font-size": "22px",
+      "line-height": "27.5px",
+      "margin-top": "8px",
+      "margin-bottom": "8px",
+      "margin-left": "0px",
+      "color": "rgb(0, 0, 0)"
+    }
+  },
+  "icon": null,
+  "controls": {
+    "rect": {
+      "top": 74,
+      "bottom": 118,
+      "left": 32,
+      "right": 145.53,
+      "width": 113.53,
+      "height": 44
+    },
+    "className": "course-filter-controls-container"
+  },
+  "button": {
+    "rect": {
+      "top": 74,
+      "bottom": 118,
+      "left": 32,
+      "right": 145.53,
+      "width": 113.53,
+      "height": 44
+    },
+    "text": "Refine"
+  },
+  "dashboardTitle": null,
+  "firstCard": {
+    "top": 161.5,
+    "bottom": 507.48,
+    "left": 32,
+    "right": 343,
+    "width": 311,
+    "height": 345.98
+  },
+  "mainColumn": {
+    "className": "course-list-column col-xl-8 col-lg-12 offset-xl-0 offset-lg-0",
+    "rect": {
+      "top": 74,
+      "bottom": 1971.92,
+      "left": 8,
+      "right": 367,
+      "width": 359,
+      "height": 1897.92
+    }
+  },
+  "gaps": {
+    "containerBottomToCard": 0,
+    "buttonBottomToCard": 43.5,
+    "headingBoxBottomToCard": 8,
+    "headingTextBottomToCard": 9.5,
+    "textCentreMinusButtonCentre": 43.5,
+    "headingLeftMinusCardLeft": 0,
+    "buttonRightMinusCardRight": -197.47,
+    "titleBottomToContainerTop": null
+  }
+}

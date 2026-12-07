@@ -1,0 +1,21 @@
+diff --git a/src/data/services/lms/api.ts b/src/data/services/lms/api.ts
+index a04093f..2ff1972 100644
+--- a/src/data/services/lms/api.ts
++++ b/src/data/services/lms/api.ts
+@@ -3,13 +3,10 @@ import { apiKeys, enableEmailsAction, unenrollmentAction } from '@src/data/servi
+ import urls from '@src/data/services/lms/urls';
+ import { stringifyUrl } from '@src/data/services/lms/utils';
+ import eventNames from '@src/tracking/constants';
++import harnessInit from './harnessInit';
+ 
+-const initializeList = async (user) => {
+-  const { data } = await getAuthenticatedHttpClient().get(
+-    stringifyUrl(urls.getInitApiUrl(), { [apiKeys.user]: user }),
+-  );
+-  return data;
+-};
++// throwaway: scripted renders use made-up data, no backend
++const initializeList = async (_user) => structuredClone(harnessInit);
+ 
+ const unenrollFromCourse = async ({ courseId }) => {
+   const url = urls.courseUnenroll();

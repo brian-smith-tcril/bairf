@@ -1,0 +1,34 @@
+diff --git a/site.config.dev.tsx b/site.config.dev.tsx
+index 76e6f21..5a02614 100644
+--- a/site.config.dev.tsx
++++ b/site.config.dev.tsx
+@@ -11,6 +11,8 @@ const siteConfig: SiteConfig = {
+   lmsBaseUrl: 'http://local.openedx.io:8000',
+   loginUrl: 'http://local.openedx.io:8000/login',
+   logoutUrl: 'http://local.openedx.io:8000/logout',
++  // throwaway workaround for openedx/frontend-base#337 (master's lock is at alpha.15)
++  commonAppConfig: {},
+ 
+   environment: EnvironmentTypes.DEVELOPMENT,
+   apps: [
+diff --git a/src/data/services/lms/api.ts b/src/data/services/lms/api.ts
+index a04093f..2ff1972 100644
+--- a/src/data/services/lms/api.ts
++++ b/src/data/services/lms/api.ts
+@@ -3,13 +3,10 @@ import { apiKeys, enableEmailsAction, unenrollmentAction } from '@src/data/servi
+ import urls from '@src/data/services/lms/urls';
+ import { stringifyUrl } from '@src/data/services/lms/utils';
+ import eventNames from '@src/tracking/constants';
++import harnessInit from './harnessInit';
+ 
+-const initializeList = async (user) => {
+-  const { data } = await getAuthenticatedHttpClient().get(
+-    stringifyUrl(urls.getInitApiUrl(), { [apiKeys.user]: user }),
+-  );
+-  return data;
+-};
++// throwaway: scripted renders use made-up data, no backend
++const initializeList = async (_user) => structuredClone(harnessInit);
+ 
+ const unenrollFromCourse = async ({ courseId }) => {
+   const url = urls.courseUnenroll();
