@@ -35,7 +35,7 @@ Scroll the box until "Card 1" reaches its top edge. Rendered with `@openedx/para
 
 | As it is | With the sticky `z-index` |
 | - | - |
-| IMAGE: sticky-harness-as-is.png | IMAGE: sticky-harness-with-token.png |
+| <img width="1000" height="316" alt="sticky-harness-as-is" src="https://github.com/user-attachments/assets/0f67de0d-96bb-4282-b365-5abbd7cab9e6" /> | <img width="1000" height="316" alt="sticky-harness-with-token" src="https://github.com/user-attachments/assets/f65a81e1-6c15-4cc5-b7f4-455d22422fcf" /> |
 
 **Paragon already has the value.** There is a token for it, `--pgn-elevation-zindex-sticky`:
 
