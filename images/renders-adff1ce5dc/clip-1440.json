@@ -1,0 +1,43 @@
+{
+  "container": {
+    "rect": {
+      "top": 0
+    }
+  },
+  "window": "1440x800",
+  "rootOverflowX": "clip",
+  "root": {
+    "left": 0,
+    "right": 1440,
+    "top": 66,
+    "bottom": 1576
+  },
+  "rootSpansWindow": true,
+  "notStuck": {
+    "pageSidewaysOverflow": 0,
+    "rootScrollWidthMinusClientWidth": 0,
+    "elementsPastTheRootEdges": []
+  },
+  "refineMenu": {
+    "kind": "course-filter-controls-card",
+    "rect": {
+      "left": 422,
+      "right": 934,
+      "top": 198,
+      "bottom": 486
+    },
+    "position": "static",
+    "insideRoot": true,
+    "insideRootElement": true
+  },
+  "cardMenu": {
+    "rect": {
+      "left": 869,
+      "right": 1157,
+      "top": 284,
+      "bottom": 338
+    },
+    "insideRoot": true,
+    "insideRootElement": true
+  }
+}

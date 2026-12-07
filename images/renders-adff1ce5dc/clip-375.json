@@ -1,0 +1,43 @@
+{
+  "container": {
+    "rect": {
+      "top": 0
+    }
+  },
+  "window": "375x800",
+  "rootOverflowX": "clip",
+  "root": {
+    "left": 0,
+    "right": 375,
+    "top": 66,
+    "bottom": 2201
+  },
+  "rootSpansWindow": true,
+  "notStuck": {
+    "pageSidewaysOverflow": 0,
+    "rootScrollWidthMinusClientWidth": 0,
+    "elementsPastTheRootEdges": []
+  },
+  "refineMenu": {
+    "kind": "sheet",
+    "rect": {
+      "left": 0,
+      "right": 281,
+      "top": 0,
+      "bottom": 800
+    },
+    "position": "fixed",
+    "insideRoot": true,
+    "insideRootElement": false
+  },
+  "cardMenu": {
+    "rect": {
+      "left": 35,
+      "right": 323,
+      "top": 284,
+      "bottom": 338
+    },
+    "insideRoot": true,
+    "insideRootElement": true
+  }
+}
