@@ -1,0 +1,24 @@
+{
+  "window": "1440x900",
+  "variant": "mx-auto mb-2 pagination-secondary",
+  "target": "active page button li.page-item.active",
+  "targetZIndex": "auto",
+  "targetPosition": "static",
+  "barZIndex": "2",
+  "maxScroll": 6253,
+  "scrollNeeded": 6934,
+  "canScrollThatFar": false,
+  "scrollY": 6253,
+  "pageBelowListEnd": 147,
+  "bar": {
+    "top": 0,
+    "bottom": 60
+  },
+  "paginationTarget": {
+    "top": 701,
+    "bottom": 745
+  },
+  "listContainerBottom": 753,
+  "targetOverlapsBarBox": false,
+  "topmostWhereTheyOverlap": "no overlap"
+}

@@ -1,0 +1,24 @@
+{
+  "window": "375x400",
+  "variant": "mx-auto mb-2 pagination-reduced",
+  "target": "dropdown div.pgn__dropdown.pgn__dropdown-light.dropdown",
+  "targetZIndex": "4",
+  "targetPosition": "relative",
+  "barZIndex": "1020",
+  "maxScroll": 9495,
+  "scrollNeeded": 9361,
+  "canScrollThatFar": true,
+  "scrollY": 9361,
+  "pageBelowListEnd": 462,
+  "bar": {
+    "top": -4,
+    "bottom": 56
+  },
+  "paginationTarget": {
+    "top": 20,
+    "bottom": 64
+  },
+  "listContainerBottom": 72,
+  "targetOverlapsBarBox": true,
+  "topmostWhereTheyOverlap": "BAR"
+}
