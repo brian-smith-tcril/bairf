@@ -1,0 +1,25 @@
+{
+  "name": "files",
+  "wrapperFontSize": "15.75px",
+  "cardViewFontSize": "18px",
+  "cardViewRule": [
+    ".pgn__data-table-card-view { font-size: var(--pgn-typography-font-size-base); padding: 0 var(--pgn-spacing-data-table-padding-x); }"
+  ],
+  "cards": 6,
+  "sizes": {
+    "label.pgn__form-label.sr-only = 18px": "Search file name",
+    "button.dropdown-toggle.btn.btn-outline-primary = 18px": "Filters",
+    "div.pgn__smart-status = 15.75px": "Showing 1 - 6 of 6.",
+    "div.font-weight-bold.mt-2.picture-title = 12px": "course-banner.png",
+    "div.pgn__chip__label = 13.5px": "image",
+    "div = 15.75px": "Showing 1 - 6 of 6.",
+    "div.sr-only = 15.75px": "Page 1, Current Page, of 1"
+  },
+  "sectionHeight": 585.453125,
+  "clip": {
+    "x": 0,
+    "y": 0,
+    "width": 1280,
+    "height": 585.453125
+  }
+}

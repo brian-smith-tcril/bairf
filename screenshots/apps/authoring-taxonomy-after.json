@@ -1,0 +1,23 @@
+{
+  "name": "taxonomy",
+  "wrapperFontSize": "15.75px",
+  "cardViewFontSize": "18px",
+  "cardViewRule": [
+    ".pgn__data-table-card-view { font-size: var(--pgn-typography-font-size-base); padding: 0 var(--pgn-spacing-data-table-padding-x); }"
+  ],
+  "cards": 3,
+  "sizes": {
+    "span.sr-only = 22px": "Tags taxonomy",
+    "span = 22px": "Subject areas",
+    "div.font-italic = 18px": "Assigned to 3 orgs",
+    "div.pgn__card-section = 18px": "The subject areas a course or unit belon",
+    "span.p-1.5.font-weight-normal.read-only-badge.badge.badge-light = 12px": "Read only"
+  },
+  "sectionHeight": 429,
+  "clip": {
+    "x": 0,
+    "y": 552.140625,
+    "width": 1280,
+    "height": 429
+  }
+}

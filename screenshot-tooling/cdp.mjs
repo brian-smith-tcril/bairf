@@ -12,8 +12,16 @@ await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = rejec
 
 let nextId = 0;
 const pending = new Map();
+const pageErrors = [];
 ws.onmessage = (event) => {
   const message = JSON.parse(event.data);
+  if (message.method === 'Runtime.exceptionThrown') {
+    const d = message.params.exceptionDetails;
+    pageErrors.push(`exception: ${(d.exception && d.exception.description) || d.text}`.slice(0, 600));
+  }
+  if (message.method === 'Runtime.consoleAPICalled' && message.params.type === 'error' && !String(message.params.args[0] && message.params.args[0].value).includes('defaultProps')) {
+    pageErrors.push(`console.error: ${message.params.args.map((a) => a.value || a.description || '').join(' ')}`.slice(0, 600));
+  }
   if (message.id && pending.has(message.id)) {
     const { resolve, reject } = pending.get(message.id);
     pending.delete(message.id);
@@ -43,23 +51,33 @@ await send('Page.navigate', { url });
 
 const expression = readFileSync(exprFile, 'utf8');
 let value;
-for (let attempt = 0; attempt < 120; attempt += 1) {
+for (let attempt = 0; attempt < 30; attempt += 1) {
   await sleep(1000);
   value = await evaluate(expression).catch((error) => ({ error: String(error) }));
   if (value && !value.error && !value.notReady) { break; }
 }
-console.log(JSON.stringify(value, null, 2));
+if (!outPng) { console.log(JSON.stringify(value, null, 2)); }
 
 if (outPng && value && !value.error && !value.notReady) {
-  await sleep(3000);
-  const settled = await evaluate(expression);
+  // Wait until two measurements in a row agree, so late layout (truncation, images) has finished.
+  let settled = await evaluate(expression);
+  for (let attempt = 0; attempt < 15; attempt += 1) {
+    await sleep(2000);
+    const next = await evaluate(expression);
+    const same = JSON.stringify(next) === JSON.stringify(settled);
+    settled = next;
+    if (same) { break; }
+  }
+  value = settled;
   const clip = clipJson ? JSON.parse(clipJson) : settled.clip;
   const { data } = await send('Page.captureScreenshot', {
     format: 'png', captureBeyondViewport: true, clip: { ...clip, scale: 1 },
   });
+  console.log(JSON.stringify(value, null, 2));
   writeFileSync(outPng, Buffer.from(data, 'base64'));
   console.error(`saved ${outPng}`);
 }
 
+if (pageErrors.length) { console.error(`page errors (${pageErrors.length}):\n${[...new Set(pageErrors)].slice(0, 8).join('\n')}`); }
 await fetch(`http://127.0.0.1:${port}/json/close/${tab.id}`);
 ws.close();
