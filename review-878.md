@@ -453,7 +453,7 @@ How it got this way: at 8885265 the PR had its own sentinel and observer, and th
 
 ### 19. `Dashboard/index.scss`: which of its changes are needed (Brian's read, 2026-12-07)
 
-Status: open, Brian's read ("not clear what changes in there we actually need"); nothing raised
+Status: resolved, no comment (Brian, 2026-12-07, change by change; the "Decided" lines below). Began as his read, "not clear what changes in there we actually need"
 Rests on: src/containers/Dashboard/index.scss at adff1ce5dc and at the merge base a943af914a, with `git blame`; src/containers/Dashboard/index.jsx; kdmccormick's thread https://github.com/openedx/frontend-app-learner-dashboard/pull/878#discussion_r4414522620; `@openedx/paragon` 23.23.0 `dist/core.css` for the `h2` rules; scripted renders (`images/renders-adff1ce5dc/`, `noclip-*` and `titleutil-*`)
 
 Five changes, by what each is for.
@@ -474,3 +474,5 @@ Decided (Brian, 2026-12-07): the two variables stay ("i guess i'm ok with it, do
 Decided (Brian, 2026-12-07): the `.main-column` rule is fine, being master's `.course-list-column { padding: 0 var(--pgn-spacing-spacer-4); }` under kdmccormick's new name with the spacer read through the new variable, whose value is that spacer. Not raised.
 
 On `.dashboard-title` (Brian, 2026-12-07: it makes the `h2` look like an `h3` below `md`, by font size with a margin set by hand, and "i thought sizes already changed at that size"). His reading of the rule is right: Paragon's headings share one weight and one line-height ratio (`--pgn-typography-headings-font-weight`, `--pgn-typography-headings-line-height: 1.25`), so the font size is all that tells an `h2` from an `h3`. On sizes already changing: Paragon has the mechanism, a `-mobile` size token for every heading level applied by `@media (max-width: 576px)`, but in the default theme only `h1` uses it (`2.5rem` to `2.25rem`, and the display sizes); `h2` to `h6` have their mobile token set to their base token, so an `h2` is `2rem` at every width unless a theme sets `--pgn-typography-font-size-h2-mobile`, which is what the render without the PR's rules showed (32px at 375). So the PR's override does something Paragon's defaults do not, through a second mechanism beside Paragon's: at 768 and not 576, with a fixed `h3-base` and not the `h2-mobile` token, and as a class rule it outranks Paragon's `h2` rule, so a theme that sets `h2-mobile` would not move this title. It is master's `.course-list-title` behaviour carried to the new title. Nothing raised.
+
+Decided (Brian, 2026-12-07): `.dashboard-title` and its narrow override are fine, being master's `.course-list-title` rules ported to the new title ("if it's just ported over that's fine then"). Not raised. That closes the file: none of its five changes gets a comment.
