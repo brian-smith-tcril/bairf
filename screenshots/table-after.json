@@ -1,0 +1,18 @@
+{
+  "index": 0,
+  "images": 0,
+  "wrapperFontSize": "15.75px",
+  "cardViewFontSize": null,
+  "sizes": {
+    "span = 15.75px": "Name",
+    "td.pgn__data-table-cell-wrap = 15.75px": "Lil Bub",
+    "button.btn.btn-link = 18px": "Assign"
+  },
+  "wrapperHeight": 467.90625,
+  "clip": {
+    "x": 239.328125,
+    "y": 400,
+    "width": 801.328125,
+    "height": 499.90625
+  }
+}
