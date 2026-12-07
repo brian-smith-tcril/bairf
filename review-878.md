@@ -394,3 +394,13 @@ The `xl` width rule, lines 33 to 44 (from c210287; Brian, 2026-12-07: "seems lik
 It does not break on window width or on direction. At 1920 and 2560 the `Container` stops growing and is centred, and the rule still lands, since it only uses the column's own width. Right to left (set by `dir="rtl"` on the root element from the script) corrects entry 12's item 4: the sidebar's computed padding is 16 on the left and 4 on the right there, so the build mirrors the physical shorthand and the 0.75rem error Claude predicted does not happen. `images/renders-adff1ce5dc/compare-stuck-width-ltr-rtl-1440.png` (top ltr, bottom rtl).
 
 Where it can break is in the code around it, none of it exercised here: the `150%` is `columnConfig`'s 8 and 4 written a second time in another file (the SCSS comment says so, nothing ties them); the two paddings have to keep coming from the two variables; it hangs off `pgn__sticky-shadow` (entry 11), which Paragon sets whenever the heading is not fully in view, so Refine would also move out over the sidebar while the heading is cut off at the bottom of the window (entry 12's item 1, still not rendered). Nothing raised.
+
+Brian's point is theming, not window size (2026-12-07: "it'll break from a theming perspective, any changes to the column layout would break it"). Rendered with two stand-in theme overrides injected as CSS (scripted, 1440, the bar stuck; neither is a real theme):
+
+| override | the stuck bar | the Refine button | Refine's right edge against the window's |
+|---|---|---|---|
+| none | 32 to 1416 | 1302 to 1416, at the sidebar's content edge | 24 inside |
+| main column 75%, sidebar 25% | 32 to 1594 | 1480 to 1594 | 154 outside |
+| sidebar hidden, main column 100% | 32 to 2128 | 2014 to 2128 | 688 outside |
+
+With either override the stuck bar is wider than the window and the Refine button is wholly outside it: nothing is at the button's centre (`elementFromPoint` returns nothing there), and since `#learnerdashboardroot` has `overflow-x: clip` the page does not scroll sideways to reach it. So a theme that changes the columns does not get a misaligned Refine while stuck; it loses the button, which is the only way to filter and sort the list, until the learner scrolls back to the top. Not stuck, the button is where the column puts it. `images/renders-adff1ce5dc/compare-stuck-width-themed-1440.png` (top to bottom: no override, 75/25, sidebar hidden). The rule exists for one requirement only, design's 2026-11-16 answer that Refine aligns with the right side of the sidebar while stuck (entry 10); the `with-sidebar` class in `DashboardLayout.jsx` and the two padding variables in `Dashboard/index.scss` are there for this rule alone. Nothing raised yet.
