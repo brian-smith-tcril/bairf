@@ -35,7 +35,11 @@ Docs site, the card view example on the `DataTable` data views page:
 
 | Before | After |
 |---|---|
-| <!-- card-view-before.png --> | <!-- card-view-after.png --> |
+| <img width="1603" height="1252" alt="card-view-before" src="https://github.com/user-attachments/assets/ef5f7902-d309-431f-b742-ad66afd631a6" /> | <img width="1603" height="1280" alt="card-view-after" src="https://github.com/user-attachments/assets/db850200-8f26-47d3-b840-4b33250ad801" /> |
+
+Docs site, the table example on the same page (identical before and after):
+
+<img width="1603" height="1000" alt="table-after" src="https://github.com/user-attachments/assets/cdf81230-ae11-470f-90c7-1f602117a80d" />
 
 frontend-app-catalog, the catalog page:
 
@@ -63,7 +67,7 @@ frontend-app-authoring, the taxonomy list (identical before and after):
 
 <img width="2560" height="858" alt="authoring-taxonomy-after" src="https://github.com/user-attachments/assets/25482039-39c2-4e07-a59a-4215ab18089c" />
 
-The application renders use made-up data; how each was made is under "Manual testing". The docs site's table example is not shown because its before and after renders are byte-identical.
+The application renders use made-up data; how each was made is under "Manual testing".
 
 ## Testing
 
