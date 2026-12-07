@@ -412,3 +412,15 @@ Brian's reading of the requirement, after re-reading the thread (2026-12-07; the
 3. Keep the bar in the column and measure the container's edge in JavaScript. No assumption about the layout at all; more code, and an observer.
 
 Seen while looking, from the screenshots and not measured: on master (Brian's giant-viewport capture of 2026-11-10, and the scripted render of 4ff8381) the sidebar's first widget starts level with the first course card, which is what `.sidebar-column.not-collapsed > :first-child { margin-top: spacer-5-5 }` is for; at the PR's head it starts about 100 higher than the first card, beside the "My Learning" title, the main column having gained the title and a taller heading row above the cards while that margin stayed. Not raised, and not checked against the Figma.
+
+Brian's own framing of it (2026-12-07), which is the one that stuck: the bar is inside a column; stuck, it should be the size of the whole row; the row's maximum is the container's `xl` size, but that is only a maximum, so the row's actual size is what is needed. The token alone does not give it: `--pgn-size-container-max-width-xl` is 1440px (1464 with the gutter) and the row is 1184, 1264 and 1424 wide at 1200, 1280 and 1440, reaching 1464 only at 1920 and beyond. A container query does (MDN, "Container query length units": "`cqi`: 1% of a query container's inline size"; `container-type` is "Baseline Widely available", "available across browsers since February 2023"). Rendered at his ask (`screenshot-tooling/row-width-candidate.diff`, thrown away afterwards): `className="dashboard-row"` on `DashboardLayout`'s `Row`, `container-type: inline-size` on it inside the `xl` media query, and the stuck width as `calc(100cqi - var(--dashboard-main-column-padding-x) - var(--dashboard-sidebar-column-padding-end))` in place of the `150%` expression.
+
+| window, layout | Refine against the sidebar's content edge | Refine against the window's right edge |
+|---|---|---|
+| 1200, 1280, 1440, ltr | 0.02 | 24 inside |
+| 1920, 2560, ltr | 0 | inside |
+| 1440, rtl | -0.02 | inside |
+| 1440, main column 75% and sidebar 25% | 0 | 24 inside (the PR: 154 outside) |
+| 1440, sidebar hidden and main column 100% | no sidebar | 24 inside (the PR: 688 outside) |
+
+In the default layout the page is pixel for pixel the PR's as it is at 1440, stuck and not stuck. The Refine menu, opened while stuck, hangs under the button and inside the window. `100cqw` in place of `100cqi` renders identically (0 differing pixels); the two differ only in a vertical writing mode. No sideways overflow in any of them. `images/renders-adff1ce5dc/compare-stuck-width-container-query-themed-1440.png` (top to bottom: 75/25 with the PR's rule, 75/25 with the container query, sidebar hidden with the PR's rule, sidebar hidden with the container query) and `render-container-query-refine-menu-1440.png`. Not checked: what `container-type` on the row does to anything with `position: fixed` inside it at `xl` (nothing in the row is fixed in these renders), and the narrow layouts, where the rule and the `container-type` do not apply. Nothing raised.

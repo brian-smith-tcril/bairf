@@ -1,0 +1,42 @@
+{
+  "container": {
+    "rect": {
+      "top": 0
+    }
+  },
+  "window": 1440,
+  "direction": "ltr",
+  "stuck": true,
+  "sidebarBesideMain": true,
+  "mainColumn": {
+    "left": 8,
+    "right": 1076,
+    "width": 1068,
+    "padL": 24,
+    "padR": 24
+  },
+  "sidebarColumn": {
+    "left": 1076,
+    "right": 1432,
+    "width": 356,
+    "padL": 4,
+    "padR": 16
+  },
+  "bar": {
+    "left": 32,
+    "right": 1416,
+    "width": 1384
+  },
+  "refineEdgeMinusSidebarContentEdge": 0,
+  "headingEdgeMinusCardEdge": 0,
+  "horizontalOverflow": 0,
+  "theme": "split93",
+  "sidebarHidden": false,
+  "refine": {
+    "left": 1302.47,
+    "right": 1416
+  },
+  "refineRightMinusWindowRight": -24,
+  "refineRightMinusMainContentRight": 364,
+  "refineWhatIsAtItsCentre": "the Refine button"
+}

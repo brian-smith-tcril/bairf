@@ -1,0 +1,24 @@
+{
+  "container": {
+    "rect": {
+      "top": 0
+    }
+  },
+  "stuck": true,
+  "window": 1440,
+  "refine": {
+    "left": 1302,
+    "right": 1416,
+    "top": 8,
+    "bottom": 52
+  },
+  "menu": {
+    "left": 905,
+    "right": 1417,
+    "top": 52,
+    "bottom": 340
+  },
+  "menuInsideWindow": true,
+  "menuRightMinusRefineRight": 1,
+  "menuTopMinusRefineBottom": 0
+}

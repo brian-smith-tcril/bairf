@@ -1,0 +1,39 @@
+diff --git a/src/containers/CoursesPanel/index.scss b/src/containers/CoursesPanel/index.scss
+index 34bab3f..3731372 100644
+--- a/src/containers/CoursesPanel/index.scss
++++ b/src/containers/CoursesPanel/index.scss
+@@ -31,13 +31,17 @@
+ }
+ 
+ @media (--pgn-size-breakpoint-min-width-xl) {
++  // The row that holds both columns is a query container, so 100cqi is its width.
++  .dashboard-row {
++    container-type: inline-size;
++  }
++
+   // Next to the sidebar, the stuck heading grows over it so that Refine lines
+-  // up with the sidebar's right edge. The sidebar column is half as wide as
+-  // the main column, measured with their paddings.
++  // up with the sidebar's right edge: the row's width, less the two paddings.
+   .main-column.with-sidebar .course-list-heading-container.pgn__sticky-shadow {
+     width: calc(
+-      150%
+-      + 2 * var(--dashboard-main-column-padding-x)
++      100cqi
++      - var(--dashboard-main-column-padding-x)
+       - var(--dashboard-sidebar-column-padding-end)
+     );
+   }
+diff --git a/src/containers/Dashboard/DashboardLayout.jsx b/src/containers/Dashboard/DashboardLayout.jsx
+index 383022e..8451fb0 100644
+--- a/src/containers/Dashboard/DashboardLayout.jsx
++++ b/src/containers/Dashboard/DashboardLayout.jsx
+@@ -36,7 +36,7 @@ export const DashboardLayout = ({ children }) => {
+ 
+   return (
+     <Container fluid size="xl">
+-      <Row>
++      <Row className="dashboard-row">
+         <Col {...mainColumnProps} className={['main-column', sidebarShowing && 'with-sidebar']}>
+           {children}
+         </Col>
