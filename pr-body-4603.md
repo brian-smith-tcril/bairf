@@ -67,14 +67,14 @@ frontend-app-authoring, the taxonomy list (identical before and after):
 
 <img width="2560" height="858" alt="authoring-taxonomy-after" src="https://github.com/user-attachments/assets/25482039-39c2-4e07-a59a-4215ab18089c" />
 
-The application renders use made-up data; how each was made is under "Manual testing".
+The application renders use made-up data; how each was made is under "Scripted browser checks".
 
 ## Testing
 
 - `npm run lint`: passes (stylelint, eslint, and the workspaces' own lint).
 - `npm run test`: 144 suites, 1003 tests, 97 snapshots pass.
-- Docs site, `/components/datatable/dataviews/`, with and without the change: the measurements above, in full under "Manual testing".
-- frontend-app-catalog, frontend-app-learning and frontend-app-authoring, with and without the change: the table above, in full under "Manual testing".
+- Docs site, `/components/datatable/dataviews/`, with and without the change: the measurements above, in full under "Scripted browser checks".
+- frontend-app-catalog, frontend-app-learning and frontend-app-authoring, with and without the change: the table above, in full under "Scripted browser checks".
 - Not tested: themes other than the docs site's default, a right-to-left layout, the `example` app, and the learning and authoring pages against a backend with real data.
 
 ## Decisions
@@ -95,9 +95,11 @@ Three decisions, the first being why the reset is on the card view and the small
 </details>
 
 <details>
-<summary>Manual testing</summary>
+<summary>Scripted browser checks</summary>
 
-# Manual testing for openedx/paragon#4594
+# Scripted browser checks for openedx/paragon#4594
+
+These checks were scripted, not done by hand: a script drove a headless Chrome over the DevTools protocol, loaded each page, read computed styles and took the screenshots. Nobody clicked through the pages.
 
 Run on 2026-12-07 against the docs site's dev server (`npm run develop --workspace=www`), on `release-23.x` at 45a4049f with and without the change. The docs site compiles its theme stylesheet once at start, so `npm run build-themes --workspace=www` was rerun after each change to `src/DataTable/index.scss`.
 

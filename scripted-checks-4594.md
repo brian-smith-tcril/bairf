@@ -1,4 +1,6 @@
-# Manual testing for openedx/paragon#4594
+# Scripted browser checks for openedx/paragon#4594
+
+These checks were scripted, not done by hand: a script drove a headless Chrome over the DevTools protocol, loaded each page, read computed styles and took the screenshots. Nobody clicked through the pages.
 
 Run on 2026-12-07 against the docs site's dev server (`npm run develop --workspace=www`), on `release-23.x` at 45a4049f with and without the change. The docs site compiles its theme stylesheet once at start, so `npm run build-themes --workspace=www` was rerun after each change to `src/DataTable/index.scss`.
 
