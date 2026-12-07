@@ -261,3 +261,15 @@ Stuck, PR only (master's heading does not stick). At 1440 the container is 60 ta
 What the renders also settle: entry 13's item 1 (stuck below `md` is one row) and item 4 (the 0.5rem heading margin lifts the text 4.25 pixels above the button's centre; on master the two are centred), and that the heading and Refine line up with the cards' edges at every width, entry 12's item 2 gone.
 
 Not rendered: 320 pixels (at 375 the heading ends at 152 and Refine starts at 229, so 77 pixels lie between them, and about 22 would be left at 320 in English); another locale; the Refine menu opened; right to left; the heading entering from below the fold with #879's panel above it (entry 12's item 1); real course data and images.
+
+A third render, at Brian's ask (2026-12-07, "what does the PR code look like without mb-3"): the PR head with only `mb-3` taken off the `Sticky`, same script, data and widths; the edit was thrown away afterwards and the code worktree is clean. Not stuck, CSS pixels:
+
+| | master | PR | PR without `mb-3` |
+|---|---|---|---|
+| 1440: Refine button bottom to first card | 14 | 24 | 8 |
+| 1440: heading text bottom to first card | 18 | 37.75 | 21.75 |
+| 600 and 375: Refine button bottom to first card | 43.5 (the heading is between them) | 24 | 8 |
+| 600 and 375: heading text bottom to first card | 9.5 | 37.75 | 21.75 |
+| heading container bottom to first card | 0 | 16 | 0 |
+
+Without `mb-3` the first card starts where the container's 8 pixels of bottom padding end. Against master at 1440 that is 3.75 more under the heading text and 6 less under the button. Stuck, the two PR renders are the same at every width (container 60 tall, same positions), as the margin is outside the bar. Images: `images/renders-adff1ce5dc/compare-mb3-1440.png` (master, PR, PR without `mb-3`, top to bottom) and `compare-mb3-375.png` (same order, left to right).
