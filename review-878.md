@@ -34,6 +34,8 @@ Since then, from GitHub only (read 2026-11-19; no sync, nothing re-read, the cod
 
 2026-12-08 (UTC), later: Brian also resolved the width rule (r4832869163) and `with-sidebar` (r4833027693). 15 threads, 5 unresolved: his `Stack` suggestion (r4834571408, waiting on ChrisChV), `mb-3` (r4830862727, last word his), the 2026-11-10 `Sticky` comment (r4525629339, answered by 06b8aa22cb), and kdmccormick's two from 2026-10-29. Head still 6204106ccf.
 
+2026-12-08 (UTC), later still: Brian resolved the 2026-11-10 `Sticky` thread (r4525629339). 15 threads, 4 unresolved: his `Stack` suggestion (r4834571408, waiting on ChrisChV), `mb-3` (r4830862727, last word his), and kdmccormick's two from 2026-10-29. Head still 6204106ccf.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
