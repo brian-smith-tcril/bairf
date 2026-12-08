@@ -6,7 +6,15 @@ The record of this review. The state is rewritten, never appended; the passes ta
 
 ## State
 
-(current read of the PR)
+Second of a five-PR stack by ChrisChV (open-craft fork), all against `master`: #2159 (the pathways strip, review next door) → #2231 → #2232 (achievements) → #2233 (progress) → #2268 (outline). The body asks to "review only the changes of this PR" through a compare link, `chris/fal-4397-course-pathway-strip...chris/fal-4398-pathway-tabs`, and says it depends on #2159. What the body says it adds: the pathway pages at `/pathway/:pathwayId/outline`, `/progress` and `/achievements`; a pathway `TabPage` (header with the pathway title and provider, loading and error states, tabs navigation, footer); the tabs navigation (Outline, Progress, Achievements) inside a new `org.openedx.frontend.learning.pathway_tab_links.v1` slot; `deriveView` and the tab status type moved out of the course `TabPage` into `src/tab-page/utils.ts` and made generic; and a link on each pathway of the course pathways strip. The content of the Progress and Achievements tabs is the next PRs'. There is no backend: the page shows its error state until the body's `dev-pathway-tabs-dummy-data.patch` is applied (not downloaded; whether it still applies after the port is not checked). Declared TODOs: the backend, and the Outline tab's title being the pathway's category label. The body discloses Claude Opus 5.5 for review and tests.
+
+2026-12-08, effort opened on Brian's word; body, comments, reviews and threads read, the diff not. Head ffcb4bcb98, which contains #2159's head cd6dbcf710. Its own range is cd6dbcf710..ffcb4bcb98: seven commits, one of them a merge of the #2159 branch, 50 files, +993/-79. Against `master` the PR is 68 files, +2103/-58, merge base 9b69394f04 (`master` is now 817d7a41f1). The own range touches the strip #2159 adds (`CoursePathwaysStrip.tsx`, `CoursePathwaysStrip.scss` +5, `MorePathwaysPopover.tsx` and their tests, for the links), the files #2159's entry 19 thread asks to make generic, so what that thread becomes changes this diff.
+
+History: opened 2026-10-28 against the legacy MFE. rpenido requested changes on 2026-11-16 in eight threads: the three pathway routes rendered outside `PageWrap`, so no page analytics (suggestions wrapping each in `DecodePageRoute`); `aria-current` on the active tab link; `isPending` in place of the status flag's earlier name, for consistency with TanStack; a `PATHWAY_TAB_SLUGS` constant; the slot README's missing screenshots. ChrisChV answered each "Updated" with 1516856d57 on 2026-11-17, all eight are resolved, and rpenido approved on 2026-11-24. ChrisChV asked kdmccormick and Brian for review the same day. On 2026-12-01 arbrandes commented that `master` is now the frontend-base app (#2267) and features are ported there first; ChrisChV ported the branch on 2026-12-03 and said "Done!" at 18:15 UTC. The branch as it stands: 2fd9d73 (the feature) and bc679d0 (`feat: Update code with review feedback`), both committed 2026-12-01, the merge of the #2159 branch, then four port commits of 2026-12-03 (c201dd2 i18n and site config from frontend-base, 7f08df5 the slot migrated, 6bf7559 the routes, ffcb4bc `feat: show the pathway in the header of the pathway pages`). 1516856d57 is not among them, and rpenido's approval is of the pre-port code. Whether the eight review points survived the port is not checked.
+
+GitHub now: review decision review required, kdmccormick's and Brian's reviews requested, merge state blocked, mergeable, all six checks pass, labels "open-source-contribution", "product review" and "waiting for eng review", no unresolved thread. No `npm ci` in the code worktree; nothing run.
+
+Not started: any pass. #2159 has not landed and waits on its entry 19 thread.
 
 ## Passes
 
@@ -14,7 +22,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
-| 2026-12-08 | 9b69394f04 | ffcb4bcb98 | | |
+| 2026-12-08 | 9b69394f04 | ffcb4bcb98 | effort opened: the PR body, comments, reviews and the eight review threads; the stack position (cd6dbcf710 an ancestor of the head) and the own range's commit list and file stat; CI checks. The diff not read, not run, suite not run | none |
 
 ## Ledger
 
