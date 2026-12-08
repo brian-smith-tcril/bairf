@@ -142,3 +142,31 @@ Choices made in it, all open: the names `TabViewFrame` and `utils.ts` (the secon
 Not in it: needs 2, 3 and 5, each a separate candidate commit.
 
 The code worktree is now on `non-course-tab-pages`, not `pr-2231`; `git checkout pr-2231` returns it to the PR head.
+
+fd32225 is saved as `patches/non-course-tab-pages-1-view-frame.patch` in this worktree (`git format-patch -1`, applies on cd6dbcf710); the local branch is left as it is.
+
+### 6. fd32225 leaves the course in `TabPage`: where the line between generic and course falls
+
+Status: open (Brian, 2026-12-08, after reading fd32225: it makes more sense, but "the split feels a little odd to me, tabpage still has course status in it but it will be used for non course stuff"; save the commit, then think through cleaner ways. The solution space is below; nothing picked, nothing built)
+Rests on: fd32225 (`src/tab-page/TabPage.tsx`, `TabViewFrame.tsx`, `utils.ts`); `src/tab-page/LoadedTabPage.tsx`, `TabWithTimer.tsx`, `index.js`, `messages.ts`, `src/generic/ToastContext.tsx`, `LearningWidgetProviders.tsx` and `TabWidgetSuspense.tsx` at cd6dbcf710; a grep of `src` at cd6dbcf710 for `<TabPage`, `<TabWithTimer`, `CourseStatus` and imports of `tab-page`; the pathway `TabPage` and `PathwayOutlinePage` at 926ef71f3f (#2268)
+
+In fd32225 a non-course page would not call `TabPage`: it would call `deriveView` and render through `TabViewFrame`. `TabPage` stays the course frame. What reads as odd is that the names say the reverse: the plainly named component in the plainly named directory is the course one, and the generic piece got an invented name.
+
+The commit cut today's `TabPage` at one place, the loading and error rendering. What stayed in `TabPage.tsx`, job by job:
+
+- Tied to a course: the `CourseHomeMeta` type argument (`CourseStatus`), the access rule (`metadata.courseAccess?.hasAccess`), and `courseId` handed to `LoadedTabPage`. The two messages' wording too ("Loading course page…", "There was an error loading this course.").
+- Not tied to a course: rendering nothing for a denied learner unless `showWhenDenied`, the toast, `aboveContent`.
+
+So after fd32225 `TabPage` is still mostly generic machinery, with three course facts in it.
+
+Callers of the course frame at cd6dbcf710: `CoursewareContainer.tsx` calls `TabPage`; `DatesTab.jsx`, `LiveTab.jsx`, `OutlineTab.jsx`, `ProgressTab.jsx` and `CourseExit.jsx` call `TabWithTimer`, which wraps `TabPage`. `TabWidgetSuspense.tsx`, `ProgressTab.jsx` and `CourseAccessErrorPage.jsx` import `tab-page/messages`.
+
+The toast: `useToast` throws without a `ToastProvider`. Each course tab root mounts one through `LearningWidgetProviders`; no pathway file at 926ef71f3f mounts it or calls `useToast`.
+
+Solution space, three independent choices:
+
+1. What the generic piece owns. (a) The loading and error rendering only (fd32225). (b) Everything in `TabPage` but the three course facts: deriving the view with the caller's access rule, the denied rule with `showWhenDenied`, `aboveContent`, the loading and error rendering with the caller's messages, and the toast or not (with the toast, a non-course page has to mount `LearningWidgetProviders` as each tab root does).
+2. Which piece is called `TabPage`. (a) The course frame keeps the name (fd32225): no caller changes, the generic piece needs a new name, and the name collides with the stack's `src/pathways/tab-page/TabPage.tsx`. (b) The generic piece takes the name and the course frame gets a new one (not `CourseTabPage`, which is the page layer in `src/pages/`): `TabWithTimer.tsx`, `CoursewareContainer.tsx`, `index.js` and `TabPage.test.jsx` follow; the five `TabWithTimer` callers do not change.
+3. Whether the generic piece also owns the loaded layout (need 2 of entry 5): the full-height column and the `Container` that is `main`, with a place above `main` that the course fills with its `outline` `AlertList` and a pathway with its tabs. Today that markup is inside `LoadedTabPage`, between course-only things. Can be decided after 1 and 2.
+
+Claude's recommendation, not Brian's decision: 1(b) without the toast, and 2(b). The rendered tree is the same as fd32225's (course wrapper, generic frame, `LoadedTabPage`), but each file's name matches what is in it, and no third component is added: the count is today's plus the course wrapper.
