@@ -4,14 +4,14 @@ Drafted 2026-12-08 against head `f207d41dab`. Brian's comments on this PR have b
 
 ## Review summary
 
-Status: none drafted; the pending review's body is empty. The disclosure is on the comment itself, in Brian's words.
+Status: none drafted here. Brian wrote the submitted review's body himself (it is quoted in `review-176.md`'s State). The disclosure is on the comment itself, in his words, and the body calls it "something Claude flagged in the tests".
 
 ## 1. The no-badge assertion cannot fail
 
 File: `src/generic/pathway-card/PathwayCard.test.tsx`
 Lines: 74 (the `expect` of `does not render a badge when no category label is provided`), side RIGHT
 Ledger: entry 2
-Status: pending https://github.com/openedx/frontend-app-catalog/pull/176#discussion_r4838341835 (pasted by Brian on 2026-12-08 09:08 UTC into his pending review 6237286146 at f207d41dab, on line 74, with his own first line above the body: "Claude flagged this one (comment below written by Claude)"; the rest is the draft verbatim)
+Status: posted https://github.com/openedx/frontend-app-catalog/pull/176#discussion_r4838341835 (submitted 2026-12-08 09:35 UTC in review https://github.com/openedx/frontend-app-catalog/pull/176#pullrequestreview-6237286146; pasted by Brian at 09:08 UTC into that review while it was pending, at f207d41dab, on line 74, with his own first line above the body: "Claude flagged this one (comment below written by Claude)"; the rest is the draft verbatim)
 
 Diff context (`>` marks the anchor line):
 
