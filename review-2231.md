@@ -73,3 +73,19 @@ Solution space, two independent axes:
 
 - Rendering of the derived view. (a) Share it: a status frame in `src/tab-page/` that takes the queries, `hasAccess` and the two messages and renders loading, error or its children; the course `TabPage` keeps the toast, `aboveContent`, `showWhenDenied` and `LoadedTabPage`, the pathway one keeps its tabs and container, and `deriveView` goes back to being private to that file. (b) Leave two frames and accept the copy.
 - The title. (a) A translatable message, as `src/pages/messages.ts` has for courses, set where it is today. (b) The same, set in a page-layer component in `src/pages/` as `CourseTabPage` does, which is also where a denied redirect would go once the backend says what denial is.
+
+### 3. The view's `isLoading` becomes `isPending` in the course `TabPage`: was that name ever decided?
+
+Status: open (Brian's note, 2026-12-08; he remembers loading versus pending coming up in the React Query conversion, not a decision for these lines; nothing raised)
+Rests on: `git diff cd6dbcf710..ffcb4bcb98 -- src/tab-page/TabPage.tsx`; `git log -S'isLoading'` and `-S'isPending'` over `src/tab-page/TabPage.tsx` on `upstream/master` at 82587a0b in Brian's full clone, and `git show d6d9a619`; bairf `project-archive/learning-react-query` (every file mentioning `isLoading` or `isPending`) and `project/learning-frontend-base` (no file mentions either)
+
+No decision on these lines is recorded in either effort. What the history says:
+
+- `TabView.isLoading` was written in d6d9a619 (#1987, the dates tab, the first tab converted). `deriveView` then had two inputs: a legacy status string, `LOADING` → `isLoading: true`, and the queries, `metadataQuery.isPending` or `tabDataQuery.isPending` → `isLoading: true`. So `isLoading` was the view's word for "render `renderLoading()`" (`PageLoading`, `messages.loading`), the output, and `isPending` the query flag it was derived from, the input. The string branch went in c9ea93c8 (#2074); nothing renamed the field. The frontend-base conversion (#2267) left the lines as they were: `isLoading` is still there at cd6dbcf710.
+- What the React Query effort did decide about loading versus pending is which TanStack flag a reader gates on, never the view's field name: `!isPending` for "has it settled" (`decisions-1975.md` entry 2), `isPending || isFetching` and `isFetching` where a refetch has to show, after a first cut on the query's `isLoading` proved wrong (`decisions-175.md` 3.10 and the access-token entry), and for `TabPage` itself, "treats the tab as loading while any is pending" and "a refetch never returns a loaded page to the spinner, since `isPending` is true only until a query first has data" (`decisions-2138.md` entry 6). That last one uses both words the way the code did: pending for the query, loading for the tab.
+
+The rename here: rpenido's 2026-11-16 thread on `src/tab-page/utils.ts`, "Do you think we can change this to make it consistent with Tanstack?", with `isPending: boolean;` as the suggestion; ChrisChV took it. It touches the `TabView` type, the four `isLoading` writes in `deriveView`, and the course `TabPage`'s destructure and two reads. No behaviour changes and `src/tab-page/TabPage.test.jsx` is untouched.
+
+Either name is also a TanStack query flag the view's field is not. The view's value is "the metadata query is pending or any tab-data query is pending"; TanStack's `isPending` is one query having no data yet, and its `isLoading` is pending and fetching. The rename makes the output share its input's name.
+
+Pre-existing or from this change: the field is pre-existing (Brian's, #1987); the rename is this PR's, five lines in `src/tab-page/TabPage.tsx` plus the moved code, asked for by a reviewer, in a feature PR whose body lists the move but not the rename.
