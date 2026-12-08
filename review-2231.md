@@ -89,3 +89,29 @@ The rename here: rpenido's 2026-11-16 thread on `src/tab-page/utils.ts`, "Do you
 Either name is also a TanStack query flag the view's field is not. The view's value is "the metadata query is pending or any tab-data query is pending"; TanStack's `isPending` is one query having no data yet, and its `isLoading` is pending and fetching. The rename makes the output share its input's name.
 
 Pre-existing or from this change: the field is pre-existing (Brian's, #1987); the rename is this PR's, five lines in `src/tab-page/TabPage.tsx` plus the moved code, asked for by a reviewer, in a feature PR whose body lists the move but not the rename.
+
+### 4. Is this a feature PR that needs a "support non-course pages" PR under it?
+
+Status: open (Brian's framing, 2026-12-08, while taking notes: the PR is titled "feat: Pathway pages with tabs navigation" and feels like it needs a "feat: support non-course tabs/pages" prerequisite; nothing raised, nothing drafted)
+Rests on: `src/routes.tsx`, `src/Main.tsx`, `src/constants.ts`, `src/pages/OutlinePage.tsx`, `src/pages/CourseTabPage.tsx`, `src/widgets/README.md`, `src/widgets/LearningHeader/app.tsx`, `src/widgets/CourseInfoStrip/app.tsx` at ffcb4bcb98, and entries 1 and 2
+
+How a course page is built on `master`, every step keyed to a course:
+
+- Route: `course/:courseId` (`org.openedx.frontend.route.learning.course`, role `learningCourseRole`), its element `<DecodePageRoute><Outlet /></DecodePageRoute>`, with one child route per tab, each with its own role.
+- Page: `src/pages/<Tab>Page.tsx` renders `CourseTabPage` (document title and denied redirect, both from `useCourseHomeMeta`) around that tab's slot (`OutlineTabSlot` and its siblings).
+- Tab: each tab is a widget in its own slot (`src/widgets/OutlineTab` and siblings), exported so another app can show it; the widget renders the frame, `src/tab-page/TabPage.tsx`, and through it `LoadedTabPage`, which throws without course metadata.
+- Header: `CourseInfo` in the shell's `header.primaryLinks.v1`, on `learningCourseRole`; the course tabs are the shell's course bar, not Learning's page (how Learning feeds it is not read here).
+
+What this PR does for a pathway, piece by piece:
+
+- Route: `pathway/:pathwayId` with a new `pathwayRole`, a sibling of the course routes under the same `PathFixesProvider` route, three lazy children; no element on the parent, so no `DecodePageRoute`. rpenido's 2026-11-16 analytics point was about exactly that wrapper in the legacy `src/index.jsx`; what sends page events in the frontend-base app, and whether these routes get them, is not checked.
+- Page and tab: `src/pages/Pathway*Page.tsx` call the pathway `TabPage` directly, with the tab's content as inline children. No page-layer component, no per-tab slot, no tab widget.
+- Frame: the pathway `TabPage`, a copy of the course frame's rendering around the shared `deriveView` (entry 2).
+- Header: `PathwayInfo`, a copy of `CourseInfo`, in the same shell slot on `pathwayRole`.
+- Tabs: `PathwayTabsNavigation` in the page body with the new `pathway_tab_links` slot.
+
+So the PR does not put pathways into the course structure; it builds a second, thinner structure beside it and takes one function across. The only "support non-course pages" work in it is the first bullet of its body: `deriveView` and its type moved to `src/tab-page/utils.ts` and made generic, with the `isLoading` rename riding along (entries 1, 3). Everything else that a course page and a pathway page have in common is decided implicitly, by copying or by leaving it out.
+
+What a prerequisite PR would be the place to decide, from what is read so far: which part of `src/tab-page/TabPage.tsx` is course-agnostic (the pending, error and content rendering, the `main` container) and which is the course's (`LoadedTabPage`, the denied rule, the toast); whether a non-course page gets a page layer like `CourseTabPage` for its title; and what a non-course route has to carry (`DecodePageRoute` or its equivalent). Not part of it: the pathway tabs, the header widget, the pages themselves.
+
+Not weighed yet: who writes it and what it does to a five-PR stack whose authors have said the budget is tight (#2159's entry 19 thread).
