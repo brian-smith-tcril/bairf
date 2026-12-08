@@ -30,6 +30,8 @@ Since then, from GitHub only (read 2026-11-19; no sync, nothing re-read, the cod
 
 2026-12-08 01:23 UTC: Brian resolved the heading thread (r4831311564) and posted the `Stack` line as a new one-line suggestion on `CoursesPanel/index.jsx` line 62 (https://github.com/openedx/frontend-app-learner-dashboard/pull/878#discussion_r4834571408): `<Stack direction='horizontal' gap={2}>`, taking `h3 text-gray-700` off the `Stack` (entry 20's miss). The other threads ChrisChV answered are still unresolved, which is Brian's to do as he goes through them.
 
+2026-12-08 (UTC), thread states after Brian's resolving: 15 threads, 7 unresolved. Resolved by Brian: the heading suggestion (r4831311564), the `z-index` (r4831716395), both backgrounds (r4832017139, r4832156346) and the padding (r4832282530). Left open, all his own: `mb-3` (r4830862727, last word his, nothing asked of the author on that line), the width rule (r4832869163) and `with-sidebar` (r4833027693), both answered "Updated" and read by Claude as done (entry 20), the new `Stack` suggestion (r4834571408, waiting on ChrisChV), and the 2026-11-10 `Sticky` comment (r4525629339, answered by 06b8aa22cb, entry 12). The other two open threads are kdmccormick's from 2026-10-29. Head still 6204106ccf.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
