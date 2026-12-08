@@ -11,7 +11,7 @@ Status: none drafted here. Brian wrote the submitted review's body himself (it i
 File: `src/generic/pathway-card/PathwayCard.test.tsx`
 Lines: 74 (the `expect` of `does not render a badge when no category label is provided`), side RIGHT
 Ledger: entry 2
-Status: posted https://github.com/openedx/frontend-app-catalog/pull/176#discussion_r4838341835 (submitted 2026-12-08 09:35 UTC in review https://github.com/openedx/frontend-app-catalog/pull/176#pullrequestreview-6237286146; pasted by Brian at 09:08 UTC into that review while it was pending, at f207d41dab, on line 74, with his own first line above the body: "Claude flagged this one (comment below written by Claude)"; the rest is the draft verbatim)
+Status: posted https://github.com/openedx/frontend-app-catalog/pull/176#discussion_r4838341835 (submitted 2026-12-08 09:35 UTC in review https://github.com/openedx/frontend-app-catalog/pull/176#pullrequestreview-6237286146; pasted by Brian at 09:08 UTC into that review while it was pending, at f207d41dab, on line 74, with his own first line above the body: "Claude flagged this one (comment below written by Claude)"; the rest is the draft verbatim). Taken by rpenido on both lines in 4ea5566966; thread resolved by Brian on 2026-12-08, before the merge
 
 Diff context (`>` marks the anchor line):
 
