@@ -211,6 +211,7 @@ Dug into on 2026-12-07 (nothing drafted):
 - No later draft in the stack carries it: #177 at 1b3f94e and #178 at 49d172e both still have `src/home/components/courses-list/CoursesList.tsx` and `src/slots/HomeCoursesListSlot/index.tsx`, and no `catalog-list` path.
 - The two halves are different sizes. The component, its directory and its test id are a mechanical rename inside the app. The slot is public: a new id that wraps the old one, both live, then a DEPR.
 - 2026-12-08, after entry 6's decision: the app publishes alphas only, and Brian's line is that API can change in the alpha until the next major is published. Claude's inference, not said by Brian: the slot half would then be a plain rename of `homeCoursesList.v1` too, with no wrapping and no DEPR, while the alpha period lasts.
+- Corrected by Brian the same day; the inference above is wrong: "if we're changing an existing thing (something in a released version) then we're in a 'we know this will be breaking' spot. the pathway card slot is new so changing props on it is a different story". `homeCoursesList.v1` is in the published alphas, so renaming it is a known breaking change; the alpha latitude of entry 6 covers what is new in a PR. What a breaking rename would need here (commit type, wrapping, DEPR) was not said. The component half is unaffected.
 
 ### 6. Is `homePathwayCard.v1`'s contract what it should be?
 
