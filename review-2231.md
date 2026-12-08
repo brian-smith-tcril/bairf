@@ -46,3 +46,30 @@ The second caller is `src/pathways/tab-page/TabPage.tsx` line 38, `deriveView(pa
 Up the stack the tab-data half gets callers: #2232's achievements page passes `tabDataQuery`, #2233's progress page passes `tabDataQueries: [progressQuery, achievementsQuery]`, #2268's outline page passes `tabDataQuery: itemsQuery`. None of the three later heads changes `src/tab-page/` again, and none passes `hasAccess`.
 
 What the pathway `TabPage` does not share with the course one: it is its own component beside `deriveView`, with its own loading and error render functions (the error one a `div` with an inline `maxWidth: '30em'`), its own `Helmet` title, and no `LoadedTabPage`. Not read further here.
+
+### 2. The pathway `TabPage` is a second frame beside the course one, sharing only `deriveView`: is that a problem?
+
+Status: open (Brian, 2026-12-08: "that feels like a problem right?"; the mechanism and the solution space are below, nothing picked, nothing drafted)
+Rests on: `src/tab-page/TabPage.tsx`, `src/tab-page/LoadedTabPage.tsx`, `src/pages/CourseTabPage.tsx`, `src/pages/messages.ts`, `src/pathways/tab-page/TabPage.tsx`, `src/pathways/pathway-tabs/PathwayTabsNavigation.tsx`, `src/pages/Pathway*Page.tsx`, `src/widgets/LearningHeader/CourseInfo.tsx` and `PathwayInfo.tsx` at ffcb4bcb98; `origin/master` at 817d7a41f1 for where the error block comes from
+
+How a course tab is put together on `master` since the frontend-base conversion (#2267), in three layers. The page, `src/pages/CourseTabPage.tsx`, does the route's jobs: the document title, from the translatable messages `learning.courseTab.page.title` (`{tabTitle} | {courseTitle} | {siteName}`) and `learning.course.page.title` in `src/pages/messages.ts`, and the redirect of a learner denied access. The frame, `src/tab-page/TabPage.tsx`, takes the queries, calls `deriveView`, and renders the toast, `aboveContent`, the loading state (`PageLoading`), the error block and `LoadedTabPage`. `LoadedTabPage` is the loaded course frame: it takes a required `courseId`, reads `useCourseHomeMeta` and throws without it, and renders the streak modal, the two `AlertList` topics, the tours and the `Container` that is the `main` landmark.
+
+The pathway side in this PR has one component for all of it. `src/pages/Pathway*Page.tsx` render `src/pathways/tab-page/TabPage.tsx` directly, and that component sets the title, derives the view, renders loading and error, renders the tabs navigation and the `main` container.
+
+Not using `LoadedTabPage` is not the problem: nothing in it but the `Container` line applies to a pathway, and it cannot render without course metadata.
+
+What is copied from the course `TabPage`: `shouldRenderContent`, `renderLoading`, `renderError` and the pending/content/error return, about twenty lines. `renderError` is verbatim, the `div` with `className="text-center py-5 mx-auto"` and the inline `style={{ maxWidth: '30em' }}` included (pre-existing on `master`, `src/tab-page/TabPage.tsx` line 130 there; new here as a second copy). So `utils.ts` shares the decision and each frame renders the result itself. `PathwayInfo.tsx` likewise copies `CourseInfo.tsx`'s `style={{ minWidth: 0, lineHeight: 1 }}` and the `course-title` class.
+
+Where the pathway frame differs from the course pattern, beyond the copy:
+
+- The document title is a template literal in the frame, `${activeTabTitle} | ${title} | ${siteName}`, not a message; the course title is a translatable message set in the page layer.
+- There is no page layer: the three `src/pages/Pathway*Page.tsx` files are the frame's callers and hold the queries, with `useParams` for the id. Denied access is a TODO in the frame.
+- The tabs navigation renders in the page body (`PathwayTabsNavigation`, a `nav` with `nav nav-tabs` and the new slot). Where the course tabs render in the port, and whether a pathway has a counterpart in the shell, is not read here; #2159's entries 10, 11 and 14 are the neighbouring question.
+- No toast. Nothing under `src/pathways` or the pathway pages calls `useToast` at this head, so nothing is lost today.
+
+Weight, as Claude reads it: a bigger conversation (a pattern that outlives the PR: two components both named `TabPage` that will drift), not a dealbreaker on its own. The title not being a message is the one concrete defect in it.
+
+Solution space, two independent axes:
+
+- Rendering of the derived view. (a) Share it: a status frame in `src/tab-page/` that takes the queries, `hasAccess` and the two messages and renders loading, error or its children; the course `TabPage` keeps the toast, `aboveContent`, `showWhenDenied` and `LoadedTabPage`, the pathway one keeps its tabs and container, and `deriveView` goes back to being private to that file. (b) Leave two frames and accept the copy.
+- The title. (a) A translatable message, as `src/pages/messages.ts` has for courses, set where it is today. (b) The same, set in a page-layer component in `src/pages/` as `CourseTabPage` does, which is also where a denied redirect would go once the backend says what denial is.
