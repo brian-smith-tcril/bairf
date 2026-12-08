@@ -1,0 +1,264 @@
+{
+  "rows": [
+    {
+      "testid": "course-card",
+      "name": "OpenEdxTest course 1",
+      "cardHeight": 321.78,
+      "imageWrapper": {
+        "top": 0,
+        "bottom": 140,
+        "left": 0,
+        "right": 330,
+        "height": 140
+      },
+      "img": {
+        "src": "alog811f9744cde6fd8bc13b2d1e78113291.svg",
+        "complete": true,
+        "naturalWidth": 386,
+        "box": {
+          "top": 0,
+          "bottom": 140,
+          "left": 0,
+          "right": 330,
+          "height": 140
+        }
+      },
+      "badge": {
+        "text": "Course",
+        "box": {
+          "top": 16,
+          "bottom": 33.5,
+          "left": 16,
+          "right": 78.52,
+          "height": 17.5
+        }
+      },
+      "org": {
+        "text": "OpenEdx",
+        "box": {
+          "top": 172,
+          "bottom": 187.02,
+          "left": 20,
+          "right": 310,
+          "height": 15.02
+        }
+      },
+      "title": {
+        "top": 172,
+        "bottom": 215.02,
+        "left": 20,
+        "right": 310,
+        "height": 43.02
+      }
+    },
+    {
+      "testid": "course-card",
+      "name": "OpenEdxCourse test 2",
+      "cardHeight": 321.78,
+      "imageWrapper": {
+        "top": 0,
+        "bottom": 140,
+        "left": 0,
+        "right": 330,
+        "height": 140
+      },
+      "img": {
+        "src": "alog811f9744cde6fd8bc13b2d1e78113291.svg",
+        "complete": true,
+        "naturalWidth": 386,
+        "box": {
+          "top": 0,
+          "bottom": 140,
+          "left": 0,
+          "right": 330,
+          "height": 140
+        }
+      },
+      "badge": {
+        "text": "Course",
+        "box": {
+          "top": 16,
+          "bottom": 33.5,
+          "left": 16,
+          "right": 78.52,
+          "height": 17.5
+        }
+      },
+      "org": {
+        "text": "OpenEdx",
+        "box": {
+          "top": 172,
+          "bottom": 187.02,
+          "left": 20,
+          "right": 310,
+          "height": 15.02
+        }
+      },
+      "title": {
+        "top": 172,
+        "bottom": 215.02,
+        "left": 20,
+        "right": 310,
+        "height": 43.02
+      }
+    },
+    {
+      "testid": "course-card",
+      "name": "devCourse test 3",
+      "cardHeight": 321.78,
+      "imageWrapper": {
+        "top": 0,
+        "bottom": 140,
+        "left": 0,
+        "right": 330,
+        "height": 140
+      },
+      "img": {
+        "src": "alog811f9744cde6fd8bc13b2d1e78113291.svg",
+        "complete": true,
+        "naturalWidth": 386,
+        "box": {
+          "top": 0,
+          "bottom": 140,
+          "left": 0,
+          "right": 330,
+          "height": 140
+        }
+      },
+      "badge": {
+        "text": "Course",
+        "box": {
+          "top": 16,
+          "bottom": 33.5,
+          "left": 16,
+          "right": 78.52,
+          "height": 17.5
+        }
+      },
+      "org": {
+        "text": "dev",
+        "box": {
+          "top": 172,
+          "bottom": 187.02,
+          "left": 20,
+          "right": 310,
+          "height": 15.02
+        }
+      },
+      "title": {
+        "top": 172,
+        "bottom": 215.02,
+        "left": 20,
+        "right": 310,
+        "height": 43.02
+      }
+    },
+    {
+      "testid": "pathway-card",
+      "name": "devFull Stack Web Development",
+      "cardHeight": 321.78,
+      "imageWrapper": {
+        "top": 0,
+        "bottom": 140,
+        "left": 0,
+        "right": 330,
+        "height": 140
+      },
+      "img": {
+        "src": "alog811f9744cde6fd8bc13b2d1e78113291.svg",
+        "complete": true,
+        "naturalWidth": 386,
+        "box": {
+          "top": 0,
+          "bottom": 140,
+          "left": 0,
+          "right": 330,
+          "height": 140
+        }
+      },
+      "badge": {
+        "text": "Bootcamp",
+        "box": {
+          "top": 16,
+          "bottom": 33.5,
+          "left": 16,
+          "right": 98.02,
+          "height": 17.5
+        }
+      },
+      "org": {
+        "text": "dev",
+        "box": {
+          "top": 172,
+          "bottom": 187.02,
+          "left": 20,
+          "right": 310,
+          "height": 15.02
+        }
+      },
+      "title": {
+        "top": 172,
+        "bottom": 215.02,
+        "left": 20,
+        "right": 310,
+        "height": 43.02
+      }
+    },
+    {
+      "testid": "pathway-card",
+      "name": "devData Science Foundations",
+      "cardHeight": 181.78,
+      "imageWrapper": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 330,
+        "height": 0
+      },
+      "img": null,
+      "badge": {
+        "text": "Tutorial",
+        "box": {
+          "top": 16,
+          "bottom": 33.5,
+          "left": 16,
+          "right": 80.5,
+          "height": 17.5
+        }
+      },
+      "org": {
+        "text": "dev",
+        "box": {
+          "top": 32,
+          "bottom": 47.02,
+          "left": 20,
+          "right": 310,
+          "height": 15.02
+        }
+      },
+      "title": {
+        "top": 32,
+        "bottom": 75.02,
+        "left": 20,
+        "right": 310,
+        "height": 43.02
+      }
+    }
+  ],
+  "clip": {
+    "x": 8,
+    "y": 484.984375,
+    "width": 1424,
+    "height": 551.5625
+  },
+  "pathwayClip": {
+    "x": 8,
+    "y": 484.984375,
+    "width": 1424,
+    "height": 551.5625
+  },
+  "page": {
+    "top": 0,
+    "left": 0
+  }
+}
