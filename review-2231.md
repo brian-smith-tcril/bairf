@@ -115,3 +115,30 @@ So the PR does not put pathways into the course structure; it builds a second, t
 What a prerequisite PR would be the place to decide, from what is read so far: which part of `src/tab-page/TabPage.tsx` is course-agnostic (the pending, error and content rendering, the `main` container) and which is the course's (`LoadedTabPage`, the denied rule, the toast); whether a non-course page gets a page layer like `CourseTabPage` for its title; and what a non-course route has to carry (`DecodePageRoute` or its equivalent). Not part of it: the pathway tabs, the header widget, the pages themselves.
 
 Not weighed yet: who writes it and what it does to a five-PR stack whose authors have said the budget is tight (#2159's entry 19 thread).
+
+### 5. What a pathway page needs from a page that is not a course page, and a first prerequisite commit
+
+Status: open (Brian, 2026-12-08: branch off #2159 and pull the "support non-course tabs/pages" logic into it, to review the commit together; and his correction that the PR conflates "non-course" with "pathways", so the split is by what a pathway page needs of a non-course page, not by which files are named for pathways). One commit made locally, not pushed, not type-checked, not run; Brian has not read it.
+Rests on: entries 1, 2 and 4; `src/decode-page-route/index.jsx`, `src/provides.ts`, `src/widgets/LearningHeader/CourseInfo.tsx`, `src/routes.tsx` at ffcb4bcb98; `src/tab-page/TabPage.tsx` at cd6dbcf710
+
+The needs, read off the pathway code in this PR and the three above it, each with where `master` ties it to a course and what the PR did:
+
+1. The view's rendering: queries in, then the loading state, the error block (details or a fallback message), or the content, with the page's own two messages, one or several tab-data queries, and no access rule required. On `master` it is inside the course `TabPage`, with the toast, `aboveContent`, the denied rule and `LoadedTabPage`. The PR shares `deriveView` and copies the rendering.
+2. The loaded layout: the full-height column and the `Container` that is the `main` landmark, with room above `main` for navigation. On `master` it is inside `LoadedTabPage`, between the streak modal and the alerts. The PR writes it again in the pathway `TabPage`.
+3. The document title, "tab | thing | site". On `master` it is `CourseTabPage`, from `useCourseHomeMeta` and the course's tabs, through messages. The PR builds it as a template literal in the frame.
+4. The route's wrapper. `course/:courseId` has `<DecodePageRoute>`, which decodes the path and renders frontend-base's `PageWrap`; the two unsubscribe routes use `PageWrap` directly. `pathway/:pathwayId` has neither. Nothing generic is missing: this one is a fix in the pathway PR (rpenido's 2026-11-16 point, added in 1516856d57 on the legacy app and not carried through the port). What `PageWrap` does is not read; frontend-base is not installed in this worktree.
+5. The header's two-line title block. `CourseInfo` and `PathwayInfo` have the same markup and inline style, each reading its own query.
+6. The denied state. Unknown until the backend says what denial is; nothing to build.
+7. The tabs. The course tabs are the shell's course bar, which Learning switches on for `learningCourseRole` through `providesCourseBarRolesId` in `src/provides.ts`. A pathway has no such bar, so its tabs are its own; pathway work, not generic.
+
+The commit: branch `non-course-tab-pages` off cd6dbcf710 in this review's code worktree (the hub clone, push disabled), fd32225, `refactor: split the tab view's rendering from the course tab page`, three files, +112/-79. It is need 1 only, with no pathway code:
+
+- `src/tab-page/utils.ts`: as the PR has it (`TabStatus<TMetadata>`, `TabView`, `deriveView` with the `hasAccess` parameter), but with `isLoading` kept; the rename (entry 3) is not part of supporting a non-course page.
+- `src/tab-page/TabViewFrame.tsx`, new: takes the derived `view`, `loadingMessage` and `failureMessage`, and renders `PageLoading`, the error block (moved verbatim, inline `maxWidth` included) or its children.
+- `src/tab-page/TabPage.tsx`: derives the view with the course's access rule, returns `null` for a denied learner as before, and renders the toast, `aboveContent` and `LoadedTabPage` as `TabViewFrame`'s children. The three states never overlap, so each state renders the same elements as before; the order of the loading state among its siblings is the one thing that moved.
+
+Choices made in it, all open: the names `TabViewFrame` and `utils.ts` (the second is the PR's); the frame taking the derived view rather than the queries, so the course `TabPage` can still return `null` on denial before rendering anything; the messages passed as formatted strings. No test, doc or README edits; `src/tab-page/TabPage.test.jsx` should cover it unchanged, not run.
+
+Not in it: needs 2, 3 and 5, each a separate candidate commit.
+
+The code worktree is now on `non-course-tab-pages`, not `pr-2231`; `git checkout pr-2231` returns it to the PR head.
