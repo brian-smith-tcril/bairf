@@ -27,3 +27,22 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 ## Ledger
 
 One entry per question, newest last: `### N. <question>`, a `Status:` line, a `Rests on:` line, then what was found, why no comment was needed, or what was posted. Status is one of: open; resolved, no comment; posted <thread url>; parked; stale. "Rests on" names the files and the head SHA the answer was reached at; a pass marks an entry stale when those files changed since.
+
+### 1. `src/tab-page/utils.ts`: what moved out of the course `TabPage`, and what uses it
+
+Status: open (Brian's read of the diff, 2026-12-08: the first thing that stood out; what about it is not yet said, nothing drafted)
+Rests on: `src/tab-page/utils.ts`, `src/tab-page/TabPage.tsx`, `src/pathways/tab-page/TabPage.tsx`, `src/pages/Pathway*Page.tsx`, `src/pathways/data/api.ts` at ffcb4bcb98; `git diff cd6dbcf710..ffcb4bcb98 -- src/tab-page/`; the three pathway pages and the pathway `TabPage` at the heads of #2232 (36011a7418), #2233 (b62059bb52) and #2268 (926ef71f3f)
+
+The file is `deriveView` and its types, cut out of the course `TabPage` (`src/tab-page/TabPage.tsx`, +6/-54) and pasted into a new sibling file (+57). `deriveView` came to master in d6d9a61, "refactor: convert the dates tab to React Query (#1987)", Brian's commit. Three things change in the move; the rest is verbatim, comments included:
+
+- `CourseStatus` becomes `TabStatus<TMetadata>`, generic over the metadata query's data; the course `TabPage` keeps the name as `export type CourseStatus = TabStatus<CourseHomeMeta>`.
+- The access check `!metadataQuery.data?.courseAccess?.hasAccess` becomes `!metadataQuery.data || !hasAccess(metadataQuery.data)`, with `hasAccess` a second parameter defaulting to `() => true`. The course `TabPage` passes `(metadata) => !!metadata.courseAccess?.hasAccess`, which denies in the same three cases as before (no data, no `courseAccess`, `hasAccess` false).
+- The view's `isLoading` is renamed `isPending`, in the type, in `deriveView` and at the course `TabPage`'s three reads of it. This is rpenido's 2026-11-16 thread on `src/tab-page/utils.ts` ("consistent with Tanstack"). `TabView` is now exported; nothing imports it.
+
+No test file comes with `utils.ts`. `src/tab-page/TabPage.test.jsx` is not touched by the own range and still covers `deriveView` through the course `TabPage`.
+
+The second caller is `src/pathways/tab-page/TabPage.tsx` line 38, `deriveView(pathwayStatus)` with no `hasAccess`. In this PR all three pathway pages pass `pathwayStatus={{ metadataQuery }}` and nothing else, so here `deriveView` returns what `metadataQuery.isError`, `metadataQuery.isPending` and `getErrorDetail(metadataQuery.error)` say. `isDenied` is destructured and read only by an empty `if (isDenied) { }` holding a TODO comment (lines 40 to 45: the backend will say how denial is determined). The comment says `isDenied` is always `false` for now; by the code it is `true` when the metadata query settles without error and without data, and the page then renders as loaded with an empty title. `getPathway` in `src/pathways/data/api.ts` throws until the backend exists, so the page is in its error state on a real site.
+
+Up the stack the tab-data half gets callers: #2232's achievements page passes `tabDataQuery`, #2233's progress page passes `tabDataQueries: [progressQuery, achievementsQuery]`, #2268's outline page passes `tabDataQuery: itemsQuery`. None of the three later heads changes `src/tab-page/` again, and none passes `hasAccess`.
+
+What the pathway `TabPage` does not share with the course one: it is its own component beside `deriveView`, with its own loading and error render functions (the error one a `div` with an inline `maxWidth: '30em'`), its own `Helmet` title, and no `LoadedTabPage`. Not read further here.
