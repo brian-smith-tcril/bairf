@@ -6,7 +6,15 @@ The record of this review. The state is rewritten, never appended; the passes ta
 
 ## State
 
-(current read of the PR)
+Fourth of the five PRs split out of openedx/frontend-app-catalog#169 (rpenido, open-craft fork); #174, #175, #185 and #176 are merged, and the draft #178 (slot docs) is stacked on this branch. The body says "#176 is already merged, so the diff against `master` is this PR only. Review the last 2 commits here." True at the head: merge base 73d4028294 is `master`'s tip, and the range is two commits, 5729e1a `feat: add pathways and category filters to the catalog page` (14 files) and a0a8ae6 `feat: rename the header explore link` (`src/widgets/CatalogHeader/messages.js` only), 15 files, +334/-48, of which 236 added lines are tests.
+
+What the diff does: the catalog page's `CardView` gets `CatalogDataTableResultCard` as its `CardComponent`, which sends a `type: 'pathway'` row to a new slot `org.openedx.frontend.slot.catalog.catalogDataTablePathwayCard.v1` and every other row (loading rows included) to the existing course card slot; `transformAggregationsToFilterChoices` gets a "Categories" header for the `category` aggregation and takes each choice's name from the aggregation's `labels` map when it has one; the page heading "Explore courses", the empty state "No courses available" and the anonymous header link "Explore courses" become "Explore", "No items available" and "Explore", each under a new message id; the shared mock gets a `category` aggregation.
+
+GitHub at 2026-12-09: opened 2026-10-28, a draft from 2026-10-29 until rpenido marked it ready on 2026-12-08 16:36 UTC with "This is the next one @brian-smith-tcril!" (the only human comment). Reviews requested of Brian and kdmccormick since 2026-11-16. No review, no inline comment, no thread. All six checks pass, mergeable, codecov reports every modified line covered. The timeline cross-references openedx/openedx-platform#39205 (rpenido, 2026-10-29); not read.
+
+2026-12-09, effort opened on Brian's word ("let's dig into 177") and a first read by Claude of the whole diff for dealbreakers and bigger conversations, against the archived records of #174, #175 and #176. Not run: no `npm ci` in the code worktree, the suite not run, the body's `pathway-demo-mock.patch` not applied. Brian has not read the diff or this ledger.
+
+Claude's read, for Brian to confirm or correct: no dealbreaker found. The slot is the one the #174 review expected and follows what was decided on #176 (entry 2). Two things in the tests look like rebase residue and are candidate comments (entries 3 and 4). Two things are Brian's call and are reported as facts only: the four message ids that change (entry 5), and the course wording the page keeps beside the new "Explore" (entry 6). The rest is small (entry 7). Nothing drafted, nothing posted.
 
 ## Passes
 
@@ -14,8 +22,80 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
-| 2026-12-09 | 73d4028294 | a0a8ae6ecb | | |
+| 2026-12-09 | 73d4028294 | a0a8ae6ecb | effort opened; the PR body, every comment and the timeline; the whole diff (`git diff origin/master..HEAD`, both commits) read by Claude for dealbreakers and bigger conversations; at the head `src/data/catalog-search/{api,types,utils,urls}.ts`, `src/catalog/{CatalogPage.tsx,utils.ts,messages.ts}`, the card view, course card, data table and home pathway card slots, `src/generic/{course-card,pathway-card}/types.ts`, `src/__mocks__/catalogSearch.ts`, `src/widgets/CatalogHeader/*`, ADR 0003 lines 105 to 175; the archived records of #174, #175 and #176. Not run, suite not run, Brian has not read it | none |
 
 ## Ledger
 
 One entry per question, newest last: `### N. <question>`, a `Status:` line, a `Rests on:` line, then what was found, why no comment was needed, or what was posted. Status is one of: open; resolved, no comment; posted <thread url>; parked; stale. "Rests on" names the files and the head SHA the answer was reached at; a pass marks an entry stale when those files changed since.
+
+### 1. What does the page do on `master` today, and what changes for a site with no pathways?
+
+Status: resolved, no comment (context for the entries below; Claude's read, 2026-12-09)
+Rests on: `src/slots/CourseCatalogDataTableSlots/CatalogDataTableCardViewSlot/index.tsx` and `src/catalog/CatalogPage.test.tsx` at `origin/master` 73d4028294 and at a0a8ae6ecb; `src/data/catalog-search/urls.ts`, `api.ts` and `src/catalog/utils.ts` at a0a8ae6ecb
+
+On `master` (released as `1.0.0-alpha.8`) the card view passes `CardComponent={CatalogDataTableCourseCardSlot}` for every row, so a pathway row in a mixed response renders as a course card; `master`'s test asserts as many `course-card`s as there are results (five, two of them pathways). This PR is what ends that.
+
+The app still posts to `/search/unstable/v0/course_list_search/` (`urls.ts`), which returns no pathways and no `category` aggregation, so on a real site at this head no pathway card and no Categories filter appear. What a courses-only site does get from this PR is the copy: the heading "Explore" for "Explore courses", the empty state "No items available" for "No courses available", and the anonymous header link "Explore" for "Explore courses".
+
+The response side was already in place before this PR: `normalizeCatalogSearchResponse` keeps `terms` and `labels` keys verbatim, and `labels?` is on the aggregation types; neither file is in this diff.
+
+### 2. Is `catalogDataTablePathwayCard.v1`'s contract what the stack decided?
+
+Status: resolved, no comment (Claude's read, 2026-12-09; rests on decisions Brian made on #174, #175 and #176, listed here so they are not raised again)
+Rests on: `src/slots/CourseCatalogDataTableSlots/CatalogDataTableCardViewSlot/{index.tsx,CatalogDataTablePathwayCardSlot/index.tsx}`, `src/slots/HomePathwayCardSlot/index.tsx`, `src/generic/pathway-card/types.ts`, `src/index.ts`, `src/slots/README.md` at a0a8ae6ecb; archived `review-174.md` entry 3, `review-175.md` entry 7, `review-176.md` entries 6 and 9
+
+- New `v1` id under the renamed prefix, no `idAliases`, the card as default content, props type exported from `src/index.ts`. The #174 review named it in advance: "#177's pathway card is expected as `catalogDataTablePathwayCard` beside it".
+- Its props are the same twelve optional fields as `homePathwayCard.v1`, `category` included. Decided (Brian, 2026-12-08, #176): `category` stays a slot prop. The duplicated interface (now declared three times: `PathwayCardProps`, `HomePathwayCardSlotProps`, `CatalogDataTablePathwayCardSlotProps`) and the optional category props were not raised on #176.
+- `src/slots/README.md` links to the new slot's directory, which has no `README.md` at this head. Decided (Brian, 2026-12-08, #176): the pathway card READMEs stay in #178.
+- The dispatch is a `switch` on `original?.type` with `pathway` and a default to the course card, the shape Brian asked for on #175 for the home list (comment 1 there).
+- The deprecated `courseCatalogDataTableCardView.v1` still gets `displayData={courseDisplayData}`; its default content now renders pathway rows from the table. Decided (Brian, 2026-11-17 and 2026-11-19, #175): what a `CardView` reads from the enclosing `DataTable` is not part of the slot API. Not a finding, not raised.
+- The body's fourth bullet (the deprecated ids keep `totalCourses` and course-only data, the new ids carry `totalItems` and the mixed response) describes what #175 landed; no line of this diff does it.
+
+### 3. Three test titles and one comment go from `catalogData.total` to `courseData.total`
+
+Status: open, candidate comment (Claude's read, 2026-12-09; nothing drafted)
+Rests on: `src/catalog/CatalogPage.test.tsx` lines 1044, 1066, 1105 and 1194 at a0a8ae6ecb; `git log origin/master -S` for each string; `src/catalog/CatalogPage.tsx` line 26; `git grep courseData -- src/catalog` outside tests (no hit)
+
+#174 (56bc146) renamed these four lines to `catalogData.total` when the page local became `catalogData`; the #174 review asked for the last stale title to follow (entry 8 there). This diff turns the same four lines back to `courseData.total`. The page's local is still `catalogData` and nothing outside the tests in `src/catalog` is named `courseData`. The body does not mention it. From this change; the fix is dropping four one-line hunks. Reads as a rebase conflict resolved to the branch's older text.
+
+### 4. The course card test asserts `course.data.content.number ?? ''` where `master` asserts `course.data.number`
+
+Status: open, candidate comment (Claude's read, 2026-12-09; nothing drafted)
+Rests on: `src/catalog/CatalogPage.test.tsx` line 634 at a0a8ae6ecb and line 633 at `origin/master`; `CatalogDataTableCourseCardSlot/index.tsx` line 32; `src/generic/course-card/types.ts`; `src/__mocks__/catalogSearch.ts`
+
+The slot maps `courseNumber: courseData?.data.number`, a required string. The test now reads `content.number`, an optional field the slot does not read, and falls back to `getByText('')` if it is missing. The two fields hold the same value in every mock row, so the test passes either way. The body does not mention it. From this change; the fix is dropping the hunk. Same reading as entry 3.
+
+### 5. Four message ids change with their text
+
+Status: open, Brian's call; facts only (2026-12-09)
+Rests on: `src/catalog/messages.ts`, `src/widgets/CatalogHeader/messages.js`, `src/home/components/catalog-list/messages.ts` at a0a8ae6ecb; `git tag`, `npm view @openedx/frontend-app-catalog versions`; openedx/openedx-translations `translations/frontend-app-catalog/src/i18n/transifex_input.json` on its default branch
+
+- `category.catalog.alert.no-courses-available` → `category.catalog.alert.no-items-available`, and its `-message` sibling. The new ids and texts are already on `master`: `src/home/components/catalog-list/messages.ts` defines both with the same text since #176, so after this PR the two files define the same two ids.
+- `category.catalog.explore-courses` → `category.catalog.explore` ("Explore courses" → "Explore").
+- `category.header.explore-courses` → `category.header.explore` ("Explore courses" → "Explore"). The message key `exploreCourses`, the component `ExploreCoursesLinkMenuItem` and the widget id `headerLinkExploreCourses.v1` keep their names.
+- Released versions containing the old ids: `1.0.0-alpha.0` to `1.0.0-alpha.8`, all prereleases; no stable version exists.
+- All four old ids are in openedx-translations' `transifex_input.json` for this app. Whether any language has translated them was not checked.
+- In each case the English text changes with the id, so a translation under the old id would be of the old text.
+
+### 6. The mixed page keeps course wording beside the new "Explore"
+
+Status: open, Brian's call whether any of it is a question for the author or for product (2026-12-09; nothing drafted)
+Rests on: `src/catalog/messages.ts`, `src/widgets/CatalogHeader/{messages.js,app.tsx,DiscoverLinkMenuItem.jsx}`, `src/home/components/catalog-list/messages.ts` at a0a8ae6ecb; archived `review-174.md` entry 5; `src/widgets/LearnerDashboardHeader/messages.js` in the #878 review's code worktree at eee39fb2ba
+
+None of these lines is in the diff. What the catalog page still says at this head: the document title "Courses | {siteName}" (`courses.page.title`), the search placeholder "Search for a course", the "Course types" filter (the `modes` facet), and on the home page "View all courses". The #174 review listed this copy and left it for "where the page changes, #175 or later" (entry 5 there, not raised then); this PR takes the heading, the empty state and the anonymous header link out of that list.
+
+The header, across the two apps: the logged-in link to this page is "Discover new" in the catalog's own header (`headerLinkDiscover.v1`, untouched here), while openedx/frontend-app-learner-dashboard#878 renames the dashboard header's link to the same page to "Explore". After both land, a signed-in learner sees "Explore" on the dashboard and "Discover new" on the catalog; an anonymous visitor sees "Explore".
+
+### 7. Small things, held
+
+Status: parked (Claude's list, 2026-12-09; none drafted)
+Rests on: the files named in each bullet at a0a8ae6ecb
+
+All from this change.
+
+- `src/catalog/utils.ts` line 39: the label lookup is gated on `key === 'category'` and returns early with a second copy of the choice object. ADR 0003 puts `labels` on `aggs.category` only, so the gate matches it; the type and the normalizer allow `labels` on any aggregation.
+- `CatalogPage.test.tsx`, `should render pathway cards with correct content`: the `categoryLabel` assertion sits in an `if` on a field `PathwayData` makes required.
+- `CatalogPage.test.tsx`: the `resolveRouteByRole` mock now resolves `org.openedx.frontend.role.pathwayDetail`, and no assertion reads a pathway card's link. No route has that role at this head; #176's entry 2 held the same kind of point and it was never raised.
+- `CatalogDataTableCardViewSlot/index.tsx` line 65: `CatalogDataTableResultCard` is exported only for its test.
+- The mock's `category` aggregation has no `labels`, and the body's step 4 says the filter lists the mock terms "with their display labels"; what shows is the capitalized slug fallback.
+- No test renders the page and asserts the Categories filter; the transform is covered in `utils.test.ts`.
