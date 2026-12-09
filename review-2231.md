@@ -14,7 +14,9 @@ History: opened 2026-10-28 against the legacy MFE. rpenido requested changes on 
 
 GitHub now: review decision review required, kdmccormick's and Brian's reviews requested, merge state blocked, mergeable, all six checks pass, labels "open-source-contribution", "product review" and "waiting for eng review", no unresolved thread. No `npm ci` in the code worktree; nothing run.
 
-Not started: any pass. #2159 has not landed and waits on its entry 19 thread.
+2026-12-09 15:57 UTC: Brian posted a PR comment (https://github.com/openedx/frontend-app-learning/pull/2231#issuecomment-7557126566), his own words with the outline render tree and the node table of entry 7 marked as Claude-generated. It says the PR includes a refactor he would have titled "refactor: support non-course pages", that `TabPage` and `LoadedTabPage` should become generic, that a course component above them would naturally be `CourseTabPage` but that name is taken higher in the tree, and asks arbrandes where the `CourseTabPage` name came from. Waiting on arbrandes's answer; no review submitted, no inline comment drafted.
+
+Not started: any pass over the whole diff. Read so far: `src/tab-page/` and the pathway frame in the own range (entries 1 to 7). #2159 has not landed and waits on its entry 19 thread.
 
 ## Passes
 
@@ -92,7 +94,7 @@ Pre-existing or from this change: the field is pre-existing (Brian's, #1987); th
 
 ### 4. Is this a feature PR that needs a "support non-course pages" PR under it?
 
-Status: open (Brian's framing, 2026-12-08, while taking notes: the PR is titled "feat: Pathway pages with tabs navigation" and feels like it needs a "feat: support non-course tabs/pages" prerequisite; nothing raised, nothing drafted)
+Status: posted https://github.com/openedx/frontend-app-learning/pull/2231#issuecomment-7557126566 (Brian's own PR comment, 2026-12-09; no reply yet). Before that: open (Brian's framing, 2026-12-08, while taking notes: the PR is titled "feat: Pathway pages with tabs navigation" and feels like it needs a "feat: support non-course tabs/pages" prerequisite; nothing raised, nothing drafted)
 Rests on: `src/routes.tsx`, `src/Main.tsx`, `src/constants.ts`, `src/pages/OutlinePage.tsx`, `src/pages/CourseTabPage.tsx`, `src/widgets/README.md`, `src/widgets/LearningHeader/app.tsx`, `src/widgets/CourseInfoStrip/app.tsx` at ffcb4bcb98, and entries 1 and 2
 
 How a course page is built on `master`, every step keyed to a course:
@@ -147,7 +149,7 @@ fd32225 is saved as `patches/non-course-tab-pages-1-view-frame.patch` in this wo
 
 ### 6. fd32225 leaves the course in `TabPage`: where the line between generic and course falls
 
-Status: open (Brian, 2026-12-08, after reading fd32225: it makes more sense, but "the split feels a little odd to me, tabpage still has course status in it but it will be used for non course stuff"; save the commit, then think through cleaner ways. The solution space is below; nothing picked, nothing built)
+Status: open; the naming question (choice 2) is asked of arbrandes in https://github.com/openedx/frontend-app-learning/pull/2231#issuecomment-7557126566 (Brian, 2026-12-08, after reading fd32225: it makes more sense, but "the split feels a little odd to me, tabpage still has course status in it but it will be used for non course stuff"; save the commit, then think through cleaner ways. The solution space is below; nothing picked, nothing built)
 Rests on: fd32225 (`src/tab-page/TabPage.tsx`, `TabViewFrame.tsx`, `utils.ts`); `src/tab-page/LoadedTabPage.tsx`, `TabWithTimer.tsx`, `index.js`, `messages.ts`, `src/generic/ToastContext.tsx`, `LearningWidgetProviders.tsx` and `TabWidgetSuspense.tsx` at cd6dbcf710; a grep of `src` at cd6dbcf710 for `<TabPage`, `<TabWithTimer`, `CourseStatus` and imports of `tab-page`; the pathway `TabPage` and `PathwayOutlinePage` at 926ef71f3f (#2268)
 
 In fd32225 a non-course page would not call `TabPage`: it would call `deriveView` and render through `TabViewFrame`. `TabPage` stays the course frame. What reads as odd is that the names say the reverse: the plainly named component in the plainly named directory is the course one, and the generic piece got an invented name.
@@ -195,7 +197,7 @@ Claude's recommendation before that decision, superseded on the toast: 1(b) with
 
 ### 7. The target render trees for a course page and a pathway page, node by node
 
-Status: open (Brian, 2026-12-09: think through how the tree should look for both a course page and a pathway page; for each part of the outline page's tree, note whether it is course-specific and whether it makes sense to make generic. Claude's notes and proposed trees below; Brian has not answered them)
+Status: posted https://github.com/openedx/frontend-app-learning/pull/2231#issuecomment-7557126566 (the outline tree and the node table, in Brian's own PR comment, 2026-12-09); the proposed trees below were not posted (Brian, 2026-12-09: think through how the tree should look for both a course page and a pathway page; for each part of the outline page's tree, note whether it is course-specific and whether it makes sense to make generic. Claude's notes and proposed trees below; Brian has not answered them)
 Rests on: entries 5 and 6; on `origin/master` at 817d7a41f1: `src/routes.tsx`, `src/Main.tsx`, `src/pages/*.tsx` (all seven, and every use of `CourseTabPage` by grep), `src/slots/OutlineTabSlot/index.tsx`, `src/widgets/OutlineTab/app.tsx`, `src/course-home/outline-tab/OutlineTab.jsx`, `src/generic/path-fixes/PathFixesProvider.jsx`, `src/decode-page-route/index.jsx`, `src/tab-page/*`; `src/routes.tsx`, `src/constants.ts` and `src/widgets/LearningHeader/app.tsx` at ffcb4bcb98
 
 Who uses `CourseTabPage` on `master`: `OutlinePage`, `DatesPage`, `ProgressPage`, `LivePage`, `CoursewarePage` (passes its own `title`) and `CourseExitPage` (not a tab: borrows the `courseware` slug and mounts `LearningWidgetProviders` itself). `AccessDeniedPage` does not. The two unsubscribe routes are the non-course pages `master` has: each is its component in `PageWrap`, with no page component, no `TabPage` and no title of its own.
@@ -250,3 +252,10 @@ Main → path-fixes → pathway/:pathwayId (DecodePageRoute: PR fix)
 The pathway has one wrapper where the course has two (`CourseTabPage` and the course frame) because the course's two sit on either side of the slot; with no slot, the title and the frame can stay in one pathway component, as they are in the PR. If pathway tabs became widgets in slots, it would split the same way.
 
 A prerequisite PR on this reading holds the generic `TabPage` and, if choice 3 is taken, the generic layout. Everything else is in place on `master` or is pathway work.
+
+What Brian posted (2026-12-09 15:57 UTC, https://github.com/openedx/frontend-app-learning/pull/2231#issuecomment-7557126566), against the choices of entry 6:
+
+- Choice 2: the generic piece keeps the name `TabPage`. His sketch adds a course component above `TabWithTimer`, labelled "`CourseTabPage` (naming conflict)", with a `PathwayTabPage` as its sibling for pathways, both using `TabPage`.
+- Choice 3: "`TabPage` and `LoadedTabPage` should become generic (drop course-specific logic)". That is the layout going generic under the name `LoadedTabPage`, with the streak modal, the masquerade banners and the tours moving to the course component; the proposed course tree above kept `LoadedTabPage` as the course's and added a generic layout under it.
+- Where the course component sits: above `TabWithTimer` in his sketch, between `TabWithTimer` and `TabPage` in the proposed tree above. Not settled; `CoursewareContainer.tsx` calls `TabPage` without `TabWithTimer`, so whichever is picked has to serve both call paths.
+- The open question he asked arbrandes: where the name `CourseTabPage` came from, to find names that work for course and non-course pages without the conflict.
