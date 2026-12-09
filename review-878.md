@@ -131,7 +131,7 @@ Decided (Brian, 2026-11-09): both ids are renamed, `headerLinkDiscover.v1` to `h
 
 ### 7. Do the 2026-11-09 commits do what the review asked, and what rides along?
 
-Status: open: nothing to ask for found on Claude's read (2026-11-10); the nits below are Brian's call
+Status: resolved, no comment (Brian, 2026-12-09; the "Decided" line below). Nothing to ask for was found on Claude's read (2026-11-10)
 Rests on: src/widgets/LearnerDashboardHeader/app.tsx, app.test.tsx, MyLearningLink.test.jsx, package.json, package-lock.json, src/data/services/lms/urls.js, urls.test.js at 1d14a29dc6; CI at 1d14a29dc6
 
 64746743ee `feat: alias the renamed header link widget ids`: `app.tsx` matches both suggestion blocks line for line (`headerLinkExplore.v1` with `headerLinkDiscover.v1` aliased, `headerLinkMyLearning.v1` with `headerLinkCourses.v1` aliased). `package.json` moves the `@openedx/frontend-base` range from `^2.0.0-alpha.15 || 0.0.0-dev` to `^2.0.0-alpha.19 || 0.0.0-dev` in both `devDependencies` and `peerDependencies`; the lock moves frontend-base alone to alpha.19. The commit body names the two renames and the alpha.19 requirement.
@@ -143,6 +143,10 @@ fbe9e35004 `test: Fix broken tests`: `urls.test.js` was the one test file that m
 Also in the range: a merge of master (56c22a5), carrying only the maintainer chore (#883, `catalog-info.yaml`), so the base is a943af914a.
 
 Nits, Brian's call, none drafted: `jest.requireActual('@openedx/frontend-base')` is called twice in `urls.test.js` (in the mock factory and again inside `mockAppConfig`); the two test commits have no body; the discover-named files (entry 6) and the `explore` description (entry 2) are unchanged.
+
+Read again at 8015780826 (2026-12-09): the two `jest.requireActual` calls are not a duplicate in any useful sense. The one on line 13 is `const actual` inside the `jest.mock` factory, out of reach of `mockAppConfig` on line 22; that helper could call the mocked `getAppConfig(appId)`, which passes through to the real one, but it would then consume a queued once-value if called twice in a test.
+
+Decided (Brian, 2026-12-09): neither nit is raised. On the commit bodies: "i especially don't care about the commits not having a body. that's a ridiculous thing to flag". On the two calls: "requireActual being called twice is fine i guess". Not raised with the author, and not raised with Brian again. The discover names and the `explore` description are entries 6 and 2, not this decision.
 
 ### 8. The Courses heading icon is `MenuBook`, and the icon question is open on #879
 
