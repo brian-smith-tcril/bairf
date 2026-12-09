@@ -10,6 +10,8 @@ The record of this review. The state is rewritten, never appended; the passes ta
 
 Claude's read of the whole diff, made after the approval and not seen by Brian before it (nothing run; the code worktree has no `npm ci`): the change does what #347 asked. One case it changes is not named in the issue, the PR body or the tests (entry 1): on a route whose matched branch carries both a chromeless role and a course-bar role, the course tabs were hidden with the `Header` widget and now render. The one such route in the `openedx` org is Discussions' sidebar route, and Brian's answer the same day is that Discussions is losing that route: openedx/frontend-app-discussions#891, with the draft openedx/frontend-app-discussions#896 removing the route and the chromeless role. Brian's decision the same day: he lands the PR as is, with no word on it about entry 1. He merged it on 2026-12-09 at 20:56 UTC as 16284581f8. Smaller, for the record only: a site that swaps the layout of `org.openedx.frontend.slot.layout.main.v1` or renders the exported `Header` itself loses both bars (entry 2), and what the PR took from #347's plan and open question (entry 3). Nothing drafted.
 
+Closed 2026-12-09: merged.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
