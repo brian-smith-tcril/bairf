@@ -1,0 +1,85 @@
+{
+  "viewport": {
+    "width": 1920,
+    "height": 900,
+    "scrollY": 0
+  },
+  "dashboardTitle": {
+    "tag": "H2",
+    "text": "My Learning",
+    "rect": {
+      "top": 90,
+      "bottom": 130,
+      "left": 252,
+      "right": 1668,
+      "height": 40
+    }
+  },
+  "dashboardRow": {
+    "top": 146,
+    "bottom": 1560.42,
+    "left": 228,
+    "right": 1692,
+    "height": 1414.42
+  },
+  "coursesHeadingContainer": {
+    "top": 146,
+    "bottom": 198,
+    "left": 252,
+    "right": 1180,
+    "height": 52
+  },
+  "firstCard": {
+    "top": 214,
+    "bottom": 462.48,
+    "left": 252,
+    "right": 1180,
+    "height": 248.48
+  },
+  "firstCardTitle": {
+    "tag": "H4",
+    "className": "h3",
+    "fontSize": "22px"
+  },
+  "sidebarColumn": {
+    "className": "sidebar-column not-collapsed col-xl-4 col-lg-12 offset-xl-0 offset-lg-0",
+    "rect": {
+      "top": 146,
+      "bottom": 1560.42,
+      "left": 1204,
+      "right": 1692,
+      "height": 1414.42
+    },
+    "paddingTop": "8px"
+  },
+  "sidebarFirstChild": {
+    "tag": "DIV",
+    "className": "pgn__card horizontal pgn__card-light card",
+    "marginTop": "64px",
+    "rect": {
+      "top": 218,
+      "bottom": 343,
+      "left": 1208,
+      "right": 1676,
+      "height": 125
+    }
+  },
+  "sidebarFirstPainted": {
+    "tag": "DIV",
+    "className": "pgn__card horizontal pgn__card-light card",
+    "text": "Looking for a new challenge?Find a course",
+    "rect": {
+      "top": 218,
+      "bottom": 343,
+      "left": 1208,
+      "right": 1676,
+      "height": 125
+    }
+  },
+  "offsets": {
+    "sidebarWidgetTopMinusFirstCardTop": 4,
+    "sidebarWidgetTopMinusCoursesHeadingTop": 72,
+    "sidebarWidgetTopMinusCoursesHeadingBottom": 20,
+    "sidebarWidgetTopMinusDashboardTitleBottom": 88
+  }
+}
