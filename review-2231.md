@@ -204,9 +204,9 @@ The outline page's tree, outermost first:
 
 | Node | Course-specific? | Make generic? |
 |---|---|---|
-| `Main` | no | already is; the pathway routes are under it |
-| path-fixes layout route | no (it turns spaces into `+` in any path) | already is; the pathway routes are under it in the PR |
-| `course/:courseId` route | the route is (its path and `learningCourseRole`, which turns on the shell's course bar and `CourseInfo`); `DecodePageRoute` and `PageWrap` inside it are not | already is; the pathway route has to use it (need 4 of entry 5, a fix in the pathway PR) |
+| `Main` | no | nothing to do: in the PR's `src/routes.tsx` the pathway routes are children of `Main`'s route, so a pathway page already renders inside it |
+| path-fixes layout route | no (it turns spaces into `+` in any path) | nothing to do: the pathway routes are children of this route too in the PR |
+| `course/:courseId` route | the route is (its path and `learningCourseRole`, which turns on the shell's course bar and `CourseInfo`); `DecodePageRoute` and `PageWrap` inside it are not | nothing to make generic: `DecodePageRoute` works for any route, but the PR's `pathway/:pathwayId` route does not use it yet (need 4 of entry 5, a line added in the pathway PR) |
 | `OutlinePage` | yes: reads `courseId`, picks the tab's slot | no; one small page per route is the pattern, and the pathway has its three |
 | `CourseTabPage` | yes, both jobs: the title comes from course metadata and the course's tabs, the redirect from the course access rule | weak case: only the last step of the title is shared (a `Helmet` and a "tab, thing, site" message) |
 | `OutlineTabSlot` | yes | no. The question behind it is not generic: is a pathway tab a widget in a slot at all? The PR has none |
