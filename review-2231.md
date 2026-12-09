@@ -204,20 +204,22 @@ The outline page's tree, outermost first:
 
 | Node | Course-specific? | Make generic? |
 |---|---|---|
-| `Main` | no | nothing to do: in the PR's `src/routes.tsx` the pathway routes are children of `Main`'s route, so a pathway page already renders inside it |
-| path-fixes layout route | no (it turns spaces into `+` in any path) | nothing to do: the pathway routes are children of this route too in the PR |
-| `course/:courseId` route | the route is (its path and `learningCourseRole`, which turns on the shell's course bar and `CourseInfo`); `DecodePageRoute` and `PageWrap` inside it are not | nothing to make generic: `DecodePageRoute` works for any route, but the PR's `pathway/:pathwayId` route does not use it yet (need 4 of entry 5, a line added in the pathway PR) |
-| `OutlinePage` | yes: reads `courseId`, picks the tab's slot | no; one small page per route is the pattern, and the pathway has its three |
-| `CourseTabPage` | yes, both jobs: the title comes from course metadata and the course's tabs, the redirect from the course access rule | weak case: only the last step of the title is shared (a `Helmet` and a "tab, thing, site" message) |
-| `OutlineTabSlot` | yes | no. The question behind it is not generic: is a pathway tab a widget in a slot at all? The PR has none |
-| `OutlineTab` widget (lazy load, `TabWidgetSuspense`) | the widget is; `TabWidgetSuspense` is not, but for its message ("Loading course page…") | only matters if pathway tabs become widgets |
-| `OutlineTab` root | `LearningWidgetProviders` no; `CourseParamsProvider` yes | the providers already are; a pathway page mounts them (follows from the toast decision in entry 6) |
+| `Main` | no: the layout of the `learning` route, and every route in the app is its child, the two unsubscribe routes included | nothing to do; a non-course page added under `learning` renders inside it |
+| path-fixes layout route | no: it turns spaces into `+` in any path, and the unsubscribe and redirect routes are its children too | nothing to do |
+| `course/:courseId` route | the route is (its path, and `learningCourseRole`, which turns on the shell's course bar and `CourseInfo`). Its element is not: `DecodePageRoute` decodes any path and renders frontend-base's `PageWrap`, which the unsubscribe routes use directly | nothing to do; a non-course route can use `DecodePageRoute` or `PageWrap` as they are |
+| `OutlinePage` | yes: reads `courseId`, picks the tab's slot | no; one small page per route is the pattern |
+| `CourseTabPage` | yes, both jobs: the title comes from course metadata and the course's tabs, the redirect from the course access rule | weak case: only the last step of the title could be shared (a `Helmet` and a "tab, thing, site" message) |
+| `OutlineTabSlot` | yes: one slot per course tab, passing `courseId` | no; a slot belongs to the tab it holds |
+| `OutlineTab` widget (lazy load, `TabWidgetSuspense`) | the widget is; `TabWidgetSuspense` is not, but for its message ("Loading course page…") | no; `TabWidgetSuspense` is usable as it is by any widget that accepts the wording |
+| `OutlineTab` root | `LearningWidgetProviders` no (app config, user messages, toast, tours, stylesheet); `CourseParamsProvider` yes | nothing to do; the providers have nothing of a course in them |
 | `OutlineTabFrame` | the tab's own | no |
 | `TabWithTimer` | yes: the exam timer, by `courseId` | no |
 | `TabPage` | mixed: three course facts in generic machinery (entry 6) | yes, decided in entry 6 |
 | `LoadedTabPage` | mixed. Course: requires course metadata, the streak modal, the masquerade banners, hiding tours during the streak. Not course: the full-height column, the region above `main`, the `Container` as `main` (or `div` with `ownsMainLandmark`) | the layout part, yes (choice 3 of entry 6, still open) |
 | the tab's content | the tab's own | no |
-| outside the tree: header `CourseInfo`, the shell's course bar | yes | the header's two-line block could be shared (need 5); the bar is the shell's and course-only |
+| outside the tree: header `CourseInfo`, the shell's course bar | yes | the header's two-line block could be shared (need 5 of entry 5); the bar is the shell's and course-only |
+
+The table is about `master` only (Brian's correction, 2026-12-09: pathway pages do not exist there, so no cell refers to them). What the pathway PR does at each node is in the proposed pathway tree below and in entry 5.
 
 So two nodes need work to be shared, `TabPage` and the layout inside `LoadedTabPage`; the rest is already generic or properly the course's.
 
