@@ -161,7 +161,7 @@ So after fd32225 `TabPage` is still mostly generic machinery, with three course 
 
 Callers of the course frame at cd6dbcf710: `CoursewareContainer.tsx` calls `TabPage`; `DatesTab.jsx`, `LiveTab.jsx`, `OutlineTab.jsx`, `ProgressTab.jsx` and `CourseExit.jsx` call `TabWithTimer`, which wraps `TabPage`. `TabWidgetSuspense.tsx`, `ProgressTab.jsx` and `CourseAccessErrorPage.jsx` import `tab-page/messages`.
 
-The toast: `useToast` throws without a `ToastProvider`. Each course tab root mounts one through `LearningWidgetProviders`; no pathway file at 926ef71f3f mounts it or calls `useToast`.
+The toast: `src/generic/ToastContext.tsx` holds a message and an optional action, no course data. Its only writers at cd6dbcf710 are two course mutations in `src/course-home/data/apiHooks.ts` (`useResetDeadlines`, `usePostEvent`), and `TabPage` is its only reader. So it is used only by course pages, not tied to course data. `useToast` throws without a `ToastProvider`. Each course tab root mounts one through `LearningWidgetProviders`; no pathway file at 926ef71f3f mounts it or calls `useToast`. Leaving it out of the generic piece (the recommendation below) is about that provider requirement, nothing else (Brian asked which it was, 2026-12-09).
 
 Solution space, three independent choices:
 
