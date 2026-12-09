@@ -280,6 +280,10 @@ With both, the page is pixel for pixel the render of the PR with `mb-0` added to
 
 The outline that results, from the rendered page: `H1` "Learner Home" (`sr-only`), `H2` "My Learning", `H3` "Courses", then each course title, which is also an `H3`. So "Courses" would be a sibling of the course titles under it, where master has them one level under its `H2`. The course titles are not in this PR's diff.
 
+At 8015780826 (2026-12-09, `git grep` for heading elements at the head and on master): that is the outline the PR now has. The course title is the `<h3>` at `src/containers/CourseCard/components/CourseCardTitle.jsx` line 23, the same on master and outside the PR's diff; a fix would be that one line, an `h4` keeping the `h3` look. #879's pathway category headings are a `Stack` with the `h3` class and no heading element (`PathwaysList.tsx` at 892ffa7160), so the page's outline is settled more easily once both have landed.
+
+Decided (Brian, 2026-12-09): a follow-up, noted in his approval; nothing asked of this PR. Not raised with him again.
+
 
 Rendered at Brian's ask (2026-12-07, one render at 1440, not stuck, no comparison set): the same block with `className='text-gray-300'` on the `Icon` (`screenshot-tooling/real-h3-gray-300-icon-candidate.diff`, thrown away afterwards). The icon is 24 by 24 in `rgb(173, 173, 173)` and on the button's centre; the text is an `H3` at 22px in `rgb(69, 69, 69)`, 0.25 above the button's centre; the gap from Refine to the first card is still 24. Image: `images/renders-adff1ce5dc/render-h3-gray300-1440.png`.
 
