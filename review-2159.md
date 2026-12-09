@@ -75,6 +75,8 @@ rpenido's thread r4412725979 ("safe to assume these fields are not undefined ...
 - The fix on the author's side is eight added lines in the fixtures file (the colour pair on four fixtures), lines this PR added. openedx/frontend-app-learning#2231 at ffcb4bcb98 has the same file with the same one fixture carrying colours.
 rpenido's thread r4412725979 sits on line 12 alone, so the four-line suggestion could not have been a reply there; it stays open beside the new one.
 
+Decided (Brian, 2026-12-09): the suggestion stays bare, with no sentence about the fixtures and no suggestions on the fixtures file. His reasoning: rpenido's comment on those lines already says the fields should be required and has not been addressed, so this one says "do it", and the build failure tells the author about the fixtures. Not to be re-raised.
+
 ### 4. Shared code with the learner dashboard: rpenido's `@openedx/frontend-component-pathways` question
 
 Status: open: bigger conversation, Brian's call
