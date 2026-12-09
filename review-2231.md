@@ -192,3 +192,59 @@ How a course tab rendered on the `frontend-base` branch at ab48965acc (Brian ask
 What #2267 did to that, from `master` as read in entries 2, 4 and 5: the routes' components became `src/pages/*Page.tsx`; the title and the denied redirect moved out of the frame into `CourseTabPage`; each tab became a widget in a slot of its own; the providers moved from `Main` to `LearningWidgetProviders` at each tab root; and the frame stopped knowing which tab it holds (`aboveContent`, `showWhenDenied`, `FrameContentProps` in place of `activeTabSlug` and `unitId`).
 
 Claude's recommendation before that decision, superseded on the toast: 1(b) without the toast, and 2(b). The rendered tree is the same as fd32225's (course wrapper, generic frame, `LoadedTabPage`), but each file's name matches what is in it, and no third component is added: the count is today's plus the course wrapper.
+
+### 7. The target render trees for a course page and a pathway page, node by node
+
+Status: open (Brian, 2026-12-09: think through how the tree should look for both a course page and a pathway page; for each part of the outline page's tree, note whether it is course-specific and whether it makes sense to make generic. Claude's notes and proposed trees below; Brian has not answered them)
+Rests on: entries 5 and 6; on `origin/master` at 817d7a41f1: `src/routes.tsx`, `src/Main.tsx`, `src/pages/*.tsx` (all seven, and every use of `CourseTabPage` by grep), `src/slots/OutlineTabSlot/index.tsx`, `src/widgets/OutlineTab/app.tsx`, `src/course-home/outline-tab/OutlineTab.jsx`, `src/generic/path-fixes/PathFixesProvider.jsx`, `src/decode-page-route/index.jsx`, `src/tab-page/*`; `src/routes.tsx`, `src/constants.ts` and `src/widgets/LearningHeader/app.tsx` at ffcb4bcb98
+
+Who uses `CourseTabPage` on `master`: `OutlinePage`, `DatesPage`, `ProgressPage`, `LivePage`, `CoursewarePage` (passes its own `title`) and `CourseExitPage` (not a tab: borrows the `courseware` slug and mounts `LearningWidgetProviders` itself). `AccessDeniedPage` does not. The two unsubscribe routes are the non-course pages `master` has: each is its component in `PageWrap`, with no page component, no `TabPage` and no title of its own.
+
+The outline page's tree, outermost first:
+
+| Node | Course-specific? | Make generic? |
+|---|---|---|
+| `Main` | no | already is; the pathway routes are under it |
+| path-fixes layout route | no (it turns spaces into `+` in any path) | already is; the pathway routes are under it in the PR |
+| `course/:courseId` route | the route is (its path and `learningCourseRole`, which turns on the shell's course bar and `CourseInfo`); `DecodePageRoute` and `PageWrap` inside it are not | already is; the pathway route has to use it (need 4 of entry 5, a fix in the pathway PR) |
+| `OutlinePage` | yes: reads `courseId`, picks the tab's slot | no; one small page per route is the pattern, and the pathway has its three |
+| `CourseTabPage` | yes, both jobs: the title comes from course metadata and the course's tabs, the redirect from the course access rule | weak case: only the last step of the title is shared (a `Helmet` and a "tab, thing, site" message) |
+| `OutlineTabSlot` | yes | no. The question behind it is not generic: is a pathway tab a widget in a slot at all? The PR has none |
+| `OutlineTab` widget (lazy load, `TabWidgetSuspense`) | the widget is; `TabWidgetSuspense` is not, but for its message ("Loading course page…") | only matters if pathway tabs become widgets |
+| `OutlineTab` root | `LearningWidgetProviders` no; `CourseParamsProvider` yes | the providers already are; a pathway page mounts them (follows from the toast decision in entry 6) |
+| `OutlineTabFrame` | the tab's own | no |
+| `TabWithTimer` | yes: the exam timer, by `courseId` | no |
+| `TabPage` | mixed: three course facts in generic machinery (entry 6) | yes, decided in entry 6 |
+| `LoadedTabPage` | mixed. Course: requires course metadata, the streak modal, the masquerade banners, hiding tours during the streak. Not course: the full-height column, the region above `main`, the `Container` as `main` (or `div` with `ownsMainLandmark`) | the layout part, yes (choice 3 of entry 6, still open) |
+| the tab's content | the tab's own | no |
+| outside the tree: header `CourseInfo`, the shell's course bar | yes | the header's two-line block could be shared (need 5); the bar is the shell's and course-only |
+
+So two nodes need work to be shared, `TabPage` and the layout inside `LoadedTabPage`; the rest is already generic or properly the course's.
+
+Proposed course tree (outline), changed nodes marked:
+
+```
+Main → path-fixes → course/:courseId (DecodePageRoute)
+└─ OutlinePage → CourseTabPage → OutlineTabSlot → OutlineTab widget → root (LearningWidgetProviders)
+   └─ OutlineTabFrame → TabWithTimer
+      └─ course frame (new name)    the access rule, the course's two messages
+         └─ TabPage (generic)       loading / error / denied, toast, aboveContent
+            └─ LoadedTabPage        tours, masquerade banners, streak modal
+               └─ layout (generic, if choice 3)   column, region above main, main container
+                  └─ OutlineTabContent
+```
+
+Proposed pathway tree (outline):
+
+```
+Main → path-fixes → pathway/:pathwayId (DecodePageRoute: PR fix)
+└─ PathwayOutlinePage               reads pathwayId, runs the queries, mounts the toast provider
+   └─ pathway frame                 the title as a message, the pathway's two messages, its tabs
+      └─ TabPage (generic)          loading / error / denied, toast
+         └─ layout (generic, if choice 3)   above main: PathwayTabsNavigation
+            └─ PathwayOutline
+```
+
+The pathway has one wrapper where the course has two (`CourseTabPage` and the course frame) because the course's two sit on either side of the slot; with no slot, the title and the frame can stay in one pathway component, as they are in the PR. If pathway tabs became widgets in slots, it would split the same way.
+
+A prerequisite PR on this reading holds the generic `TabPage` and, if choice 3 is taken, the generic layout. Everything else is in place on `master` or is pathway work.
