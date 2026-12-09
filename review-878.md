@@ -72,7 +72,7 @@ Also from the commit: the widget ids were swapped so that `headerLinkDiscover.v1
 
 ### 2. The `explore` message description still says "discover"
 
-Status: open, not posted. Recorded on 2026-10-30 as posted with a placeholder URL; GitHub has no review or review comment by Brian on #878 (checked 2026-11-09). Folds into the rename comment in entry 6
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/878#discussion_r4860516795 (Brian's own, nothing drafted here; the first comment in his pending review 6265428340, created 2026-12-09 17:09 UTC, not submitted, on `messages.js` line 57 at 8015780826: a suggestion block and nothing else, `description: 'Header link for switching to the explore page.',`, which replaces exactly that line, indentation included). Before that: recorded on 2026-10-30 as posted with a placeholder URL, when GitHub had no review or review comment by Brian on #878 (checked 2026-11-09), and left out of the 2026-11-09 rename comment (entry 6)
 Rests on: src/widgets/LearnerDashboardHeader/messages.js at aca7e369ba
 
 ### 3. Naming is split between discover/explore and courses/myLearning after the rename commit
