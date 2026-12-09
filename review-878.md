@@ -489,7 +489,7 @@ Decided (Brian, 2026-12-07): the width-rule comment's diff is not replaced; "the
 
 ### 18. `CoursesPanel/index.test.jsx`: the observer mock and the two sticky tests (Brian's read, 2026-12-07)
 
-Status: open, Brian's read ("not sure what's up with the observer stuff"); nothing raised
+Status: resolved, no comment (Brian, 2026-12-09; the "Decided" line below). Began as his read, "not sure what's up with the observer stuff"
 Rests on: src/containers/CoursesPanel/index.test.jsx at adff1ce5dc, at 8885265 and at the merge base a943af914a; src/setupTest.jsx and src/containers/Dashboard/index.test.jsx at adff1ce5dc; `@openedx/paragon` 23.23.0 `src/Sticky/index.jsx` and `Sticky.test.jsx`; entry 12's note on the tests
 
 Two different things are in the diff. First, a stand-in for the browser's `IntersectionObserver`: the `MockIntersectionObserver` class with the `beforeAll` and `afterAll` that install and remove it. That part is needed by every test in the file, not only the sticky ones: Paragon's `Sticky` creates an observer when it mounts, jsdom has none, and `src/setupTest.jsx` provides none, so without it rendering `CoursesPanel` throws. No other test file needs one; `Dashboard/index.test.jsx`, the only other test that mentions `CoursesPanel`, mocks the component. Master has no `IntersectionObserver` anywhere under `src`.
@@ -497,6 +497,10 @@ Two different things are in the diff. First, a stand-in for the browser's `Inter
 Second, a `sticky heading` block of two tests that use the stand-in. "renders the heading as a Paragon sticky element at the top" asserts the heading container has `pgn__sticky` and `pgn__sticky-top`, has no `pgn__sticky-shadow`, and that `observe` was called with it. "shows the shadow on the heading while it is stuck" calls the captured callback by hand with an `intersectionRatio` of 0.5 and then 1 and asserts `pgn__sticky-shadow` comes and goes. The first shows, at most, that the dashboard's class lands on a `Sticky`. The second exercises `setIsSticky(entry.intersectionRatio < 1)` and the class it sets, both inside Paragon; the dashboard's part of "while it is stuck" is the band and the width in the stylesheet, which jsdom cannot see. Paragon's own `Sticky.test.jsx` covers the rendering and that the observer is "initialized during render and detached during unmount".
 
 How it got this way: at 8885265 the PR had its own sentinel and observer, and the three tests then ("observes the sentinel above the heading", "marks the heading as stuck while the sentinel is out of view", "disconnects the observer on unmount") tested the app's code. 06b8aa22cb replaced that code with Paragon's `Sticky`, at Brian's ask (entry 9), and rewrote the tests to assert Paragon's classes. Also bound to Paragon's internals: the mock depends on `Sticky` passing its callback an array whose first entry carries `intersectionRatio`.
+
+Unchanged at 8015780826 (no change to the file since adff1ce5dc). One thing the second test does do: the stylesheet hangs the stuck band and the width rule off `pgn__sticky-shadow`, so a test that fails when Paragon renames that class is the only place that dependency would show.
+
+Decided (Brian, 2026-12-09): "i don't care about the sticky tests, leave them as-is". Not raised with the author, and not raised with Brian again.
 
 ### 19. `Dashboard/index.scss`: which of its changes are needed (Brian's read, 2026-12-07)
 
