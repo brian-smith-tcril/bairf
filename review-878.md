@@ -189,7 +189,7 @@ Decided (Brian, 2026-12-09), on the screenshot of the open Refine menu over the 
 
 ### 11. Paragon's `Sticky` gives consumers no stuck signal
 
-Status: parked (Brian, 2026-11-10): no issue yet
+Status: moved to the sidequest effort `sidequest/sticky-stuck-signal` (Brian, 2026-12-09: "add it to the sidequest"), whose README carries it under "The Paragon issue"; no issue drafted or filed. Not part of this review any more, and not a condition of the approval. Before that: parked (Brian, 2026-11-10), no issue yet
 Rests on: openedx/paragon src/Sticky/index.jsx on release-23.x (last change 477e1eec4d, 2025-10-14)
 
 `isSticky` is internal state surfaced only as the `pgn__sticky-shadow` class on the wrapper; no callback prop, render prop or context, and `...rest` goes to the div. A consumer that needs conditional styles while stuck (entry 9: border, width, heading size) can only hang them off that shadow class, which Brian reads as a hack. The idea: `Sticky` exposes the stuck state to consumers, through a JavaScript callback or a dedicated class independent of the shadow. To be filed against openedx/paragon once the #878 answers show it is needed.
