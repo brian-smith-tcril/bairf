@@ -8,6 +8,8 @@ Opened 2026-12-09 on Brian's word, out of the review of openedx/frontend-app-lea
 
 Paragon's `Sticky` sets its `pgn__sticky-shadow` class whenever the element is not fully inside the viewport, which is not the same as "pinned". #878 hangs a layout change off that class. What does a learner see when the two differ, and what would a stuck signal that means "pinned" take?
 
+A second piece joined on 2026-12-09, on Brian's word ("add it to the sidequest"): the Paragon issue for a stuck signal on `Sticky`, parked in the #878 review since 2026-11-10 with nothing filed. It is described under "The Paragon issue" below.
+
 ## What is known (read from source, not observed)
 
 `@openedx/paragon` 23.23.0, `Sticky` (`src/Sticky/index.jsx`; read as `dist/Sticky/index.js` in the #879 review's code worktree):
@@ -35,6 +37,16 @@ The wrong state would last for about the bar's own height of scrolling (52 at 80
 
 Not observed: #878 and #879 have not been rendered together, and #879's panel renders nothing without its dummy-data patch (there is no backend yet).
 
+## The Paragon issue
+
+The idea, Brian's of 2026-11-10 (entry 11 of the #878 review record): `Sticky` keeps `isSticky` as internal state and surfaces it only as the `pgn__sticky-shadow` class, so a consumer that needs styles while stuck can only hang them off the shadow class, which Brian read as a hack. An issue against openedx/paragon would ask for `Sticky` to expose the stuck state on purpose, through a JavaScript callback or a dedicated class independent of the shadow.
+
+Where it stands: nothing drafted, nothing filed. It was parked "to be filed against openedx/paragon once the #878 answers show it is needed"; design confirmed the stuck-only layout on 2026-11-16 (the border and shadow across the whole viewport while stuck, Refine at the right side of the sidebar), so that condition is met. A search of openedx/paragon issues for "Sticky" on 2026-12-09 finds only #4604 (the `z-index`) on the component.
+
+The current example is #878 at 8015780826: both stuck-only rules in `src/containers/CoursesPanel/index.scss` hang off `pgn__sticky-shadow`, the first through a four-class selector that out-ranks Paragon's own rule. Brian's review of 2026-12-07 says in its body that the sticky expanding heading is "at the scale of a new Paragon component".
+
+How the two pieces meet: an issue asking for a public signal has to say what the signal means, and the symptom above is what the current internal state gets wrong ("not fully in view" where a consumer wants "pinned"). So the reproduction comes first and the issue is written from it. A project-repo issue from here goes through the `upstream-issue` skill, gated on Brian at each step.
+
 ## Where the earlier notes are
 
 The #878 review record, `review-878.md` on `review/frontend-app-learner-dashboard-878` (`bin/effort path review/frontend-app-learner-dashboard-878`; once that review closes, the tag `review-archive/frontend-app-learner-dashboard-878`):
@@ -51,4 +63,4 @@ Related and separate: openedx/paragon#4604, `Sticky` has no `z-index` (filed 202
 - Reproduce it: #878's head with #879's panel and dummy data above it, or a harness with a tall block above a `Sticky`, at a window short enough that the heading starts below the fold.
 - Whether the same holds on phones, where only the band applies (the width rule is `xl` only).
 - What "pinned" can be detected from: a sentinel above the element against the top edge, `entry.boundingClientRect.top` in the existing observer's callback, or a scroll-driven CSS state.
-- Whether this belongs in a Paragon issue for a stuck signal on `Sticky`, with this as its concrete symptom.
+- The Paragon issue: what it asks for (a callback, a dedicated class, or both), what "stuck" is defined as, and whether the symptom above is its concrete example.
