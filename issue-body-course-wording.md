@@ -3,7 +3,7 @@
 
 **Goal:** no text on the home page or the catalog page says "course" where what it describes can be a course or a pathway.
 
-**Why:** the catalog search returns courses and pathways. On `master` the home page list already renders both:
+**Why:** the catalog search returns courses and pathways. The home page list renders both:
 
 https://github.com/openedx/frontend-app-catalog/blob/73d4028294b55e34b7cfed7bf2882a5e4cd38bc2/src/home/components/catalog-list/CatalogList.tsx#L97-L105
 
