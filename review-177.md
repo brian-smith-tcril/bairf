@@ -65,6 +65,8 @@ Rests on: `src/catalog/CatalogPage.test.tsx` line 634 at a0a8ae6ecb and line 633
 
 The slot maps `courseNumber: courseData?.data.number`, a required string. The test now reads `content.number`, an optional field the slot does not read, and falls back to `getByText('')` if it is missing. The two fields hold the same value in every mock row, so the test passes either way. The body does not mention it. From this change; the fix is dropping the hunk. Same reading as entry 3.
 
+Added 2026-12-10, when Brian came back to this one. It is the same kind of thing as entry 3: an earlier PR of the stack changed the line and this PR's commit carries the older spelling. `git log -S"content.number" -- src/catalog/CatalogPage.test.tsx` gives three commits: 5356743 (#31, 2025-10-08) wrote `getByText(course.data.content.number)`; adb7edf (#175, merged 2026-12-01) changed it to `getByText(course.data.number)` in the same hunk that moved the loop to `mockCourseResults`; 5729e1a (this PR, authored 2026-10-27, before #175 merged) has `course.data.content.number ?? ''`. #175's record noted that change at the time and called it fine: the mock rows are typed since #175, `content.number` is optional, and `data.number` is the field the card shows. At this head line 634 is the only read of `content.number` in `src`; `HomePage.test.tsx` lines 179 and 201 and `CourseCard.test.tsx` all read `data.number`. The draft in `review-177-comments.md` section 4 was reworded from a question to this fact; still held.
+
 ### 5. Four message ids change with their text
 
 Status: open, Brian's call; facts only (2026-12-09)
