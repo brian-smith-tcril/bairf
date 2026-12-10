@@ -140,7 +140,7 @@ Checked 2026-12-10: 56bc146 (#174) has the four `courseData.total` to `catalogDa
 File: `src/catalog/CatalogPage.test.tsx`
 Lines: 634, side RIGHT
 Ledger: entry 4
-Status: draft, held (Brian, 2026-12-10: "not sure about" this one; not posted). Reworded the same day after the history check below: the first draft asked "Is there a specific reason this reads `content.number` now?"; the body now states where the line came from
+Status: pending https://github.com/openedx/frontend-app-catalog/pull/177#discussion_r4874100540 (added by Claude on Brian's word, 2026-12-10, to his pending review 6281640225 at a0a8ae6ecb, body verbatim). Held at first (Brian: "not sure about" this one), then reworded the same day after the history check below: the first draft asked "Is there a specific reason this reads `content.number` now?"; the body now states where the line came from
 
 Diff context (`>` marks the anchor line):
 
