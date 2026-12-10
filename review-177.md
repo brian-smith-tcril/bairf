@@ -117,3 +117,17 @@ Decided (Brian, 2026-12-10), so these are not offered again: the module-level he
 Not in the comment, still in entry 7: whether the `key === 'category'` gate should exist, and the `capitalize` fallback for a category slug that ADR 0003 says always has a label.
 
 Not checked: the snippet has not been applied and run.
+
+### 9. `CatalogDataTableResultCard`, the course-or-pathway dispatcher
+
+Status: open (Brian flagged the component on his own read, 2026-12-10, before saying what about it; facts only, nothing drafted)
+Rests on: `src/slots/CourseCatalogDataTableSlots/CatalogDataTableCardViewSlot/{index.tsx,index.test.tsx}`, `src/home/components/catalog-list/CatalogList.tsx` at a0a8ae6ecb; the archived record of #175 (entries 7 and 8)
+
+All of it is from this change (`index.tsx` lines 22 to 41, 56 and 65).
+
+- Why it exists: Paragon's `CardView` takes one `CardComponent` and renders it for every row of the enclosing `DataTable`. On `master` that is `CatalogDataTableCourseCardSlot`; here it is this component, which picks a card slot per row. Brian's own #175 comment of 2026-11-19 sketched `<CardView CardComponent={ResultCard} />` and left the choice between the two card slots to it.
+- Against the home list's `switch` (`CatalogList.tsx` lines 98 to 104, the shape Brian asked for on #175: `pathway` its own case, `course` and `default` the course card): this one has `case 'pathway'` and a bare `default`, no `case 'course':` label. Since #175's normalization `type` is `'course' | 'pathway'`, so `default` here takes `'course'` and also `original` being absent.
+- `original?.type`: `CardView` renders skeleton cards with `isLoading` and no row, so those go through `default` to the course card slot (`index.test.tsx`, `renders the course card slot for loading rows without a result`). A loading grid is course-card skeletons whatever the results turn out to be. Named as a cost on #175 (2026-11-19): "#177's dispatcher keeps a `default` for the skeleton cards".
+- It is a plain component declared in the card view slot's `index.tsx`, with a named export added at line 65 that only `index.test.tsx` imports (entry 7).
+- Types: `original?: CatalogSearchResult`; TypeScript narrows it to `Pathway` in the first case and `Course | undefined` in `default`, which is what the two slots' `original` props take.
+- Settled on #175 and not raised: the deprecated `courseCatalogDataTableCardView.v1` slot wraps the same `CardView`, so its default content draws pathway cards too (entry 2).
