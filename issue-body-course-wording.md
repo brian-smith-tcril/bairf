@@ -3,11 +3,7 @@
 
 **Goal:** no text on the home page or the catalog page says "course" where what it describes can be a course or a pathway.
 
-**Why:** the catalog search returns courses and pathways. The home page list renders both:
-
-https://github.com/openedx/frontend-app-catalog/blob/73d4028294b55e34b7cfed7bf2882a5e4cd38bc2/src/home/components/catalog-list/CatalogList.tsx#L97-L105
-
-#177 does the same for the catalog page, and changes three strings to match: the page heading and the anonymous header link go from "Explore courses" to "Explore", and the empty state goes from "No courses available" to "No items available". Four messages around them still say "course". None of them is touched by #177.
+**Why:** the catalog search returns courses and pathways, and the home and catalog pages render both. #177 changes three strings to match: the page heading and the anonymous header link go from "Explore courses" to "Explore", and the empty state goes from "No courses available" to "No items available". Four messages around them still say "course". None of them is touched by #177.
 
 The catalog page's document title, "Courses | {siteName}":
 
