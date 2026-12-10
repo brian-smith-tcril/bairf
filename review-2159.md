@@ -28,6 +28,8 @@ Checked 2026-12-08 08:03 UTC, from GitHub only: nothing on the PR since 2026-12-
 
 2026-12-10 21:40 UTC, Claude's read of 001a2dcf19..e7df5ac466 from a fetch of the PR head (no sync, nothing run or rendered, Brian has not read it): both suggestions are applied as written and every follow-on edit of entry 21's list is there; nothing found to raise (entry 22). The eight unresolved threads are as the paragraph above has them. Waiting on Brian: his own read, and what he does with the review request.
 
+2026-12-10, later (thread states re-read from GitHub on Brian's word): 8 threads, 5 unresolved. Brian resolved the three he started: the generic info strip one (r4685559184, entry 19) and both suggestions of 2026-12-09 (r4863342310, entry 3; r4863604358, entry 21). The five left are none of his: kdmccormick's four from 2026-10-09, all outdated (`README.rst`, r4233898054; `src/course-pathways/data/types.ts`, r4233941413; the slot README, r4234023949, where Brian's 2026-11-09 position question to design is the last word, entry 10; `src/course-pathways/data/api.ts`, r4234046592), and rpenido's `types.ts` note (r4412725979, outdated, answered by 64c739ba57, no reply). Head e7df5ac466, review decision approved, Brian's review still requested.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
