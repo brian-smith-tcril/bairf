@@ -4,7 +4,11 @@ Anchors refer to head `a0a8ae6ecb`. So far Brian's comments on this PR are his o
 
 ## Review summary
 
-Status: none drafted.
+Status: Brian's own text (2026-12-10, given in chat), pasted by him when he submits; not drafted here.
+
+> Overall this looks great! I found a couple small readability things and left comments for those. I also asked Claude to review so there are some Claude generated inline comments too.
+
+Decided (Brian, 2026-12-10): his two comments (sections 1 and 2) stay as they are, and every comment Claude drafts for this review ends with its own disclosure line, here "(comment written by Claude)". That is on top of the summary's mention, not instead of it.
 
 ## 1. The early return in `transformAggregationsToFilterChoices`
 
@@ -97,3 +101,94 @@ Diff context (`>` marks the anchor line):
 > ```
 
 Read against the file (2026-12-10): the suggestion replaces line 38 with two lines at the same four-space indent, which gives the `case 'pathway'` / `case 'course': default:` shape of `CatalogList.tsx` lines 98 to 104. Not run.
+
+## 3. Test titles turned back to `courseData.total`
+
+File: `src/catalog/CatalogPage.test.tsx`
+Lines: 1044 (the first of four; the others are 1066, 1105 and 1194), side RIGHT
+Ledger: entry 3
+Status: draft
+
+Diff context (`>` marks the anchor line):
+
+```
+ 1041 |      });
+ 1042 |    });
+ 1043 |  
+      | -  it('should calculate pageCount based on catalogData.total when available', () => {
+>1044 | +  it('should calculate pageCount based on courseData.total when available', () => {
+ 1045 |      const mockFetchData = jest.fn();
+ 1046 |      const responseWithTotal = {
+ 1047 |        ...mockCatalogSearchResponse,
+```
+
+> #174 renamed this from `courseData.total` to `catalogData.total`, and the variable in `CatalogPage.tsx` is still `catalogData`, so this looks like it came back in a rebase. The same goes for lines 1066, 1105 and 1194.
+>
+> ```suggestion
+>   it('should calculate pageCount based on catalogData.total when available', () => {
+> ```
+>
+> (comment written by Claude)
+
+Checked 2026-12-10: 56bc146 (#174) has the four `courseData.total` to `catalogData.total` lines in this file; `CatalogPage.tsx` line 26 is `data: catalogData`. Not run.
+
+## 4. The course number assertion reads `content.number`
+
+File: `src/catalog/CatalogPage.test.tsx`
+Lines: 634, side RIGHT
+Ledger: entry 4
+Status: draft
+
+Diff context (`>` marks the anchor line):
+
+```
+ 631 |        const courseCard = courseCards[index];
+ 632 |  
+ 633 |        expect(within(courseCard).getByText(course.data.content.displayName)).toBeInTheDocument();
+     | -      expect(within(courseCard).getByText(course.data.number)).toBeInTheDocument();
+>634 | +      expect(within(courseCard).getByText(course.data.content.number ?? '')).toBeInTheDocument();
+ 635 |        expect(within(courseCard).getByText(course.data.org)).toBeInTheDocument();
+ 636 |        expect(courseCard).toHaveAttribute('href', `/courses/${course.data.course}/about`);
+ 637 |      });
+```
+
+> Is there a specific reason this reads `content.number` now? `CatalogDataTableCourseCardSlot` gives the card `courseData?.data.number`, and `content.number` is optional (hence the `?? ''`), so the line on `master` checks the value the card renders.
+>
+> ```suggestion
+>       expect(within(courseCard).getByText(course.data.number)).toBeInTheDocument();
+> ```
+>
+> (comment written by Claude)
+
+Checked 2026-12-10: `CatalogDataTableCourseCardSlot/index.tsx` line 32 is `courseNumber: courseData?.data.number`; `CourseContent.number` is `number?: string` and `CourseData.number` is `number: string` (`src/generic/course-card/types.ts`). Not run.
+
+## 5. The `if` around the category label assertion
+
+File: `src/catalog/CatalogPage.test.tsx`
+Lines: 660 to 662 (the `if` block in `should render pathway cards with correct content`), side RIGHT
+Ledger: entry 7, second bullet
+Status: draft
+
+Diff context (`>` marks the anchor lines):
+
+```
+ 657 | +
+ 658 | +      expect(within(pathwayCard).getByText(pathway.data.content.displayName)).toBeInTheDocument();
+ 659 | +      expect(within(pathwayCard).getByText(pathway.data.org)).toBeInTheDocument();
+>660 | +      if (pathway.data.categoryLabel) {
+>661 | +        expect(within(pathwayCard).getByText(pathway.data.categoryLabel)).toBeInTheDocument();
+>662 | +      }
+ 663 | +    });
+ 664 | +  });
+ 665 | +
+```
+
+> `categoryLabel` is required on `PathwayData` and both mock pathways have one, so the `if` only makes it possible for this assertion to be skipped.
+>
+> ```suggestion
+>       expect(within(pathwayCard).getByText(pathway.data.categoryLabel)).toBeInTheDocument();
+> ```
+>
+> (comment written by Claude)
+
+Checked 2026-12-10: `PathwayData.categoryLabel` is `categoryLabel: string` (`src/generic/pathway-card/types.ts` line 27); the two rows of `mockPathwayResults` have `'Bootcamp'` and `'Tutorial'`. Not run.
