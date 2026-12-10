@@ -21,7 +21,7 @@ GitHub at 2026-12-09: opened 2026-10-28, a draft from 2026-10-29 until rpenido m
 
 By Brian's decision nothing was run for this review: `npm ci` has not been run in the code worktree, so types, lint and the suite were not run, and the body's `pathway-demo-mock.patch` was not applied; checking the suggestions is the author's to do.
 
-Not raised in the review: the four message ids that change (entry 5), the course wording the page keeps beside the new "Explore" (entry 6), and the rest of entry 7. Brian saw them listed and did not take them up; there is no explicit decision on any of them.
+Not raised in the review: the four message ids that change (entry 5), the course wording the page keeps beside the new "Explore" (entry 6), and the rest of entry 7. Brian saw them listed and did not take them up. Entry 5 was decided later the same day (not a big deal in the 1.0 alpha, not raised); there is no explicit decision on entry 6 or the rest of entry 7.
 
 Waiting on rpenido. kdmccormick's review is still requested. The PR is not approved.
 
@@ -79,7 +79,7 @@ Added 2026-12-10, when Brian came back to this one. It is the same kind of thing
 
 ### 5. Four message ids change with their text
 
-Status: open, Brian's call; facts only (2026-12-09). Not raised in the review of 2026-12-10; no explicit decision
+Status: resolved, no comment (Brian, 2026-12-10; see Decided below)
 Rests on: `src/catalog/messages.ts`, `src/widgets/CatalogHeader/messages.js`, `src/home/components/catalog-list/messages.ts` at a0a8ae6ecb; `git tag`, `npm view @openedx/frontend-app-catalog versions`; openedx/openedx-translations `translations/frontend-app-catalog/src/i18n/transifex_input.json` on its default branch
 
 - `category.catalog.alert.no-courses-available` → `category.catalog.alert.no-items-available`, and its `-message` sibling. The new ids and texts are already on `master`: `src/home/components/catalog-list/messages.ts` defines both with the same text since #176, so after this PR the two files define the same two ids.
@@ -88,6 +88,10 @@ Rests on: `src/catalog/messages.ts`, `src/widgets/CatalogHeader/messages.js`, `s
 - Released versions containing the old ids: `1.0.0-alpha.0` to `1.0.0-alpha.8`, all prereleases; no stable version exists.
 - All four old ids are in openedx-translations' `transifex_input.json` for this app. Whether any language has translated them was not checked.
 - In each case the English text changes with the id, so a translation under the old id would be of the old text.
+
+Decided (Brian, 2026-12-10), so this is not raised again: the id changes are "technically breaking", but "we're still in 1.0 alpha so i don't think it's a big deal"; had a non-alpha 1.0 shipped he would be "more concerned". Nothing goes to the author about the ids changing or about the commit being `feat:`. Background he agreed with first: an id should change when its text changes, and the cost is the one he named on openedx/frontend-component-footer#530 (translations under the new id are missing until translators redo them). The decision is about the ids changing; the two `no-items-available` ids being defined in two files was not part of it.
+
+Added 2026-12-10, read from GitHub's compare of a0a8ae6ecb...c528e42c18 before any sync: c528e42 renames the message key `exploreCourses` to `explore` and the component `ExploreCoursesLinkMenuItem` to `ExploreLinkMenuItem` (the file with it). Of the three names in the third bullet only the widget id `headerLinkExploreCourses.v1` is unchanged.
 
 ### 6. The mixed page keeps course wording beside the new "Explore"
 
