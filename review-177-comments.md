@@ -10,6 +10,8 @@ Status: Brian's own text (2026-12-10, given in chat), pasted by him when he subm
 
 Decided (Brian, 2026-12-10): his two comments (sections 1 and 2) stay as they are, and every comment Claude drafts for this review ends with its own disclosure line, here "(comment written by Claude)". That is on top of the summary's mention, not instead of it.
 
+Decided (Brian, 2026-12-10): the suggestions in this review are not run before posting (no `npm ci`, types, lint or tests here); checking them is the author's to do. The "Not run" lines below are that decision, not something left over.
+
 ## 1. The early return in `transformAggregationsToFilterChoices`
 
 File: `src/catalog/utils.ts`
@@ -107,7 +109,7 @@ Read against the file (2026-12-10): the suggestion replaces line 38 with two lin
 File: `src/catalog/CatalogPage.test.tsx`
 Lines: 1044 (the first of four; the others are 1066, 1105 and 1194), side RIGHT
 Ledger: entry 3
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-catalog/pull/177#discussion_r4874016660 (added by Claude on Brian's word, 2026-12-10, to his pending review 6281640225 at a0a8ae6ecb, body verbatim)
 
 Diff context (`>` marks the anchor line):
 
@@ -137,7 +139,7 @@ Checked 2026-12-10: 56bc146 (#174) has the four `courseData.total` to `catalogDa
 File: `src/catalog/CatalogPage.test.tsx`
 Lines: 634, side RIGHT
 Ledger: entry 4
-Status: draft
+Status: draft, held (Brian, 2026-12-10: "not sure about" this one; not posted)
 
 Diff context (`>` marks the anchor line):
 
@@ -167,7 +169,7 @@ Checked 2026-12-10: `CatalogDataTableCourseCardSlot/index.tsx` line 32 is `cours
 File: `src/catalog/CatalogPage.test.tsx`
 Lines: 660 to 662 (the `if` block in `should render pathway cards with correct content`), side RIGHT
 Ledger: entry 7, second bullet
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-catalog/pull/177#discussion_r4874017853 (added by Claude on Brian's word, 2026-12-10, to his pending review 6281640225 at a0a8ae6ecb, body verbatim)
 
 Diff context (`>` marks the anchor lines):
 

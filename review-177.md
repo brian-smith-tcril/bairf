@@ -53,14 +53,14 @@ Rests on: `src/slots/CourseCatalogDataTableSlots/CatalogDataTableCardViewSlot/{i
 
 ### 3. Three test titles and one comment go from `catalogData.total` to `courseData.total`
 
-Status: open, comment drafted 2026-12-10 on Brian's word (`review-177-comments.md` section 3); not posted
+Status: pending https://github.com/openedx/frontend-app-catalog/pull/177#discussion_r4874016660 (drafted and added by Claude on Brian's word, 2026-12-10, to his pending review 6281640225; not submitted)
 Rests on: `src/catalog/CatalogPage.test.tsx` lines 1044, 1066, 1105 and 1194 at a0a8ae6ecb; `git log origin/master -S` for each string; `src/catalog/CatalogPage.tsx` line 26; `git grep courseData -- src/catalog` outside tests (no hit)
 
 #174 (56bc146) renamed these four lines to `catalogData.total` when the page local became `catalogData`; the #174 review asked for the last stale title to follow (entry 8 there). This diff turns the same four lines back to `courseData.total`. The page's local is still `catalogData` and nothing outside the tests in `src/catalog` is named `courseData`. The body does not mention it. From this change; the fix is dropping four one-line hunks. Reads as a rebase conflict resolved to the branch's older text.
 
 ### 4. The course card test asserts `course.data.content.number ?? ''` where `master` asserts `course.data.number`
 
-Status: open, comment drafted 2026-12-10 on Brian's word (`review-177-comments.md` section 4); not posted
+Status: open; comment drafted 2026-12-10 (`review-177-comments.md` section 4) and held: Brian is not sure about it; not posted
 Rests on: `src/catalog/CatalogPage.test.tsx` line 634 at a0a8ae6ecb and line 633 at `origin/master`; `CatalogDataTableCourseCardSlot/index.tsx` line 32; `src/generic/course-card/types.ts`; `src/__mocks__/catalogSearch.ts`
 
 The slot maps `courseNumber: courseData?.data.number`, a required string. The test now reads `content.number`, an optional field the slot does not read, and falls back to `getByText('')` if it is missing. The two fields hold the same value in every mock row, so the test passes either way. The body does not mention it. From this change; the fix is dropping the hunk. Same reading as entry 3.
@@ -97,7 +97,7 @@ All from this change.
   - Brian flagged this hunk first on his own read (2026-12-10). Facts added then: the choice name now has three sources in two code paths (label; `getLanguageName`; `capitalize`), where the same result is one expression, `aggValue.labels?.[termKey] ?? (language ? … : capitalize)`, about three changed lines.
   - A `category` slug with no label falls through to `capitalize(termKey)` (`computer-science` renders "Computer-science"; `utils.test.ts` asserts exactly that). ADR 0003 says a slug unknown to the registry fails the response, so on the generic endpoint that fallback is a state the ADR rules out, with one case the ADR leaves unstated: whether the reserved slug `course` has a registry label. The answer is backend-side (openedx/openedx-platform#39205, not read).
   - The check is truthiness, so an empty-string label also falls back.
-- `CatalogPage.test.tsx`, `should render pathway cards with correct content`: the `categoryLabel` assertion sits in an `if` on a field `PathwayData` makes required. Comment drafted 2026-12-10 (`review-177-comments.md` section 5); not posted.
+- `CatalogPage.test.tsx`, `should render pathway cards with correct content`: the `categoryLabel` assertion sits in an `if` on a field `PathwayData` makes required. Pending https://github.com/openedx/frontend-app-catalog/pull/177#discussion_r4874017853 (drafted and added by Claude on Brian's word, 2026-12-10, to his pending review 6281640225; not submitted).
 - `CatalogPage.test.tsx`: the `resolveRouteByRole` mock now resolves `org.openedx.frontend.role.pathwayDetail`, and no assertion reads a pathway card's link. No route has that role at this head; #176's entry 2 held the same kind of point and it was never raised.
 - `CatalogDataTableCardViewSlot/index.tsx` line 65: `CatalogDataTableResultCard` is exported only for its test.
 - The mock's `category` aggregation has no `labels`, and the body's step 4 says the filter lists the mock terms "with their display labels"; what shows is the capitalized slug fallback.
