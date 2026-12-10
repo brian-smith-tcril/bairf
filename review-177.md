@@ -94,6 +94,9 @@ Rests on: the files named in each bullet at a0a8ae6ecb
 All from this change.
 
 - `src/catalog/utils.ts` line 39: the label lookup is gated on `key === 'category'` and returns early with a second copy of the choice object. ADR 0003 puts `labels` on `aggs.category` only, so the gate matches it; the type and the normalizer allow `labels` on any aggregation.
+  - Brian flagged this hunk first on his own read (2026-12-10). Facts added then: the choice name now has three sources in two code paths (label; `getLanguageName`; `capitalize`), where the same result is one expression, `aggValue.labels?.[termKey] ?? (language ? … : capitalize)`, about three changed lines.
+  - A `category` slug with no label falls through to `capitalize(termKey)` (`computer-science` renders "Computer-science"; `utils.test.ts` asserts exactly that). ADR 0003 says a slug unknown to the registry fails the response, so on the generic endpoint that fallback is a state the ADR rules out, with one case the ADR leaves unstated: whether the reserved slug `course` has a registry label. The answer is backend-side (openedx/openedx-platform#39205, not read).
+  - The check is truthiness, so an empty-string label also falls back.
 - `CatalogPage.test.tsx`, `should render pathway cards with correct content`: the `categoryLabel` assertion sits in an `if` on a field `PathwayData` makes required.
 - `CatalogPage.test.tsx`: the `resolveRouteByRole` mock now resolves `org.openedx.frontend.role.pathwayDetail`, and no assertion reads a pathway card's link. No route has that role at this head; #176's entry 2 held the same kind of point and it was never raised.
 - `CatalogDataTableCardViewSlot/index.tsx` line 65: `CatalogDataTableResultCard` is exported only for its test.
