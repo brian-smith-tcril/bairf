@@ -18,6 +18,8 @@ What its own commit does (read from `git show 8241af6b58`, not run, suite not ru
 
 Waiting on: #879 and #880 landing, then ChrisChV's rebase of this branch (entry 2). A rebase moves the head past the approved SHA; `bin/review sync` then. Also open, and not Brian's to do: cassiezamparini's Figma update, asked for in Brian's edited comment, with no reply on the PR (entry 1).
 
+2026-12-10 22:20 UTC: #878 landed (`master` is 73ed8b0f75) and this PR now conflicts with `master`, through the #879 commit it carries: `git merge-tree origin/master` against the head 8241af6b58 names `src/containers/Dashboard/index.jsx` and `src/containers/Dashboard/index.test.jsx`, the same two files as #879. Nothing else changed: head 8241af6b58, Brian's approval of 2026-12-02 stands. The rebase this was already waiting on covers it.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
