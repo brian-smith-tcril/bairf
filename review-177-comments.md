@@ -4,7 +4,7 @@ Anchors refer to head `a0a8ae6ecb`. So far Brian's comments on this PR are his o
 
 ## Review summary
 
-Status: Brian's own text (2026-12-10, given in chat), pasted by him when he submits; not drafted here.
+Status: submitted by Brian on 2026-12-10 14:44 UTC as a comment review, https://github.com/openedx/frontend-app-catalog/pull/177#pullrequestreview-6281640225, with all five comments below as they stood. The body is his own text (given in chat first, not drafted here); as submitted it has a paragraph break after the first sentence.
 
 > Overall this looks great! I found a couple small readability things and left comments for those. I also asked Claude to review so there are some Claude generated inline comments too.
 
@@ -17,7 +17,7 @@ Decided (Brian, 2026-12-10): the suggestions in this review are not run before p
 File: `src/catalog/utils.ts`
 Lines: 36 to 56 (the per-aggregation callback down to the end of the `filterChoices` map), side RIGHT
 Ledger: entry 8
-Status: pending https://github.com/openedx/frontend-app-catalog/pull/177#discussion_r4873773520 (written and added by Brian on 2026-12-10 14:22 UTC to his pending review 6281640225, at a0a8ae6ecb; the code block is the snippet Claude gave him in chat, and the last line is his disclosure)
+Status: posted https://github.com/openedx/frontend-app-catalog/pull/177#discussion_r4873773520 (written and added by Brian on 2026-12-10 14:22 UTC to his pending review 6281640225, at a0a8ae6ecb; the code block is the snippet Claude gave him in chat, and the last line is his disclosure)
 
 Diff context (`>` marks the anchor lines):
 
@@ -83,7 +83,7 @@ Not checked: the snippet has not been applied and run (`npm run types`, `npm run
 File: `src/slots/CourseCatalogDataTableSlots/CatalogDataTableCardViewSlot/index.tsx`
 Lines: 38 (the `default:` label of the `switch`), side RIGHT
 Ledger: entry 9
-Status: pending https://github.com/openedx/frontend-app-catalog/pull/177#discussion_r4873891615 (written and added by Brian on 2026-12-10 14:29 UTC to his pending review 6281640225, at a0a8ae6ecb; a `suggestion` block with no prose)
+Status: posted https://github.com/openedx/frontend-app-catalog/pull/177#discussion_r4873891615 (written and added by Brian on 2026-12-10 14:29 UTC to his pending review 6281640225, at a0a8ae6ecb; a `suggestion` block with no prose)
 
 Diff context (`>` marks the anchor line):
 
@@ -109,7 +109,7 @@ Read against the file (2026-12-10): the suggestion replaces line 38 with two lin
 File: `src/catalog/CatalogPage.test.tsx`
 Lines: 1044 (the first of four; the others are 1066, 1105 and 1194), side RIGHT
 Ledger: entry 3
-Status: pending https://github.com/openedx/frontend-app-catalog/pull/177#discussion_r4874016660 (added by Claude on Brian's word, 2026-12-10, to his pending review 6281640225 at a0a8ae6ecb, body verbatim)
+Status: posted https://github.com/openedx/frontend-app-catalog/pull/177#discussion_r4874016660 (added by Claude on Brian's word, 2026-12-10, to his pending review 6281640225 at a0a8ae6ecb, body verbatim)
 
 Diff context (`>` marks the anchor line):
 
@@ -140,7 +140,7 @@ Checked 2026-12-10: 56bc146 (#174) has the four `courseData.total` to `catalogDa
 File: `src/catalog/CatalogPage.test.tsx`
 Lines: 634, side RIGHT
 Ledger: entry 4
-Status: pending https://github.com/openedx/frontend-app-catalog/pull/177#discussion_r4874100540 (added by Claude on Brian's word, 2026-12-10, to his pending review 6281640225 at a0a8ae6ecb, body verbatim). Held at first (Brian: "not sure about" this one), then reworded the same day after the history check below: the first draft asked "Is there a specific reason this reads `content.number` now?"; the body now states where the line came from
+Status: posted https://github.com/openedx/frontend-app-catalog/pull/177#discussion_r4874100540 (added by Claude on Brian's word, 2026-12-10, to his pending review 6281640225 at a0a8ae6ecb, body verbatim). Held at first (Brian: "not sure about" this one), then reworded the same day after the history check below: the first draft asked "Is there a specific reason this reads `content.number` now?"; the body now states where the line came from
 
 Diff context (`>` marks the anchor line):
 
@@ -171,7 +171,7 @@ Checked 2026-12-10: `CatalogDataTableCourseCardSlot/index.tsx` line 32 is `cours
 File: `src/catalog/CatalogPage.test.tsx`
 Lines: 660 to 662 (the `if` block in `should render pathway cards with correct content`), side RIGHT
 Ledger: entry 7, second bullet
-Status: pending https://github.com/openedx/frontend-app-catalog/pull/177#discussion_r4874017853 (added by Claude on Brian's word, 2026-12-10, to his pending review 6281640225 at a0a8ae6ecb, body verbatim)
+Status: posted https://github.com/openedx/frontend-app-catalog/pull/177#discussion_r4874017853 (added by Claude on Brian's word, 2026-12-10, to his pending review 6281640225 at a0a8ae6ecb, body verbatim)
 
 Diff context (`>` marks the anchor lines):
 
