@@ -58,6 +58,8 @@ Brian's plan for landing (2026-12-09, after the approval): the effort stays open
 
 2026-12-10 22:08 UTC, Brian in chat: "i think 878 should be good to land, test seems fine". So nothing more is asked of the author and nothing is left to read. GitHub at that minute: head 127c9e5b99, review decision approved, merge state clean, all six checks pass, nothing new since ChrisChV's 21:53 UTC comment. Left, both Brian's: resolving the `explore` thread and the merge. Then `bin/review close frontend-app-learner-dashboard-878 merged`.
 
+2026-12-10 22:10 UTC: Brian merged the PR at head 127c9e5b99, a squash onto 4ff8381bb8 as 73ed8b0f75, `feat: Update Course heading in dashboard [FC-0137] (#878)`. Three of the 16 threads were unresolved at the merge: Brian's `explore` suggestion (taken in 66a5262743) and kdmccormick's two from 2026-10-29. What outlives this review: openedx/paragon#4604 (the `Sticky` `z-index`), open with no comments and `in-review` in `UPSTREAM.md`; the sidebar's first card sitting 4 below the first course card, which Brian asked on the PR to keep in mind for the later pathways PRs (entry 16; #879 is where the pathways panel and its heading come in); and the two items in the sidequest effort `sidequest/sticky-stuck-signal` (entries 11, 12).
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
