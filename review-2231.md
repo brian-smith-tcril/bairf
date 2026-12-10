@@ -20,6 +20,8 @@ GitHub now: review decision review required, kdmccormick's and Brian's reviews r
 
 Not started: any pass over the whole diff. Read so far: `src/tab-page/` and the pathway frame in the own range (entries 1 to 7). #2159 has not landed and waits on its entry 19 thread.
 
+2026-12-10 21:14 UTC, from GitHub only: Brian commented on this PR at 19:51 UTC (https://github.com/openedx/frontend-app-learning/pull/2231#issuecomment-7598487445), "I got the rename PR out https://github.com/openedx/frontend-app-learning/pull/2293, that should open up the `CourseTabPage` name so we can make course/pathway specific versions of `TabPage`". arbrandes approved #2293 and merged it at 20:07 UTC as 722b48379e, so on `master` the name `CourseTabPage` is free. Nothing from ChrisChV since: head ffcb4bcb98, unchanged since 2026-12-03, review decision review required, kdmccormick's and Brian's reviews requested, no inline comment. The comment says what the name is free for; it does not ask ChrisChV in so many words to make `TabPage` and `LoadedTabPage` generic. #2159 under it moved to e7df5ac466 the same day (two commits answering Brian's two suggestions, his review re-requested), and this branch has neither those nor 001a2dcf19.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
