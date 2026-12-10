@@ -23,7 +23,11 @@ By Brian's decision nothing was run for this review: `npm ci` has not been run i
 
 Not raised in the review: the four message ids that change (entry 5), the course wording the page keeps beside the new "Explore" (entry 6), and the rest of entry 7. Brian saw them listed and did not take them up. Entry 5 was decided later the same day (not a big deal in the 1.0 alpha, not raised); there is no explicit decision on entry 6 or the rest of entry 7.
 
-Waiting on rpenido. kdmccormick's review is still requested. The PR is not approved.
+Later on 2026-12-10, everything above this paragraph still describes a0a8ae6ecb; the code worktree has not been synced and the passes table has no row for the new head. rpenido pushed three commits at 17:35 UTC, head c528e42c18, on top of a0a8ae6ecb (no rebase, base still 73d4028294): 13437ad takes Brian's `getTermName` snippet and the `case 'course':` suggestion as written; a847a99 takes the three Claude suggestions (all four `catalogData.total` lines, `course.data.number`, the unconditional `categoryLabel` assertion); c528e42, not asked for and pointed out by rpenido, renames `ExploreCoursesLinkMenuItem` to `ExploreLinkMenuItem` and the message key `exploreCourses` to `explore`, keeping the widget id `headerLinkExploreCourses.v1`. rpenido replied "Fixed here" on all five threads and asked for another round; Brian resolved all five. All six checks pass at c528e42c18. Read by Claude from GitHub's compare only; nothing run.
+
+Brian then went through the open ledger entries: the message id changes are not a concern in the 1.0 alpha (entry 5, not raised); the course wording does not block and goes to a follow-up issue he will make (entry 6); of entry 7 only the category gate, the `capitalize` fallback and the truthiness check are brought up. At 19:40 UTC he posted a PR comment, https://github.com/openedx/frontend-app-catalog/pull/177#issuecomment-7598173077, with his own opening line and a Claude-drafted body under the disclosure: the course-worded strings, and the two questions on `getTermName`. It is a conversation comment, not a review, and not an approval.
+
+Waiting on rpenido's answer to the `getTermName` questions. Still to do here: the follow-up issue for the course wording (not drafted; whether "Course types" and "Discover new" go in it is undecided), and `bin/review sync` with a pass at c528e42c18 before an approval. kdmccormick's review is still requested. The PR is not approved.
 
 ## Passes
 
@@ -99,7 +103,7 @@ Added 2026-12-10, read from GitHub's compare of a0a8ae6ecb...c528e42c18 before a
 
 ### 6. The mixed page keeps course wording beside the new "Explore"
 
-Status: open until the follow-up issue exists; decided 2026-12-10 that it does not block #177 and goes into a follow-up issue linked from the approval (see Decided below). Not raised in the review of 2026-12-10
+Status: posted https://github.com/openedx/frontend-app-catalog/pull/177#issuecomment-7598173077 (Brian's PR comment of 2026-12-10 19:40 UTC, body drafted by Claude: the title, both placeholders and "View all courses", "they can wait for a follow-up issue"). Open until the follow-up issue exists; it does not block #177 (see Decided below). "Course types" and the header's "Discover new" are not in the comment
 Rests on: `src/catalog/messages.ts`, `src/widgets/CatalogHeader/{messages.js,app.tsx,DiscoverLinkMenuItem.jsx}`, `src/home/components/catalog-list/messages.ts` at a0a8ae6ecb; archived `review-174.md` entry 5; `src/widgets/LearnerDashboardHeader/messages.js` in the #878 review's code worktree at eee39fb2ba
 
 None of these lines is in the diff. What the catalog page still says at this head: the document title "Courses | {siteName}" (`courses.page.title`), the search placeholder "Search for a course", the "Course types" filter (the `modes` facet), and on the home page "View all courses". The #174 review listed this copy and left it for "where the page changes, #175 or later" (entry 5 there, not raised then); this PR takes the heading, the empty state and the anonymous header link out of that list.
@@ -120,7 +124,7 @@ Facts gathered for that, in the code worktree at a0a8ae6ecb (none of these files
 
 ### 7. Small things, held
 
-Status: parked (Claude's list, 2026-12-09), except two points of the first bullet, which Brian wants brought up (2026-12-10, see Decided below; not drafted yet)
+Status: parked (Claude's list, 2026-12-09), except two points of the first bullet, posted as questions in https://github.com/openedx/frontend-app-catalog/pull/177#issuecomment-7598173077 (Brian's PR comment of 2026-12-10 19:40 UTC, body drafted by Claude; see Decided below). Waiting on rpenido's answer
 Rests on: the files named in each bullet at a0a8ae6ecb
 
 All from this change.

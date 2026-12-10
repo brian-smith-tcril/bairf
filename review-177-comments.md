@@ -204,7 +204,7 @@ Head `c528e42c18`. Brian's direction (2026-12-10): the next thing he posts is "n
 
 ## Review summary
 
-Status: draft (Claude, 2026-12-10; not posted)
+Status: posted https://github.com/openedx/frontend-app-catalog/pull/177#issuecomment-7598173077 (by Brian, 2026-12-10 19:40 UTC, as a comment on the PR's conversation, not as a review). Above the disclosure, his own words: "Thanks for the quick updates! I had Claude do another quick pass and found a couple little things." Below it, the body here verbatim, except that as posted there is no blank line between the first bold heading and the sentence after it.
 
 Decided (Brian, 2026-12-10): the opening (the thanks, the lead-in to the two items) is his, written in his own words above the Claude disclosure, so the draft has none. Below the disclosure nothing is in the first person: "my suggestion" is "the suggestion", and his offer to make the follow-up issue is his to say above it.
 Ledger: entry 6 (the strings), entry 7 first bullet (the category label lookup)
