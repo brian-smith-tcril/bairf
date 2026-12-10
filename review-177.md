@@ -102,6 +102,16 @@ None of these lines is in the diff. What the catalog page still says at this hea
 
 The header, across the two apps: the logged-in link to this page is "Discover new" in the catalog's own header (`headerLinkDiscover.v1`, untouched here), while openedx/frontend-app-learner-dashboard#878 renames the dashboard header's link to the same page to "Explore". After both land, a signed-in learner sees "Explore" on the dashboard and "Discover new" on the catalog; an anonymous visitor sees "Explore".
 
+Added 2026-12-10. Brian's leanings, hedged in his own words and not yet a decision on where any of it goes: the document title "might need to be updated", the search placeholder "should probably be updated", "View all courses" "probably needs to be updated", and "Course types" "might not need to be updated (i think that's a course specific facet)". He said nothing on the header half ("Discover new" against "Explore").
+
+Facts gathered for that, in the code worktree at a0a8ae6ecb (none of these files is touched by a0a8ae6ecb...c528e42c18 except the key rename in `src/widgets/CatalogHeader/messages.js`). All four strings are pre-existing; no line of this PR adds or changes them.
+
+- Document title: `pageTitle`, id `courses.page.title`, `src/catalog/messages.ts` line 6; read at `CatalogPage.tsx` line 101.
+- Search placeholder: two messages with the text "Search for a course". `searchPlaceholder`, id `category.catalog.search-placeholder`, `src/catalog/messages.ts` line 31, read at `CatalogSearchFieldSlot/index.tsx` line 40; and `searchPlaceholder`, id `catalog.home-page.search-placeholder`, `src/home/components/home-banner/messages.ts` line 16, read at `HomeBanner.tsx` line 31.
+- "View all courses": `viewAllCoursesButton`, id `category.catalog.home-page.view-courses-button`, `src/home/components/catalog-list/messages.ts` line 21; read at `CatalogList.tsx` line 113.
+- "Course types": `courseTypes`, id `category.catalog.filter.course-types`, `src/catalog/messages.ts` line 66; the header for the `modes` aggregation in `transformAggregationsToFilterChoices`. ADR 0003, "Facets": "Exactly four facets: ``category``, ``org``, ``language``, ``modes``." and "Pathway ``language``/``modes`` come only from explicit pathway metadata and may be absent."; "Payloads" lists `modes` among the optional pathway data. So the ADR does not make `modes` course-only: a pathway can carry modes. In the frontend at this head nothing gives a pathway modes: `src/generic/pathway-card/types.ts` has no `modes` field and no pathway row in `src/__mocks__/catalogSearch.ts` has one.
+- Size of a change to the title, both placeholders and the button: four message entries (text, and the id with it by the convention of entry 5). Every test that names these strings reads `messages.<key>.defaultMessage`, so no test string changes unless a key is renamed.
+
 ### 7. Small things, held
 
 Status: parked (Claude's list, 2026-12-09; none drafted)
