@@ -102,3 +102,18 @@ All from this change.
 - `CatalogDataTableCardViewSlot/index.tsx` line 65: `CatalogDataTableResultCard` is exported only for its test.
 - The mock's `category` aggregation has no `labels`, and the body's step 4 says the filter lists the mock terms "with their display labels"; what shows is the capitalized slug fallback.
 - No test renders the page and asserts the Categories filter; the transform is covered in `utils.test.ts`.
+
+### 8. The early return in `transformAggregationsToFilterChoices`
+
+Status: pending https://github.com/openedx/frontend-app-catalog/pull/177#discussion_r4873773520 (Brian's own comment, added 2026-12-10 14:22 UTC to his pending review 6281640225; not submitted)
+Rests on: `src/catalog/utils.ts` lines 36 to 56 at a0a8ae6ecb
+
+Moved out of entry 7's first bullet. From this change (lines 39 to 45); the fix is one hunk in this file, about ten lines, no test changes.
+
+The head returns early from the `filterChoices` callback with a second copy of the choice object that differs only in `name`. Brian's comment suggests a `getTermName(termKey)` helper defined inside the per-aggregation callback, with three plain `if`/`return` cases (category label, `getLanguageName`, `capitalize`) and one choice object. Same behaviour as the head, the `key === 'category'` gate and the truthiness check included. The file's own precedent for a local helper is `createFilterKey` in `compareFilters`.
+
+Decided (Brian, 2026-12-10), so these are not offered again: the module-level helper `getTermName(key, termKey, aggValue.labels, intl.locale)` has a bad call site, though its `if` logic is fine; a `categoryLabel` constant plus `||` over the `language` ternary is hard to follow; `name: aggValue.labels?.[termKey] || displayName` with the gate dropped is no better.
+
+Not in the comment, still in entry 7: whether the `key === 'category'` gate should exist, and the `capitalize` fallback for a category slug that ADR 0003 says always has a label.
+
+Not checked: the snippet has not been applied and run.
