@@ -6,9 +6,9 @@ The record of this review. The state is rewritten, never appended; the passes ta
 
 ## State
 
-No pass over the diff yet. On 2026-12-10 Brian posted an opening comment at head fcb6d0136e (ledger 1): in favour of the change at a high level, and asking for the PR to be split into two commits. He picks the review back up on 2026-12-11.
+No pass over the diff yet. On 2026-12-10 Brian posted an opening comment at head fcb6d0136e (ledger 1): in favour of the change at a high level, and asking for the PR to be split into two commits. arbrandes force-pushed the split at 21:28 UTC and answered "@brian-smith-tcril, done!" (https://github.com/openedx/frontend-app-learning/pull/2292#issuecomment-7601047090): 0ff952cff7, `feat!: remove the discussions sidebar widget` (41 files, +61/-1100), then 41a852fb51, `feat!: let sidebar widgets check their own availability` (13 files, +470/-58), on the same base 817d7a41f1. The new head's tree is the old head's tree (9cda951611 for both fcb6d0136e and 41a852fb51), so the split changed no content. Read from GitHub at 22:03 UTC: all six checks pass, review decision review required, merge state blocked, reviews requested of Brian and diana-villalvazo-wgu, no review or thread from anyone. He picks the review back up on 2026-12-11.
 
-The requested split rewrites the branch, so the next session starts with `bin/review sync frontend-app-learning-2292` before any reading. `npm ci` has not been run in the code worktree.
+The split rewrote the branch, so the next session starts with `bin/review sync frontend-app-learning-2292` before any reading (the code worktree is at fcb6d0136e). `npm ci` has not been run in the code worktree.
 
 ## Passes
 
@@ -33,4 +33,4 @@ Brian's comment, posted 2026-12-10 as a conversation comment (not a review threa
 >
 > One small thing that would be nice for reviewing/future bisecting: could you split this into 2 commits so the discussions sidebar removal part is separate from the availability check stuff?
 
-No answer from the author yet.
+Answered 2026-12-10 21:28 UTC by arbrandes, "@brian-smith-tcril, done!" (https://github.com/openedx/frontend-app-learning/pull/2292#issuecomment-7601047090), with a force-push to 41a852fb51: 0ff952cff7 is the discussions sidebar removal and 41a852fb51 the availability check, and the head's tree is unchanged from fcb6d0136e's (9cda951611). Neither commit read.
