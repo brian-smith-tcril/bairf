@@ -116,7 +116,7 @@ Facts gathered for that, in the code worktree at a0a8ae6ecb (none of these files
 
 ### 7. Small things, held
 
-Status: parked (Claude's list, 2026-12-09; none drafted)
+Status: parked (Claude's list, 2026-12-09), except two points of the first bullet, which Brian wants brought up (2026-12-10, see Decided below; not drafted yet)
 Rests on: the files named in each bullet at a0a8ae6ecb
 
 All from this change.
@@ -130,6 +130,16 @@ All from this change.
 - `CatalogDataTableCardViewSlot/index.tsx` line 65: `CatalogDataTableResultCard` is exported only for its test.
 - The mock's `category` aggregation has no `labels`, and the body's step 4 says the filter lists the mock terms "with their display labels"; what shows is the capitalized slug fallback.
 - No test renders the page and asserts the Categories filter; the transform is covered in `utils.test.ts`.
+
+Decided (Brian, 2026-12-10, "from entry 7 i'm thinking only ... should be brought up"): two points of the first bullet go to the author, the `key === 'category'` gate with the `capitalize` fallback for a category slug that has no label, and the truthiness check. The other bullets of this entry (the `pathwayDetail` role in the `resolveRouteByRole` mock, the export of `CatalogDataTableResultCard` for its test, the mock without `labels` against the body's "display labels", no page-level test of the Categories filter) are not raised.
+
+Facts for that comment, gathered 2026-12-10 (code worktree at a0a8ae6ecb for everything but `utils.ts`, which is read from GitHub's compare at c528e42c18; no sync yet, nothing drafted in `review-177-comments.md`):
+
+- At c528e42c18 the lines are `src/catalog/utils.ts` 38 to 40 (the gated label lookup) and 46 (`return capitalize(termKey);`), inside `getTermName`. That function is the snippet from Brian's own comment (entry 8), applied by 13437ad as written. The gate, the truthiness check and the fallback are rpenido's behaviour from 5729e1a; the snippet carried them over unchanged, on purpose (entry 8: "Same behaviour as the head").
+- The fallback is a stated choice, not an oversight. PR body: "Adds the `Categories` filter, driven by the `category` aggregation and its optional `labels` map. Labels fall back to capitalized slugs." `src/catalog/__tests__/utils.test.ts` lines 106 to 129, `should use the aggregation labels for category filter choice names`, gives one slug a label and one none and asserts `name: 'Computer-science'` for the second. `src/data/catalog-search/types.ts` has `labels?` on both aggregation types, with the comment "Optional slug -> display label map (category facet enrichment)."
+- ADR 0003 (`docs/decisions/0003-use-a-generic-catalog-search-endpoint.rst`, Status: Proposed), "Category registry": "A backend registry owns the slug → default-language label mapping and a required category color pair." and "the query response enriches from the registry: ``aggs.category`` keeps ``terms`` (``{slug: count}``) and adds ``labels`` (``{slug: display_label}``)." and "An indexed slug unknown to the registry is a data-integrity error: log/alert and fail the response." "Categories": "Courses always have category ``course``." The ADR does not say whether the registry has a label for `course`. Its two unresolved backend assumptions are availability and visibility, not labels.
+- The mock's `category` aggregation (`src/__mocks__/catalogSearch.ts` lines 121 to 129) has terms `course`, `bootcamp`, `tutorial` and no `labels`, so the demo patch in the body shows the fallback for all three.
+- On a real site at this head neither path runs: the app posts to the legacy `course_list_search` endpoint, which returns no `category` aggregation (entry 1).
 
 ### 8. The early return in `transformAggregationsToFilterChoices`
 
