@@ -31,6 +31,8 @@ rpenido answered at 20:05 UTC, https://github.com/openedx/frontend-app-catalog/p
 
 Brian approved at 21:02 UTC, https://github.com/openedx/frontend-app-catalog/pull/177#pullrequestreview-6288214921 ("Thanks for the quick response! LGTM!", with the link to #190), and merged the PR at 21:06 UTC as 33e3e174c3, head c528e42c18. Nothing is left to do on #177. Left open around it: #190 has no assignee and no comment yet, and its `UPSTREAM.md` row is in-review; the draft #178 (slot docs, head 468eeb3a5c) still has Brian's review requested and has no effort.
 
+Closed 2026-12-10: merged.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
