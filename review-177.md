@@ -120,7 +120,7 @@ Not checked: the snippet has not been applied and run.
 
 ### 9. `CatalogDataTableResultCard`, the course-or-pathway dispatcher
 
-Status: open (Brian flagged the component on his own read, 2026-12-10, before saying what about it; facts only, nothing drafted)
+Status: pending https://github.com/openedx/frontend-app-catalog/pull/177#discussion_r4873891615 (Brian's own comment, added 2026-12-10 14:29 UTC to his pending review 6281640225; not submitted). It is a `suggestion` on line 38 that puts `case 'course':` above `default:`, the home list's shape; the other bullets below are not in it
 Rests on: `src/slots/CourseCatalogDataTableSlots/CatalogDataTableCardViewSlot/{index.tsx,index.test.tsx}`, `src/home/components/catalog-list/CatalogList.tsx` at a0a8ae6ecb; the archived record of #175 (entries 7 and 8)
 
 All of it is from this change (`index.tsx` lines 22 to 41, 56 and 65).
