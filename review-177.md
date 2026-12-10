@@ -37,6 +37,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 |------|------|------|-------|---------|
 | 2026-12-09 | 73d4028294 | a0a8ae6ecb | effort opened; the PR body, every comment and the timeline; the whole diff (`git diff origin/master..HEAD`, both commits) read by Claude for dealbreakers and bigger conversations; at the head `src/data/catalog-search/{api,types,utils,urls}.ts`, `src/catalog/{CatalogPage.tsx,utils.ts,messages.ts}`, the card view, course card, data table and home pathway card slots, `src/generic/{course-card,pathway-card}/types.ts`, `src/__mocks__/catalogSearch.ts`, `src/widgets/CatalogHeader/*`, ADR 0003 lines 105 to 175; the archived records of #174, #175 and #176. Not run, suite not run, Brian has not read it | none |
 | 2026-12-10 | 73d4028294 | a0a8ae6ecb | no new head; Brian's own read of the diff, with `src/catalog/utils.ts`, `CatalogDataTableCardViewSlot/index.tsx` and `src/catalog/CatalogPage.test.tsx` lines 634, 660 to 662 and 1044 gone through with Claude; the history of line 634; nothing run, by Brian's decision | comment review by Brian, https://github.com/openedx/frontend-app-catalog/pull/177#pullrequestreview-6281640225, five inline comments (two his, three Claude's) |
+| 2026-12-10 | 73d4028294 | c528e42c18 | | |
 
 ## Ledger
 
