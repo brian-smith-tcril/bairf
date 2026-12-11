@@ -46,6 +46,8 @@ Since then (GitHub read 2026-11-17, 2026-11-19 and 2026-11-23; no commit, commen
 
 2026-12-11, later: Brian dropped comment 4, the category `div`'s key (entry 16's "Decided" line). Four drafts left, 5 to 8, none posted.
 
+2026-12-11, later still: comment 5 cut to the note block and the suggestion block on Brian's word ("just an inline suggestion with the disclaimer (no prose)"). The `../PathwayCard` import in `PathwaysList.tsx` was only in the prose, so no draft mentions it now.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
