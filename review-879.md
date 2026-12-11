@@ -40,6 +40,8 @@ Since then (GitHub read 2026-11-17, 2026-11-19 and 2026-11-23; no commit, commen
 
 2026-12-11, later: Brian read c08e73161b and has nothing to raise on it. His words: it "is just copied over from the change in the course headings PR thread", "making sure the h3 sibling issue is resolved for pathways like it is for courses"; the one thing that stood out to him was the added `mb-0` on the `h3` in `PathwaysList.tsx`, "which is probably fine". It is the courses heading's own class list: `CoursesPanel/index.jsx` has `<h3 className='mb-0 text-gray-700'>` since #878, from Brian's suggestion there, where `mb-0` keeps the `h3` element's bottom margin from lifting the text off the icon's centre line. Decided (Brian, 2026-12-11): c08e73161b is fine as it is, the `mb-0` included; not raised with the author and not raised with him again. Left of the three commits: f9605debd3 (entry 15).
 
+2026-12-11, later still: Brian read f9605debd3 and accepts it (entry 15's "Decided" line): "definitely some custom styling" in it, "but it seems like a good solution to the sidebar top margin issue". So he has now read every commit on the branch since his 2026-12-10 16:34 UTC reply and has nothing to raise on any of them. Not done, and his to call before the approval: a run at the head (the last was at 564e722838 on 2026-12-03; the alignment f9605debd3 is for is arithmetic so far) and the code-quality pass with its parked items. One thread unresolved, rpenido's.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
@@ -327,7 +329,7 @@ Decided (Brian, 2026-12-10): "ok yeah, seems fine". The `course?.` reads stay as
 
 ### 15. f9605debd3: a shared height for the section headings, and the sidebar's top margin computed from it
 
-Status: open; Brian has not read the commit. Nothing drafted or posted
+Status: resolved, no comment (Brian, 2026-12-11; the "Decided" line at the end of this entry)
 Rests on: f9605debd3's patch (`src/containers/Dashboard/index.scss` +21/-1, `CoursesPanel/index.jsx` +1/-1, `PathwaysPanel/PathwaysList.tsx` +1/-1) from a fetch of the PR head; Paragon 23.23.0 `styles/css/core/variables.css` in the code worktree's `node_modules`; the 2026-12-09 scripted measurements on #878 (archived record, `review-archive/frontend-app-learner-dashboard-878`). Read, not rendered
 
 **What it is for.** Brian's 2026-12-09 comment on #878 (https://github.com/openedx/frontend-app-learner-dashboard/pull/878#issuecomment-7566636462): in the Figma the sidebar's first card is level with the first pathway card; #878's branch had it 4 below the first course card, and "if the pathways heading is a different size it'll be off by a different amount there"; not blocking, to keep in mind for the later PRs. Nobody asked for this commit on this PR.
@@ -337,4 +339,6 @@ Rests on: f9605debd3's patch (`src/containers/Dashboard/index.scss` +21/-1, `Cou
 **The arithmetic, with Paragon 23.23.0's values at a 16px root.** 0.875rem times 1.4286 is 20, plus 2 times 0.4375rem (14), plus 2 times 1px, is 36, the small Refine button's height; plus 2 times 8 is 52, the height the courses heading container measured on 2026-12-09 (146 to 198). The sidebar's first child then starts at its column's `padding-top` of 8 plus 52 + 16 - 8, which is 68, where the first card starts (52 plus the heading's `mb-3`, 16); it was 8 + 64 = 72. So by arithmetic the 4 is gone for the courses heading, and a pathway category heading, held to the same 52 by `min-height` and followed by the same `mb-3`, puts its first card at 68 too. Not rendered, and it assumes nothing sits above the first heading in the main column.
 
 **What it couples.** The stylesheet now restates, in tokens, three facts that live elsewhere: that Refine is a small `Button` (`CourseFilterControls.jsx`), that it has a border on both sides, and that the heading has `py-2` (`CoursesPanel/index.jsx`). A change to any of the three moves the heading without moving the property, and the sidebar is off again. For a theme author it is one more custom property and class in the dashboard's stylesheet, the only stylesheet change this PR makes against `master`.
+
+Decided (Brian, 2026-12-11), on reading the commit: "definitely some custom styling in f9605debd3 but it seems like a good solution to the sidebar top margin issue". The custom property, the class and the `calc` stay; nothing is asked of the author, and the coupling above is not raised with him again. Whether the page shows the alignment is still unobserved.
 
