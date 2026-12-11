@@ -52,6 +52,8 @@ Since then (GitHub read 2026-11-17, 2026-11-19 and 2026-11-23; no commit, commen
 
 2026-12-11, after that: Brian dropped comments 10 and 11, the `../messages` imports (entry 16's third "Decided" line). Drafts left: 5, 6, 7, 8 and 9, none posted.
 
+2026-12-11, then: Brian put comments 10 and 11 back ("let's go ahead and also include the ../messages ones"). Drafts: 5, 6, 7, 8, 9, 10 and 11, seven in all, none posted; 4 stays dropped.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
@@ -355,7 +357,7 @@ Decided (Brian, 2026-12-11), on reading the commit: "definitely some custom styl
 
 ### 16. The code-quality pass at f9605debd3
 
-Status: five comments drafted in `review-879-comments.md` (5 to 9), none posted; comments 10 and 11 dropped by Brian; comment 4 dropped by Brian (the "Decided" line at the end of this entry); the rest resolved, no comment
+Status: seven comments drafted in `review-879-comments.md` (5 to 11), none posted; comment 4 dropped by Brian (the "Decided" line at the end of this entry); the rest resolved, no comment
 Rests on: `git diff origin/master...HEAD` in the code worktree at f9605debd3 (merge base 73ed8b0f75), every file but the two PNGs' bytes; `screenshot_default.png` looked at; `src/hooks/index.js`, the sibling slots' `index.jsx` files, `src/containers/CoursesPanel/index.jsx` and `index.scss`, `jest.config.js`, `tsconfig.json`, `Makefile` at the head; Paragon 23.23.0 `dist/core.css` (`.pgn__sticky`, `.pgn__hstack`); openedx/frontend-app-learning#2159's file list and `src/pathways/data/types.ts` at 5f50fcf6ec; `npm run lint`, `npm run test`, `npm run build`. Not rendered
 
 **Dealbreakers, none found.** The slot is always rendered and only its default content is conditional; its id follows the siblings' (`org.openedx.frontend.slot.learnerDashboard.pathwaysPanel.v1`); no `idAliases`. Every new component and hook has a test and the new files are at 100% in the coverage table. No inline style but the operator's color pair (entry 4); no stylesheet but f9605debd3's (entry 15, decided). New files are TypeScript. At the head `npm run lint` passes and `npm run test` passes (104 suites, 799 tests); the only console output from the PR's tests is Paragon's own `Icon` `defaultProps` warning.
@@ -384,5 +386,5 @@ Decided (Brian, 2026-12-11), on finding 1 and comment 4: it "likely isn't actual
 
 Decided (Brian, 2026-12-11), on finding 2: "proseless inline suggestions for all the spots where an import is being added and we should use the @src alias". Enumerated from the diff (`git diff -U0 origin/master...HEAD -- src`, every added line containing `../`): four, and no others. `src/slots/PathwaysPanelSlot/index.tsx` line 3 (comment 5), `src/containers/PathwaysPanel/PathwaysList.tsx` line 3 (comment 9), `src/containers/CourseCard/components/CourseHeaderActions.tsx` line 7 (comment 10) and `src/containers/CourseCard/components/CourseHeaderActions.test.tsx` line 5 (comment 11). The last two are `import messages from '../messages'`, one level up to the card's own `messages.js`; two sibling components on master import it the same way. Each comment is the note block and a suggestion block, nothing else. With all four applied together in the code worktree: `npm run test -- src/containers/PathwaysPanel src/slots/PathwaysPanelSlot src/containers/CourseCard --coverage=false` passes (43 suites, 247 tests), `npm run lint` and `npm run build` pass; reverted, worktree clean.
 
-Decided (Brian, 2026-12-11), on comments 10 and 11, the two `import messages from '../messages'` lines in `CourseHeaderActions.tsx` and its test: no comment. "i do like @src better for those but they're borderline (almost feel like sibling imports) so i don't want to push there". Not posted, and not raised with the author or with Brian again. Claude's reading for later reviews, not his words: an added import one level up to the component's own feature directory is not flagged; one that leaves the feature directory is.
+Decided (Brian, 2026-12-11), on comments 10 and 11, the two `import messages from '../messages'` lines in `CourseHeaderActions.tsx` and its test: they go up with the others. He first dropped them ("i do like @src better for those but they're borderline (almost feel like sibling imports) so i don't want to push there"), then, with the `../PathwayCard` comment staying, put them back: "let's go ahead and also include the ../messages ones". So all four added imports that climb with `../` get a suggestion-only comment: 5, 9, 10 and 11.
 
