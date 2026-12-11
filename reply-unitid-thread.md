@@ -32,4 +32,4 @@ Checked by running, at 750397b:
   - `/course/:courseId/:sequenceId` does when the sequence metadata answers after the two course metadata requests. When it answers first, or when every request answers at once as that suite's mocks do, `Course` first mounts with the unit already in the URL.
   - At a desktop width, as committed, the loads that start with no unit end with `courseOutlineSetByUnitRef.current` set to the unit and the others end with it unset. With the condition removed all of them end with it unset.
 
-That is jest and jsdom with mocked requests, not a browser against an LMS.
+That is jest and jsdom with mocked requests, not a browser against a running `openedx-platform`.
