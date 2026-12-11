@@ -94,7 +94,7 @@ Drafted 2026-12-11 against head `f9605debd3` (merge base `73ed8b0f75`). Five inl
 
 ## Review summary
 
-Status: Brian's to write, in his own words (2026-12-11: "i'll go ahead and post a 'i had claude review this and post findings inline' review"). Nothing drafted here.
+Status: Brian's to write, in his own words (2026-12-11: "i'll go ahead and post a 'i had claude review this and post findings inline' review"). Nothing drafted here. The pending review, https://github.com/openedx/frontend-app-learner-dashboard/pull/879#pullrequestreview-6293353861 (`node_id` `PRR_kwDOHcaPgc8AAAABdxz1hQ`, at f9605debd3), was created with no body; he writes it in the submit dialog.
 
 ## 4. The category `div`'s key
 
@@ -133,7 +133,7 @@ Diff context (new file, every line is `+`; `>` marks the anchor lines):
 File: `src/slots/PathwaysPanelSlot/index.tsx`
 Line: 3 (the `PathwaysPanel` import), side RIGHT
 Ledger: entry 16, finding 2
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/879#discussion_r4883453841 (2026-12-11, in pending review 6293353861; comment `node_id` `PRRC_kwDOHcaPgc8AAAABIxOXkQ`)
 
 Diff context (new file, every line is `+`; `>` marks the anchor line):
 
@@ -160,7 +160,7 @@ Brian, 2026-12-11: "just an inline suggestion with the disclaimer (no prose)". T
 File: `src/slots/PathwaysPanelSlot/README.md`
 Line: 30 (the `pathwaysByCategory.map(` line of the example), side RIGHT
 Ledger: entry 16, finding 3
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/879#discussion_r4883454390 (2026-12-11, in pending review 6293353861; comment `node_id` `PRRC_kwDOHcaPgc8AAAABIxOZtg`)
 
 Diff context (new file, every line is `+`; `>` marks the anchor line):
 
@@ -188,7 +188,7 @@ Diff context (new file, every line is `+`; `>` marks the anchor line):
 File: `src/containers/Dashboard/index.scss`
 Lines: 38 to 40 (the three declarations of `.dashboard-section-heading`), side RIGHT
 Ledger: entry 16, finding 4
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/879#discussion_r4883455061 (2026-12-11, in pending review 6293353861; comment `node_id` `PRRC_kwDOHcaPgc8AAAABIxOcVQ`)
 
 Diff context (`>` marks the anchor lines):
 
@@ -218,7 +218,7 @@ Diff context (`>` marks the anchor lines):
 File: `src/data/services/lms/api.ts`
 Line: 6 (the `import type { PathwaysInCategoryData }` line), side RIGHT
 Ledger: entry 16, finding 5
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/879#discussion_r4883455663 (2026-12-11, in pending review 6293353861; comment `node_id` `PRRC_kwDOHcaPgc8AAAABIxOerw`)
 
 Diff context (`>` marks the anchor line):
 
@@ -242,7 +242,7 @@ Diff context (`>` marks the anchor line):
 File: `src/containers/PathwaysPanel/PathwaysList.tsx`
 Line: 3 (the `PathwayCard` import), side RIGHT
 Ledger: entry 16, finding 2
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/879#discussion_r4883456300 (2026-12-11, in pending review 6293353861; comment `node_id` `PRRC_kwDOHcaPgc8AAAABIxOhLA`)
 
 Diff context (new file, every line is `+`; `>` marks the anchor line):
 
@@ -267,7 +267,7 @@ Diff context (new file, every line is `+`; `>` marks the anchor line):
 File: `src/containers/CourseCard/components/CourseHeaderActions.tsx`
 Line: 7 (the `messages` import), side RIGHT
 Ledger: entry 16, finding 2
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/879#discussion_r4883457078 (2026-12-11, in pending review 6293353861; comment `node_id` `PRRC_kwDOHcaPgc8AAAABIxOkNg`)
 
 Diff context (new file, every line is `+`; `>` marks the anchor line):
 
@@ -293,7 +293,7 @@ Diff context (new file, every line is `+`; `>` marks the anchor line):
 File: `src/containers/CourseCard/components/CourseHeaderActions.test.tsx`
 Line: 5 (the `messages` import), side RIGHT
 Ledger: entry 16, finding 2
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/879#discussion_r4883457941 (2026-12-11, in pending review 6293353861; comment `node_id` `PRRC_kwDOHcaPgc8AAAABIxOnlQ`)
 
 Diff context (new file, every line is `+`; `>` marks the anchor line):
 
