@@ -1,0 +1,30 @@
+PROBE S1 sequence URL, every request answered at once
+  pathnames ["/learning/course/COURSE/SEQ","/learning/course/COURSE/SEQ/UNIT0"]
+  calls to useUnitShiftBehavior, in order (values as the render saw them):
+    {"provider":1,"unitId":"UNIT0","isInitialLoadRef":true,"outlineSetByUnit":"<undefined>","currentSidebar":"COURSE_OUTLINE","fullScreen":false}
+    {"provider":1,"unitId":"UNIT0","isInitialLoadRef":false,"outlineSetByUnit":"<undefined>","currentSidebar":"COURSE_OUTLINE","fullScreen":false}
+      (same again x1)
+  refs at the end {"isInitialLoadRef":false,"previousUnitIdRef":"UNIT0","outlineSetByUnit":"<undefined>"}
+PROBE S2 sequence URL, sequence metadata 300ms late
+  pathnames ["/learning/course/COURSE/SEQ","/learning/course/COURSE/SEQ/UNIT0"]
+  calls to useUnitShiftBehavior, in order (values as the render saw them):
+    {"provider":2,"unitId":"<undefined>","isInitialLoadRef":true,"outlineSetByUnit":"<undefined>","currentSidebar":"COURSE_OUTLINE","fullScreen":false}
+    {"provider":2,"unitId":"<undefined>","isInitialLoadRef":false,"outlineSetByUnit":"<undefined>","currentSidebar":"COURSE_OUTLINE","fullScreen":false}
+      (same again x1)
+    {"provider":2,"unitId":"UNIT0","isInitialLoadRef":false,"outlineSetByUnit":"<undefined>","currentSidebar":"COURSE_OUTLINE","fullScreen":false}
+    {"provider":2,"unitId":"UNIT0","isInitialLoadRef":false,"outlineSetByUnit":"UNIT0","currentSidebar":"COURSE_OUTLINE","fullScreen":false}
+  refs at the end {"isInitialLoadRef":false,"previousUnitIdRef":"UNIT0","outlineSetByUnit":"UNIT0"}
+PROBE S3 sequence URL, course metadata 300ms late
+  pathnames ["/learning/course/COURSE/SEQ","/learning/course/COURSE/SEQ/UNIT0"]
+  calls to useUnitShiftBehavior, in order (values as the render saw them):
+    {"provider":3,"unitId":"UNIT0","isInitialLoadRef":true,"outlineSetByUnit":"<undefined>","currentSidebar":"COURSE_OUTLINE","fullScreen":false}
+    {"provider":3,"unitId":"UNIT0","isInitialLoadRef":false,"outlineSetByUnit":"<undefined>","currentSidebar":"COURSE_OUTLINE","fullScreen":false}
+  refs at the end {"isInitialLoadRef":false,"previousUnitIdRef":"UNIT0","outlineSetByUnit":"<undefined>"}
+PROBE S4 course root URL with a resume block
+  pathnames ["/learning/course/COURSE","/learning/course/COURSE/SEQ/UNIT1"]
+  calls to useUnitShiftBehavior, in order (values as the render saw them):
+    {"provider":4,"unitId":"<undefined>","isInitialLoadRef":true,"outlineSetByUnit":"<undefined>","currentSidebar":"COURSE_OUTLINE","fullScreen":false}
+    {"provider":4,"unitId":"<undefined>","isInitialLoadRef":false,"outlineSetByUnit":"<undefined>","currentSidebar":"COURSE_OUTLINE","fullScreen":false}
+    {"provider":4,"unitId":"UNIT1","isInitialLoadRef":false,"outlineSetByUnit":"<undefined>","currentSidebar":"COURSE_OUTLINE","fullScreen":false}
+    {"provider":4,"unitId":"UNIT1","isInitialLoadRef":false,"outlineSetByUnit":"UNIT1","currentSidebar":"COURSE_OUTLINE","fullScreen":false}
+  refs at the end {"isInitialLoadRef":false,"previousUnitIdRef":"UNIT1","outlineSetByUnit":"UNIT1"}

@@ -27,5 +27,9 @@ Checked by running, at 750397b:
 
 - The tests under `src/courseware` and `src/slots` pass both as committed and with `isInitialLoadRef.current ||` removed from line 48 (96 suites, 837 tests either way), so none of them relies on it.
 - A throwaway test of `useUnitShiftBehavior` and `useSidebarSync`, started with no unit and then given one, shows both differences above as committed, and neither with the condition removed. With the condition removed it behaves as 5c29cd7's hooks do with `null`.
+- A second throwaway test renders the real routes with the setup of `CoursewareContainer.test.jsx` and records what `SidebarProvider` passes to `useUnitShiftBehavior`, to see whether a page load gets into the "no unit, then a unit" rows:
+  - `/course/:courseId` does: `Course` is mounted with no unit, then the redirect adds one, in the same `SidebarProvider` instance. The resume lookup only starts once the course has loaded, so that order is built in.
+  - `/course/:courseId/:sequenceId` does when the sequence metadata answers after the two course metadata requests. When it answers first, or when every request answers at once as that suite's mocks do, `Course` first mounts with the unit already in the URL.
+  - At a desktop width, as committed, the loads that start with no unit end with `courseOutlineSetByUnitRef.current` set to the unit and the others end with it unset. With the condition removed all of them end with it unset.
 
-Not checked: whether `Course` is in fact mounted while the URL has no unit and stays mounted when the redirect adds one. The throwaway test drives the two hooks directly, not a routed page.
+That is jest and jsdom with mocked requests, not a browser against an LMS.
