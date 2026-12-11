@@ -48,6 +48,8 @@ Since then (GitHub read 2026-11-17, 2026-11-19 and 2026-11-23; no commit, commen
 
 2026-12-11, later still: comment 5 cut to the note block and the suggestion block on Brian's word ("just an inline suggestion with the disclaimer (no prose)"). The `../PathwayCard` import in `PathwaysList.tsx` was only in the prose, so no draft mentions it now.
 
+2026-12-11, after that: on Brian's word every added import that climbs with `../` gets a suggestion-only comment; three more drafted, 9 to 11 (entry 16's second "Decided" line). Drafts now: 5 to 11 but for the dropped 4, seven in all, none posted.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
@@ -351,7 +353,7 @@ Decided (Brian, 2026-12-11), on reading the commit: "definitely some custom styl
 
 ### 16. The code-quality pass at f9605debd3
 
-Status: four comments drafted in `review-879-comments.md` (5 to 8), none posted; comment 4 dropped by Brian (the "Decided" line at the end of this entry); the rest resolved, no comment
+Status: seven comments drafted in `review-879-comments.md` (5 to 11), none posted; comment 4 dropped by Brian (the "Decided" line at the end of this entry); the rest resolved, no comment
 Rests on: `git diff origin/master...HEAD` in the code worktree at f9605debd3 (merge base 73ed8b0f75), every file but the two PNGs' bytes; `screenshot_default.png` looked at; `src/hooks/index.js`, the sibling slots' `index.jsx` files, `src/containers/CoursesPanel/index.jsx` and `index.scss`, `jest.config.js`, `tsconfig.json`, `Makefile` at the head; Paragon 23.23.0 `dist/core.css` (`.pgn__sticky`, `.pgn__hstack`); openedx/frontend-app-learning#2159's file list and `src/pathways/data/types.ts` at 5f50fcf6ec; `npm run lint`, `npm run test`, `npm run build`. Not rendered
 
 **Dealbreakers, none found.** The slot is always rendered and only its default content is conditional; its id follows the siblings' (`org.openedx.frontend.slot.learnerDashboard.pathwaysPanel.v1`); no `idAliases`. Every new component and hook has a test and the new files are at 100% in the coverage table. No inline style but the operator's color pair (entry 4); no stylesheet but f9605debd3's (entry 15, decided). New files are TypeScript. At the head `npm run lint` passes and `npm run test` passes (104 suites, 799 tests); the only console output from the PR's tests is Paragon's own `Icon` `defaultProps` warning.
@@ -377,4 +379,6 @@ The four suggested edits (1, 2 in both files, 4) were applied together in the co
 - The `course?.` reads in `CourseHeaderActions.tsx` (entry 14, decided) and everything in entries 4, 6 A, 6 B, 13 and 15 that Brian has settled.
 
 Decided (Brian, 2026-12-11), on finding 1 and comment 4: it "likely isn't actually a problem". His reasoning: the panel gets pathways by category, each `pathways` being mapped is one category, every pathway in it has the same category, so the `div`s are one per category keyed by that category's plural label. A clash needs two different categories with the same plural label, which would also put two identical headings on the page; nothing in the PR produces that. Comment 4 is not posted, and the key is not raised with the author or with Brian again. This closes entry 6's parked `key={categoryLabelPlural}` item too.
+
+Decided (Brian, 2026-12-11), on finding 2: "proseless inline suggestions for all the spots where an import is being added and we should use the @src alias". Enumerated from the diff (`git diff -U0 origin/master...HEAD -- src`, every added line containing `../`): four, and no others. `src/slots/PathwaysPanelSlot/index.tsx` line 3 (comment 5), `src/containers/PathwaysPanel/PathwaysList.tsx` line 3 (comment 9), `src/containers/CourseCard/components/CourseHeaderActions.tsx` line 7 (comment 10) and `src/containers/CourseCard/components/CourseHeaderActions.test.tsx` line 5 (comment 11). The last two are `import messages from '../messages'`, one level up to the card's own `messages.js`; two sibling components on master import it the same way. Each comment is the note block and a suggestion block, nothing else. With all four applied together in the code worktree: `npm run test -- src/containers/PathwaysPanel src/slots/PathwaysPanelSlot src/containers/CourseCard --coverage=false` passes (43 suites, 247 tests), `npm run lint` and `npm run build` pass; reverted, worktree clean.
 
