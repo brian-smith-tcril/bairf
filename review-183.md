@@ -16,9 +16,7 @@ Since the approved head, compared by the `+`/`-` lines of both diffs with the ol
 
 Entry 9 (`CatalogSearchParams`, an exported type since #174, loses the `enableCourseSortingByStartDate` field) is settled: Brian on 2026-12-11, no non-alpha 1.0 has shipped, so there is no released version to break; and the type reaches no slot.
 
-Open for Brian:
-
-- The author's second reply on the entry 1 thread is unanswered: "I wonder if it would be worth changing the tests to use `--randomize` by default, to catch these issues. I see a couple of other tests (unrelated to this PR) failing sometimes with randomize on." (https://github.com/openedx/frontend-app-catalog/pull/183#discussion_r4883690283). The thread is resolved.
+Nothing is open. The author's second reply on the entry 1 thread, "I wonder if it would be worth changing the tests to use `--randomize` by default, to catch these issues. I see a couple of other tests (unrelated to this PR) failing sometimes with randomize on." (https://github.com/openedx/frontend-app-catalog/pull/183#discussion_r4883690283), got Brian's answer on 2026-12-11: "That sounds like a good topic for the frontend working group!" (https://github.com/openedx/frontend-app-catalog/pull/183#discussion_r4884042168). Read at 2026-12-11 after that reply: head still c7d9e58, OPEN, CLEAN, APPROVED.
 
 Entry 5 (small things) stays parked; all of it is still in the diff. Entries 2, 7 and 8 are settled by the approval.
 
