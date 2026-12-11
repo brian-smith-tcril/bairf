@@ -6,7 +6,7 @@ The record of this review. The state is rewritten, never appended; the passes ta
 
 ## State
 
-Not landed. Head is c7d9e58011, one commit on master 33e3e174c3: the author squashed the two earlier commits, applied the entry 1 fix, and rebased over the renames of openedx/frontend-app-catalog#174 to #177 on 2026-12-11 ("rebased! It was a bit fiddly due to a lot of renaming happening, but I think I caught everything. I did a spot check on my devstack to confirm it's still working.", https://github.com/openedx/frontend-app-catalog/pull/183#issuecomment-7611719941). GitHub reports MERGEABLE and CLEAN, and every check passes at c7d9e58 (test, commitlint, version-check, codecov/patch, codecov/project, openedx/cla).
+Landed. Brian merged it on 2026-12-11 at 06:30:23Z as f728269054, from head c7d9e58011. That head was one commit on master 33e3e174c3: the author squashed the two earlier commits, applied the entry 1 fix, and rebased over the renames of openedx/frontend-app-catalog#174 to #177 on 2026-12-11 ("rebased! It was a bit fiddly due to a lot of renaming happening, but I think I caught everything. I did a spot check on my devstack to confirm it's still working.", https://github.com/openedx/frontend-app-catalog/pull/183#issuecomment-7611719941). GitHub reports MERGEABLE and CLEAN, and every check passes at c7d9e58 (test, commitlint, version-check, codecov/patch, codecov/project, openedx/cla).
 
 Brian approved at head 5b86e4350d on 2026-12-01 (https://github.com/openedx/frontend-app-catalog/pull/183#pullrequestreview-6138144822), rpenido on 2026-11-05. Both approvals sit on 5b86e43; the review decision still reads APPROVED at c7d9e58. Brian on 2026-12-11, before the rebase: "It looks like this has conflicts again and needs another quick rebase. Once that's done I'll be happy to land it!" (https://github.com/openedx/frontend-app-catalog/pull/183#issuecomment-7611288820).
 
@@ -18,7 +18,7 @@ Entry 9 (`CatalogSearchParams`, an exported type since #174, loses the `enableCo
 
 Nothing is open. The author's second reply on the entry 1 thread, "I wonder if it would be worth changing the tests to use `--randomize` by default, to catch these issues. I see a couple of other tests (unrelated to this PR) failing sometimes with randomize on." (https://github.com/openedx/frontend-app-catalog/pull/183#discussion_r4883690283), got Brian's answer on 2026-12-11: "That sounds like a good topic for the frontend working group!" (https://github.com/openedx/frontend-app-catalog/pull/183#discussion_r4884042168). Read at 2026-12-11 after that reply: head still c7d9e58, OPEN, CLEAN, APPROVED.
 
-Entry 5 (small things) stays parked; all of it is still in the diff. Entries 2, 7 and 8 are settled by the approval.
+Entry 5 (small things) was never posted; all of it was still in the diff at the merge. Entries 2, 7 and 8 are settled by the approval.
 
 Run locally at c7d9e58011: `npm run test -- src/data/catalog-search/__tests__/catalogSearch.test.tsx --coverage=false -t "useCatalogSearch"` gives 10 passed, 29 skipped; `npm run test -- src/data/catalog-search src/home src/catalog --coverage=false` gives 13 suites, 186 tests passed; `npm run lint` exits 0 with one warning, in `src/slots/CourseCatalogDataTableSlots/__tests__/slotContracts.test.tsx`, a file the PR does not touch. Not run by this review: the app in a browser against a platform with mixed start dates.
 
@@ -29,7 +29,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
 | 2026-12-01 | 586f5f6d7f | 5b86e4350d | whole diff, PR body, all comments and the one review thread; history of the sort flag; master and ADR 0003 | approve (Brian, pullrequestreview-6138144822); then one non-blocking comment, entry 1 (pullrequestreview-6138230424) |
-| 2026-12-11 | 33e3e174c3 | c7d9e58011 | whole diff against the approved one, line by line with renames mapped; comments and threads since 2026-12-01; `src/index.ts` on master | none; entry 9 raised and settled with Brian the same day, no comment |
+| 2026-12-11 | 33e3e174c3 | c7d9e58011 | whole diff against the approved one, line by line with renames mapped; comments and threads since 2026-12-01; `src/index.ts` on master | none; entry 9 raised and settled with Brian the same day, no comment; merged by Brian as f728269054 |
 
 ## Ledger
 
@@ -80,7 +80,8 @@ At 5b86e4350d: no. `package.json` exports only `./dist/index.js`, and `src/index
 
 ### 5. Small things, held for a quality pass
 
-Status: parked
+Status: parked, never posted
+Decided: Brian landed the PR on 2026-12-11 with these listed to him and none posted. On the last bullet he asked whether it was new to the PR: as an outcome, no. On master `CatalogPage.tsx` line 31 calls `useCatalogSearch({ searchString: searchQuery })` with no sort parameter, so every catalog-page request sends `false`, a whitespace-only search included; with the PR that input still sends `false`. What the PR's `!searchString` adds is that an empty search and a whitespace-only one now differ. Confirmed only by the URL route (`searchParams.get('search_query') || ''`); whether the search field can submit whitespace-only, and what the backend does with it, were not traced.
 Rests on: `src/data/course-list-search/api.ts`, `src/data/course-list-search/__tests__/courseListSearch.test.tsx`, `README.rst` at 5b86e4350d; re-read at c7d9e58011, where the `api.ts` lines are 8 and 72 in `src/data/catalog-search/api.ts` and all five still hold
 
 All from this change.
