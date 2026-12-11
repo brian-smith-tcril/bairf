@@ -1,0 +1,63 @@
+diff --git a/site.config.dev.tsx b/site.config.dev.tsx
+index 76e6f21..03d0874 100644
+--- a/site.config.dev.tsx
++++ b/site.config.dev.tsx
+@@ -11,6 +11,9 @@ const siteConfig: SiteConfig = {
+   lmsBaseUrl: 'http://local.openedx.io:8000',
+   loginUrl: 'http://local.openedx.io:8000/login',
+   logoutUrl: 'http://local.openedx.io:8000/logout',
++  // Local workaround for openedx/frontend-base#337: an empty commonAppConfig keeps
++  // getAppConfig off its undefined return. Not for commit.
++  commonAppConfig: {},
+ 
+   environment: EnvironmentTypes.DEVELOPMENT,
+   apps: [
+diff --git a/src/containers/CourseCard/components/CourseCardMenu/index.jsx b/src/containers/CourseCard/components/CourseCardMenu/index.jsx
+index b8a7f0b..4e1234d 100644
+--- a/src/containers/CourseCard/components/CourseCardMenu/index.jsx
++++ b/src/containers/CourseCard/components/CourseCardMenu/index.jsx
+@@ -43,7 +43,7 @@ export const CourseCardMenu = ({ cardId }) => {
+         <Dropdown.Toggle
+           id={`course-actions-dropdown-${cardId}`}
+           as={IconButton}
+-          className="d-flex align-items-center"
++          /* className="d-flex align-items-center" */
+           src={MoreVert}
+           iconAs={Icon}
+           variant="primary"
+diff --git a/src/containers/CourseCard/components/CourseHeaderActions.tsx b/src/containers/CourseCard/components/CourseHeaderActions.tsx
+index e808b10..369bbad 100644
+--- a/src/containers/CourseCard/components/CourseHeaderActions.tsx
++++ b/src/containers/CourseCard/components/CourseHeaderActions.tsx
+@@ -6,7 +6,7 @@ import messages from '../messages';
+ 
+ export const CourseHeaderActions = ({ cardId }: { cardId: string }) => (
+   <Stack direction="horizontal" gap={1}>
+-    <Badge className="p-1.5 text-dark-900 bg-light-500">
++    <Badge className="text-dark-900 bg-light-500">
+       <FormattedMessage {...messages.courseBadge} />
+     </Badge>
+     <CourseCardMenu cardId={cardId} />
+diff --git a/src/data/services/lms/api.ts b/src/data/services/lms/api.ts
+index 501f8ca..e4cf4fc 100644
+--- a/src/data/services/lms/api.ts
++++ b/src/data/services/lms/api.ts
+@@ -4,6 +4,7 @@ import urls from '@src/data/services/lms/urls';
+ import { stringifyUrl } from '@src/data/services/lms/utils';
+ import eventNames from '@src/tracking/constants';
+ import type { PathwaysInCategoryData } from '@src/hooks/usePathwayData';
++import { pathwaysByCategory } from '@src/data/services/lms/__mocks__/pathways';
+ 
+ const initializeList = async (user) => {
+   const { data } = await getAuthenticatedHttpClient().get(
+@@ -87,8 +88,9 @@ const sendConfirmEmail = async (sendEmailUrl: string) => {
+ // The pathways must arrive from the backend already grouped by category,
+ // and the backend needs to return the category label in the plural form,
+ // already internationalized. The response must be mapped here to the `PathwaysInCategoryData` shape.
++// DEV ONLY: returns the mock pathways
+ // eslint-disable-next-line @typescript-eslint/no-unused-vars
+-const getPathwaysByCategory = async (_user?: string): Promise<PathwaysInCategoryData[]> => [];
++const getPathwaysByCategory = async (_user?: string): Promise<PathwaysInCategoryData[]> => pathwaysByCategory;
+ 
+ export {
+   initializeList,
