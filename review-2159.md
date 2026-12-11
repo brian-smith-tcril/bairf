@@ -565,3 +565,21 @@ e7df5ac466, `refactor: append the course info strip to the shell's main header s
 - The floor: `master` at 33f4c773e1 still has both ranges at `^2.0.0-alpha.20`, so this PR is what raises Learning's floor to alpha.23, in a `refactor:` commit. It is needed: on alpha.22 or older the same `APPEND` renders the strip below the course tabs (entry 21).
 
 Not checked: anything rendered; `npm ci` and the suite locally; whether #2231 to #2268, which edit the same files, pick these commits up (their heads are unchanged).
+
+### 23. At 5f50fcf6ec the count's circle sits closer to the top of the "+N" trigger than to the bottom
+
+Status: open: seen by Brian on his dev server at 5f50fcf6ec (2026-12-11), "way closer to the top than bottom", "very noticable when hovering". Before it, from the author's screenshots: "looks better for sure, but it still feels a little off". Not raised on the PR
+Rests on: `src/generic/info-strip/InfoStrip.scss` and `MoreItemsPopover.tsx` at 5f50fcf6ec; @openedx/paragon 23.24.0 `dist/core.css` (`.btn` line 9919, `.btn .badge` line 9647, `.badge` line 9621, `.pgn__icon.pgn__icon__sm` line 13647, `.position-static` line 3665) and `dist/Button/index.js` in the code worktree's `node_modules`; Brian's look at http://apps.local.openedx.io:2000/learning/
+
+Why, read from the CSS (not measured in the browser, not confirmed in the inspector):
+
+- Paragon's `.btn` is `display: inline-flex; align-items: center`, so the `Badge` and the icon are flex items centred on the button's cross axis. Both are 20px tall: the PR's `.info-strip-trigger .badge` sets `height: 1.25rem`, and `Button` passes its `size="sm"` to the `iconAfter` `Icon`, which makes it `.pgn__icon__sm`, `--pgn-size-icon-sm`, 1.25rem. So the content box is 20px and the circle would sit level with it.
+- Paragon also has `.btn .badge { position: relative; top: -1px; }` (Bootstrap 4's rule for a badge beside button text). It moves the circle 1px up and nothing else: the triangle stays.
+- 5f50fcf6ec gives the trigger `padding: 0.125rem 0.5rem`, 2px above and below. With the 1px shift the circle is 1px from the top padding edge and 3px from the bottom one; counting the button's 1px border, 2px and 4px from the outer edge. The hover background is drawn to that edge, which is why hover shows it.
+- At e7df5ac466 the same shift was there, but the button's vertical padding was 0 and the hover rectangle was the full height of the row, so it did not read as a gap.
+
+Ways to remove the shift, the design unchanged:
+
+- `className="position-static"` on the `Badge` in `MoreItemsPopover.tsx`: Paragon's utility (`position: static !important`), under which `top` does nothing. No stylesheet line.
+- `top: 0` in the PR's existing `.info-strip-trigger .badge` rule: one more declaration in the custom stylesheet.
+- In Paragon: the `.btn .badge` shift predates `.btn` being a centred flex container there. A matter for Paragon or for openedx/paragon#4607, not for this PR.
