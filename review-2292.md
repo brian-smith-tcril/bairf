@@ -17,6 +17,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
 | 2026-12-10 | 817d7a41f1 | fcb6d0136e | | |
+| 2026-12-11 | 817d7a41f1 | 41a852fb51 | | |
 
 ## Ledger
 
