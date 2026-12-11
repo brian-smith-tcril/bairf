@@ -23,6 +23,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
 | 2026-12-01 | 586f5f6d7f | 5b86e4350d | whole diff, PR body, all comments and the one review thread; history of the sort flag; master and ADR 0003 | approve (Brian, pullrequestreview-6138144822); then one non-blocking comment, entry 1 (pullrequestreview-6138230424) |
+| 2026-12-11 | 33e3e174c3 | c7d9e58011 | | |
 
 ## Ledger
 
