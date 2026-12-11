@@ -10,6 +10,8 @@ No pass over the diff yet. On 2026-12-10 Brian posted an opening comment at head
 
 2026-12-11: the code worktree is synced to 41a852fb51 (it was clean at fcb6d0136e; `npm ci` has not been run there yet). Brian started with the second commit, 41a852fb51, and his first question is `unitId` in `useInitialSidebar.ts` (ledger 2). Read so far: that commit's source changes under `src/courseware/course/sidebar/` for where `unitId` goes; its tests and READMEs only for the lines that mention `unitId`; 0ff952cff7 not at all. Nothing run.
 
+2026-12-11 15:32 UTC: Brian posted his first inline comment, his own words, as a comment review with no body (https://github.com/openedx/frontend-app-learning/pull/2292#pullrequestreview-6301478489): on `useSidebarSync.ts` line 13, the `| null`s, asking for `Course.jsx` to stop defaulting `unitId` to `null` and for `unitId?: string` in the PR's types, with a follow-up issue for a sweep of `null` `defaultProps` ported literally (ledger 2, https://github.com/openedx/frontend-app-learning/pull/2292#discussion_r4889890303). Before it, at 10:56 UTC, arbrandes force-pushed a rebase onto `master` at 494c7a7819: d7479b41bf and 5c29cd7442, both `=` in `git range-diff 817d7a41f1..41a852fb51 494c7a7819..5c29cd7442`, with no comment beside it. GitHub after the comment: head 5c29cd7442, review decision review required, merge state blocked, review requested of diana-villalvazo-wgu and no longer of Brian, one thread, unresolved. The code worktree is still at 41a852fb51, clean; the new head is fetched, not synced. Waiting on arbrandes for the thread. Not read yet: the rest of the second commit beyond the `unitId` lines, its tests and READMEs, and the first commit.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
@@ -17,7 +19,8 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
 | 2026-12-10 | 817d7a41f1 | fcb6d0136e | effort opened; no files read | PR comment by Brian asking for the two-commit split (ledger 1) |
-| 2026-12-11 | 817d7a41f1 | 41a852fb51 | `bin/review sync` across the split (tree unchanged). In progress, Brian leading, second commit first: 41a852fb51's changes to `SidebarContext.tsx`, `auxiliarySidebarWidgets.ts`, `Sidebar.jsx`, `useSidebar.ts` and the three hooks, and `useInitialSidebar.ts`, `useUnitShiftBehavior.ts`, `useSidebarSync.ts` and `SidebarContext.tsx` whole at the head, for `unitId` (ledger 2); `Course.jsx`, `CoursewareContainer.tsx`, `CoursewarePage.tsx`, `routes.tsx` and `CoursewareRedirects.tsx` lines 1 to 90 for where the value comes from. Not run, suite not run | none yet |
+| 2026-12-11 | 817d7a41f1 | 41a852fb51 | `bin/review sync` across the split (tree unchanged). In progress, Brian leading, second commit first: 41a852fb51's changes to `SidebarContext.tsx`, `auxiliarySidebarWidgets.ts`, `Sidebar.jsx`, `useSidebar.ts` and the three hooks, and `useInitialSidebar.ts`, `useUnitShiftBehavior.ts`, `useSidebarSync.ts` and `SidebarContext.tsx` whole at the head, for `unitId` (ledger 2); `Course.jsx`, `CoursewareContainer.tsx`, `CoursewarePage.tsx`, `routes.tsx` and `CoursewareRedirects.tsx` lines 1 to 90 for where the value comes from. Not run, suite not run | comment review by Brian, https://github.com/openedx/frontend-app-learning/pull/2292#pullrequestreview-6301478489 (15:32 UTC): one inline comment (ledger 2); the pass goes on |
+| 2026-12-11 | 494c7a7819 | 5c29cd7442 | no sync (row added by hand; the code worktree stays at 41a852fb51), from a fetch of the PR head: `git range-diff` across the 10:56 UTC rebase, both commits `=`. Nothing new read | none |
 
 ## Ledger
 
@@ -38,7 +41,7 @@ Answered 2026-12-10 21:28 UTC by arbrandes, "@brian-smith-tcril, done!" (https:/
 
 ### 2. What is `unitId` doing in `useInitialSidebar`, and why `unitId: string | null` and not `unitId?: string`?
 
-Status: open: Brian's question of 2026-12-11, answered in chat with nothing found to raise; his call
+Status: posted https://github.com/openedx/frontend-app-learning/pull/2292#discussion_r4889890303 (Brian, 2026-12-11 15:32 UTC, his own words, on `useSidebarSync.ts` line 13 at 5c29cd7442)
 Rests on: src/courseware/course/sidebar/hooks/useInitialSidebar.ts, useUnitShiftBehavior.ts, useSidebarSync.ts, src/courseware/course/sidebar/SidebarContext.tsx, auxiliarySidebarWidgets.ts, useSidebar.ts, src/courseware/course/Course.jsx, src/courseware/CoursewareContainer.tsx, src/pages/CoursewarePage.tsx, src/routes.tsx at 41a852fb51; `git grep 'unitId: string | null' 817d7a4 -- src/slots`
 
 Two separate things happen to `unitId` in 41a852fb51.
@@ -70,4 +73,31 @@ Is the `null` doing anything, or is it only inherited (Brian, 2026-12-11: "the w
 - What is this PR's: it spells `null` into `SidebarAvailabilityContext`, the type a widget author's `isAvailable` is written against, with a README line telling authors to cope with `null`.
 - Where that decision 11 landed: openedx/frontend-app-learning#2234 (Brian's, `refactor: port the dates tab to frontend-base`, merged into the `frontend-base` branch 2026-11-10 as 07e7175b8e, closing #2189), commit 471eba6df8, in `frontend-base/src/generic/user-messages/`. Against the legacy files at ea02141^: `Alert.jsx` drops `onDismiss: null` and `children: undefined` and keeps `dismissible = false` and `stacked = false`; `AlertList.jsx` drops `topic: null` and `className: null` and keeps `customAlerts = {}` and `customProps = {}`; `UserMessagesProvider.jsx` drops `children: null`. The later uses the effort's decision docs name (`AssignmentTypeCell`'s `footnoteMarker`, #2190; four components, #2247; `EffortEstimate`, #2251) were read in the docs only, not in code.
 - Checked on Brian's question whether the `null` is sure to come from the `defaultProps` default (2026-12-11), by enumeration at 41a852fb51, nothing run: `SidebarProvider` is rendered in one non-test place, `Course.jsx` line 59; the `Course` component is imported in one non-test place, `CoursewareContainer.tsx` line 18, which passes `unitId={routeUnitId}`, a `string | undefined` from `useParams()`, through `CourseWrapper`'s prop spread (`Course.jsx` line 129). So the default at `Course.jsx` line 21 is the only non-test source of a `null` there. `git log -S'unitId: null' -- src/courseware/course/Course.jsx` has the `defaultProps` entry present from 2020 (501500f, 46cd511, 9cbb765) until ea02141 replaced `Course.defaultProps = { courseId: null, sequenceId: null, unitId: null }` with the default parameters. Not established: which PR on the `frontend-base` branch made that replacement (the branch is gone from GitHub), and why this PR's author widened the types now: the PR body does not mention `unitId` or `null`, and the code comments name the situation ("No unit on a sequence URL that names none"), not where the value comes from.
+
+Brian's comment, verbatim (a `suggestion` block on the one line, `unitId: string | null;` in `useSidebarSync.ts`):
+
+> The `| null`s in here are sticking out to me.
+>
+> It looks like that's because of
+> https://github.com/openedx/frontend-app-learning/blob/494c7a781923e4a21600bf2d56b87e877e4c1039/src/courseware/course/Course.jsx#L21
+>
+> which is a literal port of
+>
+> https://github.com/openedx/frontend-app-learning/blob/6a98e18b8a0eb9c85077fdc8d5e89a2ce53be716/src/courseware/course/Course.jsx#L134-L135
+>
+> When converting `defaultProps` to default parameters during the RQ conversion and the parts of the frontend-base conversion I worked on I avoided using `null` as much as possible so our types could use `?` instead of `| null` (which feels awkward to me). I found very few places where `undefined` vs `null` issues prevented that.
+>
+> For this PR specifically it'd be great to update `Course.jsx` to not default the `unitId` param to `null` (and instead just not set a default), then we could use
+>
+> ```suggestion
+>   unitId?: string;
+> ```
+>
+> here and throughout the other types in this PR.
+>
+> I also think it's worth making a follow-up issue to do a "did we port a `null` `defaultProp` literally?" sweep.
+
+The links, checked after posting: the first is `unitId = null,` (line 21 at 494c7a7819). The second's range, lines 134 to 135 at 6a98e18b8a, is `Course.defaultProps = {` and `courseId: null,`; `unitId: null,` is line 137 there.
+
+For the pass over the author's answer, from the bullets above: the two refs that start at `null` and are compared with `unitId` (`SidebarContext.tsx` lines 78 and 80, `useUnitShiftBehavior.ts` line 48, `useSidebarSync.ts` line 51); what `Course.jsx` lines 78 and 79 hand to the two slots it renders itself, whose props are `unitId: string | null`; the `= null` defaults in `Sequence.jsx` line 50 and `SequenceContent.jsx` line 16, which the comment does not name; the README's "`unitId` is `null`" line and `SidebarAvailabilityContext`'s comment; the commit's BREAKING CHANGE line. The follow-up issue for the sweep is not filed.
 
