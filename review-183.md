@@ -6,15 +6,22 @@ The record of this review. The state is rewritten, never appended; the passes ta
 
 ## State
 
-Brian approved at head 5b86e4350d on 2026-12-01: https://github.com/openedx/frontend-app-catalog/pull/183#pullrequestreview-6138144822. The review has a body and no inline comments. Body: "At first it wasn't clear why the refactor moving everything to `api.ts` was happening, but considering [ADR 0003 lines 68-69 at f96913a] it feels like that'll make for a cleaner move to the new API! LGTM!" With rpenido's approval of 2026-11-05 the PR's review decision is APPROVED.
+Not landed. Head is c7d9e58011, one commit on master 33e3e174c3: the author squashed the two earlier commits, applied the entry 1 fix, and rebased over the renames of openedx/frontend-app-catalog#174 to #177 on 2026-12-11 ("rebased! It was a bit fiddly due to a lot of renaming happening, but I think I caught everything. I did a spot check on my devstack to confirm it's still working.", https://github.com/openedx/frontend-app-catalog/pull/183#issuecomment-7611719941). GitHub reports MERGEABLE and CLEAN, and every check passes at c7d9e58 (test, commitlint, version-check, codecov/patch, codecov/project, openedx/cla).
 
-Not landed. GitHub reports the PR as CONFLICTING against master (f96913a): openedx/frontend-app-catalog#174 renamed `src/data/course-list-search` to `src/data/catalog-search`, and #175 and #185 changed that directory since the PR's base, so the author has to rebase before it can merge. A rebase moves the head past the approved SHA; `bin/review sync` then, and the pass is the range-diff.
+Brian approved at head 5b86e4350d on 2026-12-01 (https://github.com/openedx/frontend-app-catalog/pull/183#pullrequestreview-6138144822), rpenido on 2026-11-05. Both approvals sit on 5b86e43; the review decision still reads APPROVED at c7d9e58. Brian on 2026-12-11, before the rebase: "It looks like this has conflicts again and needs another quick rebase. Once that's done I'll be happy to land it!" (https://github.com/openedx/frontend-app-catalog/pull/183#issuecomment-7611288820).
 
-What the PR does: `fetchCourseListSearch` (`src/data/course-list-search/api.ts`) reads `getAppConfig(appId).ENABLE_COURSE_SORTING_BY_START_DATE` itself and sends `enable_course_sorting_by_start_date=true` only when the config is `true` and `searchString` is empty. The `enableCourseSortingByStartDate` parameter is removed from `useCourseListSearch`, `CourseListSearchParams` and `CoursesList.tsx`. On master the catalog page always sent `false`; the home page sent the config value.
+What the PR does: `fetchCatalogSearch` (`src/data/catalog-search/api.ts`) reads `getAppConfig(appId).ENABLE_COURSE_SORTING_BY_START_DATE` itself and sends `enable_course_sorting_by_start_date=true` only when the config is `true` and `searchString` is empty. The `enableCourseSortingByStartDate` parameter is removed from `useCatalogSearch`, `CatalogSearchParams` and `CatalogList.tsx`. On master the catalog page always sends `false`; the home page sends the config value.
 
-After the approval, entry 1 (the hook tests pass only because of describe order) went up as a non-blocking inline comment with a suggestion block, disclosed as written by Claude Code, in a comment review submitted on Brian's word on 2026-12-01: https://github.com/openedx/frontend-app-catalog/pull/183#discussion_r4759533269. Entry 5 (small things) stays parked. Entries 2, 7 and 8 are settled by the approval.
+Since the approved head, compared by the `+`/`-` lines of both diffs with the old names mapped to the new ones (`git range-diff` pairs nothing across the squash and the renames): same five files under their new paths, same changes, with two differences. The test file's `beforeEach` that sets the `getAppConfig` return value moved from `describe('fetchCatalogSearch')` to the top-level describe (entry 1, addressed). The `api.ts` import line now also carries `getAuthenticatedHttpClient`, which master added. No `enableCourseSortingByStartDate` is left anywhere under `src`.
 
-Run locally at 5b86e4350d: `npm run lint` passes; `npm run test -- src/data/course-list-search` passes (43 tests). Not run by this review: the app in a browser against a platform with mixed start dates.
+Open for Brian:
+
+- Entry 9: `CatalogSearchParams`, which loses the `enableCourseSortingByStartDate` field here, has been an exported type of the package since #174. Entry 4 predates that and is stale.
+- The author's second reply on the entry 1 thread is unanswered: "I wonder if it would be worth changing the tests to use `--randomize` by default, to catch these issues. I see a couple of other tests (unrelated to this PR) failing sometimes with randomize on." (https://github.com/openedx/frontend-app-catalog/pull/183#discussion_r4883690283). The thread is resolved.
+
+Entry 5 (small things) stays parked; all of it is still in the diff. Entries 2, 7 and 8 are settled by the approval.
+
+Run locally at c7d9e58011: `npm run test -- src/data/catalog-search/__tests__/catalogSearch.test.tsx --coverage=false -t "useCatalogSearch"` gives 10 passed, 29 skipped; `npm run test -- src/data/catalog-search src/home src/catalog --coverage=false` gives 13 suites, 186 tests passed; `npm run lint` exits 0 with one warning, in `src/slots/CourseCatalogDataTableSlots/__tests__/slotContracts.test.tsx`, a file the PR does not touch. Not run by this review: the app in a browser against a platform with mixed start dates.
 
 ## Passes
 
@@ -23,7 +30,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
 | 2026-12-01 | 586f5f6d7f | 5b86e4350d | whole diff, PR body, all comments and the one review thread; history of the sort flag; master and ADR 0003 | approve (Brian, pullrequestreview-6138144822); then one non-blocking comment, entry 1 (pullrequestreview-6138230424) |
-| 2026-12-11 | 33e3e174c3 | c7d9e58011 | | |
+| 2026-12-11 | 33e3e174c3 | c7d9e58011 | whole diff against the approved one, line by line with renames mapped; comments and threads since 2026-12-01; `src/index.ts` on master | none yet; entry 9 open |
 
 ## Ledger
 
@@ -33,9 +40,10 @@ One entry per question, newest last: `### N. <question>`, a `Status:` line, a `R
 
 Status: posted https://github.com/openedx/frontend-app-catalog/pull/183#discussion_r4759533269
 Brian's approval of 2026-12-01 went up without it; he then asked for it as a comment that says it is by Claude, with a proposed fix. Draft: `review-183-comments.md` comment 1. The fix (return value set in a `beforeEach` at the top-level describe) was applied in the code worktree and reverted: the hook describe alone gives 10 passed, the whole file 33 passed, lint passes.
-Rests on: `src/data/course-list-search/__tests__/courseListSearch.test.tsx`, `src/data/course-list-search/api.ts` at 5b86e4350d
+Rests on: `src/data/course-list-search/__tests__/courseListSearch.test.tsx`, `src/data/course-list-search/api.ts` at 5b86e4350d; `src/data/catalog-search/__tests__/catalogSearch.test.tsx` at c7d9e58011
+Addressed at c7d9e58011 (author, 2026-12-11: "addressed :)", and on the PR "I've also addressed the test mock issue"). The whole `beforeEach`, `jest.clearAllMocks()` and the `mockReturnValue`, now sits at the top-level describe (lines 25 to 29); the suggestion had left `clearAllMocks` in the inner describe. Observed at c7d9e58011: the hook describe alone gives 10 passed, 29 skipped. The thread is resolved.
 
-No, and the PR introduced it. The file now mocks `getAppConfig` as a bare `jest.fn()` for the whole module (new line 15), and `mockedGetAppConfig.mockReturnValue({ ENABLE_COURSE_SORTING_BY_START_DATE: true })` is set only in the `beforeEach` of `describe('fetchCourseListSearch')` (new lines 26-30). `describe('useCourseListSearch')` has its own `beforeEach` that calls `jest.clearAllMocks()`, which keeps mock implementations, so its tests pass only because the first describe ran before them and left the return value behind.
+At 5b86e4350d: no, and the PR introduced it. The file now mocks `getAppConfig` as a bare `jest.fn()` for the whole module (new line 15), and `mockedGetAppConfig.mockReturnValue({ ENABLE_COURSE_SORTING_BY_START_DATE: true })` is set only in the `beforeEach` of `describe('fetchCourseListSearch')` (new lines 26-30). `describe('useCourseListSearch')` has its own `beforeEach` that calls `jest.clearAllMocks()`, which keeps mock implementations, so its tests pass only because the first describe ran before them and left the return value behind.
 
 Observed: `npm run test -- src/data/course-list-search/__tests__/courseListSearch.test.tsx --coverage=false -t "useCourseListSearch"` gives 8 failed, 2 passed, 23 skipped. The failing tests receive `TypeError: Cannot read properties of undefined (reading 'ENABLE_COURSE_SORTING_BY_START_DATE')` from `fetchCourseListSearch`. The same file run whole passes.
 
@@ -59,21 +67,22 @@ Not checked: the sort direction of that `SortField` against legacy `sort_by_star
 ### 3. Is rpenido's frozen-value finding fixed at head?
 
 Status: resolved, no comment
-Rests on: `src/data/course-list-search/api.ts`, `src/data/course-list-search/hooks.ts` at 5b86e4350d
+Rests on: `src/data/course-list-search/api.ts`, `src/data/course-list-search/hooks.ts` at 5b86e4350d; the changed lines of `src/data/catalog-search/api.ts` and `hooks.ts` at c7d9e58011 are the same apart from the import line
 
 Yes. The decision is made per request inside `fetchCourseListSearch` from `params.searchString`, and `params` is in the `useQuery` key, so a changed search string refetches with a fresh value. Nothing about sorting is held in `useState` any more. The new `it.each` covers the four config and query combinations at the api layer. Thread: https://github.com/openedx/frontend-app-catalog/pull/183#discussion_r4469544984 (anchored on `CatalogPage.tsx`, which is no longer in the diff).
 
 ### 4. Does removing `enableCourseSortingByStartDate` break a consumer?
 
-Status: resolved, no comment
+Status: stale (2026-12-11), replaced by entry 9
 Rests on: `src/index.ts`, `package.json`, `src/data/course-list-search/types.ts`, `src/home/components/courses-list/CoursesList.tsx` at 5b86e4350d
+The `src/index.ts` read here was the PR branch's, which predated openedx/frontend-app-catalog#174. Master's had already gained the type exports when this was written.
 
-No. `package.json` exports only `./dist/index.js`, and `src/index.ts` exports `catalogApp`, `catalogRoutes` and slot prop types; neither `useCourseListSearch` nor `CourseListSearchParams` is among them. The two call sites of the hook are `CatalogPage.tsx` and `CoursesList.tsx`, and no slot passes the parameter. `CoursesList.tsx` still uses `getAppConfig` and `appId` (line 75, `NON_BROWSABLE_COURSES`), so its imports are not left unused; lint passes.
+At 5b86e4350d: no. `package.json` exports only `./dist/index.js`, and `src/index.ts` exports `catalogApp`, `catalogRoutes` and slot prop types; neither `useCourseListSearch` nor `CourseListSearchParams` is among them. The two call sites of the hook are `CatalogPage.tsx` and `CoursesList.tsx`, and no slot passes the parameter. `CoursesList.tsx` still uses `getAppConfig` and `appId` (line 75, `NON_BROWSABLE_COURSES`), so its imports are not left unused; lint passes.
 
 ### 5. Small things, held for a quality pass
 
 Status: parked
-Rests on: `src/data/course-list-search/api.ts`, `src/data/course-list-search/__tests__/courseListSearch.test.tsx`, `README.rst` at 5b86e4350d
+Rests on: `src/data/course-list-search/api.ts`, `src/data/course-list-search/__tests__/courseListSearch.test.tsx`, `README.rst` at 5b86e4350d; re-read at c7d9e58011, where the `api.ts` lines are 8 and 72 in `src/data/catalog-search/api.ts` and all five still hold
 
 All from this change.
 
@@ -129,3 +138,19 @@ Two things are separate here (corrected 2026-12-01 after Brian pointed out the f
 - Reading the config in `api.ts` and removing the `enableCourseSortingByStartDate` parameter is the second option, a refactor rpenido preferred. The comment gives no reason for the preference. The first option, with `CatalogPage.tsx` passing the raw config, would also have fixed the bug, in about one line each in `CatalogPage.tsx` and `api.ts`; what landed touches five files.
 
 The thread does not mention ADR 0003 or the new endpoint. The ADR text "the endpoint tolerates and ignores it, and the frontend removes it" was already in rpenido's open #174 at c6f24b27f3 (2026-10-27), a week before the thread (2026-11-04), so rpenido knew the flag was planned to go. Brian's reading is that the refactor is early cleanup for that; it fits the timeline and is not written anywhere.
+
+### 9. Does removing `enableCourseSortingByStartDate` change an exported type?
+
+Status: open
+Rests on: `src/index.ts`, `src/data/catalog-search/types.ts`, `src/data/catalog-search/api.ts`, `src/data/catalog-search/hooks.ts` at c7d9e58011; `git tag --contains 56bc146` and `git tag --contains 5e4948f` in the code worktree; `npm view @openedx/frontend-app-catalog dist-tags versions`, read 2026-12-11
+
+Yes. Facts, no verdict:
+
+- `src/index.ts` lines 40 to 46 export the types `CatalogSearchParams` and `CourseListSearchParams` (the latter `@deprecated`, an alias of the former, `types.ts` line 106). The PR removes the optional field `enableCourseSortingByStartDate?: boolean` from `CatalogSearchParams` (`types.ts`, old line 35).
+- Not new in this PR: the field is on master. The export came with openedx/frontend-app-catalog#174 (56bc146, 2026-11-16), which is after rpenido's approval of this PR and before Brian's.
+- Released in: v1.0.0-alpha.5 through v1.0.0-alpha.9, all on npm; `latest` points at 1.0.0-alpha.9. No stable 1.x exists, and no `release/*` tag contains the frontend-base conversion (5e4948f), so every release that has the export is an alpha.
+- Not changed before in those alphas: `CatalogSearchParams` has had the same five fields since the export was added.
+- What a consumer can do with it: import the type. Nothing the package exports takes or returns it; its only uses are `fetchCatalogSearch` (`api.ts` line 61) and `useCatalogSearch` (`hooks.ts` lines 19, 20 and 42), and neither is exported. No slot prop type refers to it. A consumer's object literal typed `CatalogSearchParams` that sets `enableCourseSortingByStartDate` would stop compiling.
+- The commit subject is `fix:`, and neither the commit body nor the PR description mentions the type.
+- ADR 0003 on master (lines 68 to 69) already says the frontend removes the flag at cutover (entry 7).
+
