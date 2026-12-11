@@ -12,6 +12,8 @@ No pass over the diff yet. On 2026-12-10 Brian posted an opening comment at head
 
 2026-12-11 15:32 UTC: Brian posted his first inline comment, his own words, as a comment review with no body (https://github.com/openedx/frontend-app-learning/pull/2292#pullrequestreview-6301478489): on `useSidebarSync.ts` line 13, the `| null`s, asking for `Course.jsx` to stop defaulting `unitId` to `null` and for `unitId?: string` in the PR's types, with a follow-up issue for a sweep of `null` `defaultProps` ported literally (ledger 2, https://github.com/openedx/frontend-app-learning/pull/2292#discussion_r4889890303). Before it, at 10:56 UTC, arbrandes force-pushed a rebase onto `master` at 494c7a7819: d7479b41bf and 5c29cd7442, both `=` in `git range-diff 817d7a41f1..41a852fb51 494c7a7819..5c29cd7442`, with no comment beside it. GitHub after the comment: head 5c29cd7442, review decision review required, merge state blocked, review requested of diana-villalvazo-wgu and no longer of Brian, one thread, unresolved. The code worktree is still at 41a852fb51, clean; the new head is fetched, not synced. Waiting on arbrandes for the thread. Not read yet: the rest of the second commit beyond the `unitId` lines, its tests and READMEs, and the first commit.
 
+2026-12-11 16:22 UTC, from GitHub and a fetch of the PR head (no sync, nothing run; the code worktree is still at 41a852fb51, clean; Brian has not read the commit): arbrandes answered the thread at 16:19 UTC (https://github.com/openedx/frontend-app-learning/pull/2292#discussion_r4890512337) with 750397b27f, `refactor: make the sidebar's unitId optional instead of nullable`, a third commit on top of 5c29cd7442 with no rebase (ten files, +28/-28), and opened openedx/frontend-app-learning#2296 for the sweep. Claude's read of it is entry 3: the types, the `Course.jsx` default, the README and the type comment are as the comment asked; one line is more than a rename, `useUnitShiftBehavior.ts` line 48, which now also runs the unit-shift branch on the first effect of a URL with no unit. GitHub: head 750397b27f, all six checks pass, mergeable, merge state blocked, review decision review required, review requested of diana-villalvazo-wgu, one thread, unresolved, arbrandes's reply the last word. Waiting on Brian: his read of 750397b27f and what he makes of line 48 (entry 3). Still not read: the rest of 5c29cd7442 beyond the `unitId` lines, its tests and READMEs, and d7479b41bf.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
@@ -21,6 +23,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 | 2026-12-10 | 817d7a41f1 | fcb6d0136e | effort opened; no files read | PR comment by Brian asking for the two-commit split (ledger 1) |
 | 2026-12-11 | 817d7a41f1 | 41a852fb51 | `bin/review sync` across the split (tree unchanged). In progress, Brian leading, second commit first: 41a852fb51's changes to `SidebarContext.tsx`, `auxiliarySidebarWidgets.ts`, `Sidebar.jsx`, `useSidebar.ts` and the three hooks, and `useInitialSidebar.ts`, `useUnitShiftBehavior.ts`, `useSidebarSync.ts` and `SidebarContext.tsx` whole at the head, for `unitId` (ledger 2); `Course.jsx`, `CoursewareContainer.tsx`, `CoursewarePage.tsx`, `routes.tsx` and `CoursewareRedirects.tsx` lines 1 to 90 for where the value comes from. Not run, suite not run | comment review by Brian, https://github.com/openedx/frontend-app-learning/pull/2292#pullrequestreview-6301478489 (15:32 UTC): one inline comment (ledger 2); the pass goes on |
 | 2026-12-11 | 494c7a7819 | 5c29cd7442 | no sync (row added by hand; the code worktree stays at 41a852fb51), from a fetch of the PR head: `git range-diff` across the 10:56 UTC rebase, both commits `=`. Nothing new read | none |
+| 2026-12-11 | 494c7a7819 | 750397b27f | no sync (row added by hand; the code worktree stays at 41a852fb51), from a fetch of the PR head: `git range-diff` (d7479b41bf and 5c29cd7442 `=`, 750397b27f new); `git show 750397b27f` whole (ten files) against entry 2's list for the author's answer; `useUnitShiftBehavior.ts` whole, `useSidebarSync.ts` lines 19 to 80, `SidebarContext.tsx` lines 60 to 150 and `Course.jsx` lines 14 to 85 at the head; `git grep` at the head for `isInitialLoadRef`, `unitId = null`, the `unitId` prop types of the four slots `Course.jsx` renders, and test renders of `SidebarProvider`; `routes.tsx` lines 93 to 130 and `CoursewarePage.tsx` lines 37 to 46; arbrandes's reply, openedx/frontend-app-learning#2296, CI checks. Not run, suite not run | none yet: entry 3 open, Claude's read; Brian has not read the commit |
 
 ## Ledger
 
@@ -101,3 +104,47 @@ The links, checked after posting: the first is `unitId = null,` (line 21 at 494c
 
 For the pass over the author's answer, from the bullets above: the two refs that start at `null` and are compared with `unitId` (`SidebarContext.tsx` lines 78 and 80, `useUnitShiftBehavior.ts` line 48, `useSidebarSync.ts` line 51); what `Course.jsx` lines 78 and 79 hand to the two slots it renders itself, whose props are `unitId: string | null`; the `= null` defaults in `Sequence.jsx` line 50 and `SequenceContent.jsx` line 16, which the comment does not name; the README's "`unitId` is `null`" line and `SidebarAvailabilityContext`'s comment; the commit's BREAKING CHANGE line. The follow-up issue for the sweep is not filed.
 
+
+Answered 2026-12-11 16:19 UTC by arbrandes (https://github.com/openedx/frontend-app-learning/pull/2292#discussion_r4890512337) with 750397b27f and openedx/frontend-app-learning#2296; entry 3 reads the commit.
+
+### 3. Does 750397b27f do what the `unitId` thread asked, and what does it leave?
+
+Status: open: Claude's read (2026-12-11), nothing run; Brian has not read the commit. Nothing drafted.
+Rests on: `git show 750397b27f` whole; src/courseware/course/sidebar/hooks/useUnitShiftBehavior.ts whole, useSidebarSync.ts lines 19 to 80, src/courseware/course/sidebar/SidebarContext.tsx lines 60 to 150, src/courseware/course/Course.jsx lines 14 to 85, src/routes.tsx lines 93 to 130, src/pages/CoursewarePage.tsx lines 37 to 46, and the `unitId` prop lines of src/slots/CourseBreadcrumbsSlot, LearnerToolsSlot, CourseOutlineMobileSidebarTriggerSlot and AuxiliarySidebarTriggerSlot, all at 750397b27f.
+
+arbrandes's reply, verbatim:
+
+> Good catch, done in [750397b](https://github.com/openedx/frontend-app-learning/pull/2292/commits/750397b27f83a18e6fd997b3924f5881858be7a3). `Course` no longer defaults `unitId` to `null`, and it's `unitId?: string` throughout the sidebar now.
+>
+> One knock-on change: two refs in `SidebarProvider` used `null` to mean "no unit seen yet", so they now use `undefined` too. Because of that, `useUnitShiftBehavior` uses `isInitialLoadRef` to detect the first render, since `undefined` can't be told apart from a missing unit anymore.
+>
+> I opened #2296 for the wider sweep.
+
+The commit is a third one on top of 5c29cd7442 (no rebase; d7479b41bf and 5c29cd7442 are `=` in `git range-diff`), ten files, +28/-28, co-authored by Claude.
+
+As asked:
+
+- `Course.jsx` line 21 is `unitId,` with no default.
+- The six sidebar types are `unitId?: string`: `Props` in `SidebarContext.tsx`, `SidebarAvailabilityContext`, `SidebarContextValue`, and the `Params` of `useInitialSidebar`, `useSidebarSync` and `useUnitShiftBehavior`.
+- The README line reads "`unitId` is `undefined`" and `SidebarAvailabilityContext`'s comment "`unitId` is absent on a sequence URL that names no unit".
+- The follow-up issue exists: openedx/frontend-app-learning#2296, "Stop defaulting props to `null` where it was ported from `defaultProps`" (arbrandes, 2026-12-11 16:17 UTC, open, no labels, no assignee). It names `Sequence.jsx`, `SequenceContent.jsx`, `Unit/index.tsx`, `TabPage.tsx`, `LoadedTabPage.tsx`, the `upgrade-button` components and `SocialIcons.jsx`, and the `unitId: string | null` slot props under `src/slots/` with their READMEs.
+
+The knock-on change:
+
+- The two refs start `undefined`: `previousUnitIdRef = useRef<string>()` and `courseOutlineSetByUnitRef = useRef<string>()` (`SidebarContext.tsx` lines 78 and 80), typed `MutableRefObject<string | undefined>` in the two hooks; the five writes of `null` to `courseOutlineSetByUnitRef` in `useUnitShiftBehavior.ts` write `undefined`. The comment "Start null so first render triggers unit shift logic" is gone from line 78.
+- `useUnitShiftBehavior.ts` line 48 goes from `if (previousUnitIdRef.current !== unitId) {` to `if (isInitialLoadRef.current || previousUnitIdRef.current !== unitId) {`. This is the one line that is not a `null` to `undefined` swap.
+
+What line 48 changes. With the ref and the missing unit both `undefined`, `previousUnitIdRef.current !== unitId` gives the same answer for every pair of values as it did with both `null`: the swap maps `null` to `undefined` on both sides. So the comparison alone would have kept the behavior of 5c29cd7442 and of `master`, where a URL with no unit gives `null !== null`, the branch does not run, and "that logic waits for the unit" (entry 2). The added `isInitialLoadRef.current ||` makes the branch run on the first effect whatever `unitId` is. On a URL with a unit nothing differs: the branch ran on the first effect before, and `isInitialLoadRef` is `false` from then on (line 55 is its only write, lines 48, 53 and 54 its only reads). On a URL with no unit, read from the code:
+
+- The first effect runs the branch with `unitId` `undefined`: `hasUserToggledRef` is reset, `isInitialLoadRef` becomes `false` (line 55), and on a wide viewport with the sidebar not closed by the user the three cases run, which can call `setCurrentSidebar` and `setSidebarId` before any unit is known (lines 88 and 89, 105 and 106, 112 and 113).
+- When the unit arrives, `undefined !== unitId` runs the branch again, now with `wasInitialLoad` `false`. Lines 73, 91 and 114 then write the unit into `courseOutlineSetByUnitRef` where an initial load writes `undefined`, and `useSidebarSync.ts` lines 49 to 52 skip its sync while the course outline is current and `courseOutlineSetByUnitRef.current === unitId`. That is the sync its own comment keeps for the first load: "On initial load, allow data to trigger switching from COURSE_OUTLINE to RIGHT panels". Before this commit the unit's arrival was the initial load.
+
+arbrandes's stated reason is that "`undefined` can't be told apart from a missing unit anymore". On this read `null` could not be told apart from a missing unit before either: the ref started `null` and a missing unit was `null` (entry 2's enumeration, `Course.jsx` line 21 as the only non-test source).
+
+Not established: whether a learner gets there. It needs `Course` mounted while the URL has no unit and still mounted when the redirect adds one. `CoursewareContent` renders `<CoursewareRedirects />` beside `<TabPage>`, whose children render once the course metadata resolves, and the redirect rules wait on other queries (entry 2); `routes.tsx` has three route objects (index, `:sequenceId`, `:sequenceId/:unitId`) with the same lazy `CoursewarePage`. Whether the component stays mounted across those routes was not traced further and nothing was run. No test covers it: 750397b27f's test changes are seven swapped lines in `useUnitShiftBehavior.test.js` and `useSidebarSync.test.js`, and no test of the hook has `isInitialLoadRef` `true` with a missing unit. The commit's type is `refactor:`.
+
+What it leaves, from entry 2's list:
+
+- `Course.jsx` now hands `undefined` on a URL with no unit to the four slots it renders itself (lines 66, 74, 78, 79). `CourseBreadcrumbsSlot` declares `unitId?: string | null`; `LearnerToolsSlot`, `CourseOutlineMobileSidebarTriggerSlot` and `AuxiliarySidebarTriggerSlot` declare `unitId: string | null`, in the type and in the README, and `Course.jsx` is not type-checked against them. This follows from what Brian's comment asked of `Course.jsx`. #2296's body calls the slot prop change breaking ("a widget that checks `unitId === null` would stop matching") and lists it as left; for these three slots the value changes in this commit and the declared type does not. `Sequence.jsx` line 50 and `SequenceContent.jsx` line 16 still default `unitId = null`, so what is rendered under `Sequence` still gets `null`; which of the other six slots of entry 2's list sit under it was not traced.
+- 5c29cd7442 is unchanged, so its message still says "BREAKING CHANGE: `isAvailable` may receive a `null` `unitId`", which the head no longer does.
+- `LockPaywall.test.jsx` line 22 still renders `<SidebarProvider unitId={null}>` (a `.jsx` test, not type-checked).
