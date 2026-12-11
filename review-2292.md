@@ -8,7 +8,7 @@ The record of this review. The state is rewritten, never appended; the passes ta
 
 No pass over the diff yet. On 2026-12-10 Brian posted an opening comment at head fcb6d0136e (ledger 1): in favour of the change at a high level, and asking for the PR to be split into two commits. arbrandes force-pushed the split at 21:28 UTC and answered "@brian-smith-tcril, done!" (https://github.com/openedx/frontend-app-learning/pull/2292#issuecomment-7601047090): 0ff952cff7, `feat!: remove the discussions sidebar widget` (41 files, +61/-1100), then 41a852fb51, `feat!: let sidebar widgets check their own availability` (13 files, +470/-58), on the same base 817d7a41f1. The new head's tree is the old head's tree (9cda951611 for both fcb6d0136e and 41a852fb51), so the split changed no content. Read from GitHub at 22:03 UTC: all six checks pass, review decision review required, merge state blocked, reviews requested of Brian and diana-villalvazo-wgu, no review or thread from anyone. He picks the review back up on 2026-12-11.
 
-The split rewrote the branch, so the next session starts with `bin/review sync frontend-app-learning-2292` before any reading (the code worktree is at fcb6d0136e). `npm ci` has not been run in the code worktree.
+2026-12-11: the code worktree is synced to 41a852fb51 (it was clean at fcb6d0136e; `npm ci` has not been run there yet). Brian started with the second commit, 41a852fb51, and his first question is `unitId` in `useInitialSidebar.ts` (ledger 2). Read so far: that commit's source changes under `src/courseware/course/sidebar/` for where `unitId` goes; its tests and READMEs only for the lines that mention `unitId`; 0ff952cff7 not at all. Nothing run.
 
 ## Passes
 
@@ -16,8 +16,8 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
-| 2026-12-10 | 817d7a41f1 | fcb6d0136e | | |
-| 2026-12-11 | 817d7a41f1 | 41a852fb51 | | |
+| 2026-12-10 | 817d7a41f1 | fcb6d0136e | effort opened; no files read | PR comment by Brian asking for the two-commit split (ledger 1) |
+| 2026-12-11 | 817d7a41f1 | 41a852fb51 | `bin/review sync` across the split (tree unchanged). In progress, Brian leading, second commit first: 41a852fb51's changes to `SidebarContext.tsx`, `auxiliarySidebarWidgets.ts`, `Sidebar.jsx`, `useSidebar.ts` and the three hooks, and `useInitialSidebar.ts`, `useUnitShiftBehavior.ts`, `useSidebarSync.ts` and `SidebarContext.tsx` whole at the head, for `unitId` (ledger 2); `Course.jsx`, `CoursewareContainer.tsx`, `CoursewarePage.tsx`, `routes.tsx` and `CoursewareRedirects.tsx` lines 1 to 90 for where the value comes from. Not run, suite not run | none yet |
 
 ## Ledger
 
@@ -35,3 +35,24 @@ Brian's comment, posted 2026-12-10 as a conversation comment (not a review threa
 > One small thing that would be nice for reviewing/future bisecting: could you split this into 2 commits so the discussions sidebar removal part is separate from the availability check stuff?
 
 Answered 2026-12-10 21:28 UTC by arbrandes, "@brian-smith-tcril, done!" (https://github.com/openedx/frontend-app-learning/pull/2292#issuecomment-7601047090), with a force-push to 41a852fb51: 0ff952cff7 is the discussions sidebar removal and 41a852fb51 the availability check, and the head's tree is unchanged from fcb6d0136e's (9cda951611). Neither commit read.
+
+### 2. What is `unitId` doing in `useInitialSidebar`, and why `unitId: string | null` and not `unitId?: string`?
+
+Status: open: Brian's question of 2026-12-11, answered in chat with nothing found to raise; his call
+Rests on: src/courseware/course/sidebar/hooks/useInitialSidebar.ts, useUnitShiftBehavior.ts, useSidebarSync.ts, src/courseware/course/sidebar/SidebarContext.tsx, auxiliarySidebarWidgets.ts, useSidebar.ts, src/courseware/course/Course.jsx, src/courseware/CoursewareContainer.tsx, src/pages/CoursewarePage.tsx, src/routes.tsx at 41a852fb51; `git grep 'unitId: string | null' 817d7a4 -- src/slots`
+
+Two separate things happen to `unitId` in 41a852fb51.
+
+The type. Six declarations go from `unitId: string` to `unitId: string | null`: `Props` in `SidebarContext.tsx`, `SidebarAvailabilityContext`, `SidebarContextValue`, and the `Params` of `useSidebarSync` and `useUnitShiftBehavior`, plus the new one in `useInitialSidebar`. No value changes: `null` already reached `SidebarProvider` on the base. `routes.tsx` has a `:sequenceId` route with no unit segment (lines 101 and 121), `CoursewarePage.tsx` line 39 reads `unitId?: string` from `useParams()`, `CoursewareContainer.tsx` hands it on as `routeUnitId`, and `Course.jsx` line 21 defaults it, `unitId = null`, before line 59's `<SidebarProvider courseId={courseId} unitId={unitId}>`. `Course.jsx` is not in this PR. So the base's `unitId: string` was wrong about a unit-less sequence URL, and the commit's BREAKING CHANGE line about a `null` `unitId` is that correction on the exported context type. `CoursewareRedirects.tsx` sends a sequence URL on to its unit URL, so `null` lasts until that redirect, and for good on a sequence with no units (lines 80 to 90).
+
+The new parameter. `useInitialSidebar` takes `unitId` and its `useMemo` body never reads it: it is only in the dependency list (line 67), so the memo runs again on each unit. The body reads storage (`getSidebarId`, `isSidebarClosedByUser`), which is not a dependency React sees, and the comment at lines 59 to 61 says so; `useInitialSidebar.test.js` gains "reads storage again on a new unit, though nothing else changed".
+
+`?` against `| null`:
+
+- `unitId?: string` is `string | undefined`, and the value that arrives is `null` (`Course.jsx` line 21). With `?` the type is wrong about that value again, or the `Course.jsx` default changes, and that default also feeds nine slots that declare `unitId: string | null` on the base (`AuxiliarySidebarSlot`, `AuxiliarySidebarTriggerSlot`, `CourseOutlineMobileSidebarTriggerSlot`, `CourseOutlineSidebarSlot`, `CourseOutlineSidebarTriggerSlot`, `LearnerToolsSlot`, `SequenceBottomNavigationSlot`, `SequenceContainerSlot`, `SequenceNavigationSlot`).
+- `?` lets a caller leave it out. In `useInitialSidebar` the parameter exists only as a memo dependency, so a call without it type-checks and loses the per-unit recompute. `string | null` makes the one caller, `SidebarStateProvider`, pass it.
+- `useUnitShiftBehavior` assigns `unitId` to `previousUnitIdRef` and `courseOutlineSetByUnitRef` (lines 49, 73, 91, 114), both `MutableRefObject<string | null>` on the base.
+- The repo spells it both ways with a seam at `Course.jsx` line 21: `unitId?: string` above it (`CoursewarePage.tsx`, `CoursewareContainer.tsx`, `src/generic/course-params/index.tsx`, `CoursewareTabSlot`), `string | null` below it.
+
+Pre-existing and not in the diff: `previousUnitIdRef` starts `null` "so first render triggers unit shift logic" (`SidebarContext.tsx` line 78), and with a `null` `unitId` the test at `useUnitShiftBehavior.ts` line 48 is `null !== null`, so that logic waits for the unit.
+
