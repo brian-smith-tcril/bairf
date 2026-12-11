@@ -14,9 +14,10 @@ What the PR does: `fetchCatalogSearch` (`src/data/catalog-search/api.ts`) reads 
 
 Since the approved head, compared by the `+`/`-` lines of both diffs with the old names mapped to the new ones (`git range-diff` pairs nothing across the squash and the renames): same five files under their new paths, same changes, with two differences. The test file's `beforeEach` that sets the `getAppConfig` return value moved from `describe('fetchCatalogSearch')` to the top-level describe (entry 1, addressed). The `api.ts` import line now also carries `getAuthenticatedHttpClient`, which master added. No `enableCourseSortingByStartDate` is left anywhere under `src`.
 
+Entry 9 (`CatalogSearchParams`, an exported type since #174, loses the `enableCourseSortingByStartDate` field) is settled: Brian on 2026-12-11, no non-alpha 1.0 has shipped, so there is no released version to break; and the type reaches no slot.
+
 Open for Brian:
 
-- Entry 9: `CatalogSearchParams`, which loses the `enableCourseSortingByStartDate` field here, has been an exported type of the package since #174. Entry 4 predates that and is stale.
 - The author's second reply on the entry 1 thread is unanswered: "I wonder if it would be worth changing the tests to use `--randomize` by default, to catch these issues. I see a couple of other tests (unrelated to this PR) failing sometimes with randomize on." (https://github.com/openedx/frontend-app-catalog/pull/183#discussion_r4883690283). The thread is resolved.
 
 Entry 5 (small things) stays parked; all of it is still in the diff. Entries 2, 7 and 8 are settled by the approval.
@@ -30,7 +31,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
 | 2026-12-01 | 586f5f6d7f | 5b86e4350d | whole diff, PR body, all comments and the one review thread; history of the sort flag; master and ADR 0003 | approve (Brian, pullrequestreview-6138144822); then one non-blocking comment, entry 1 (pullrequestreview-6138230424) |
-| 2026-12-11 | 33e3e174c3 | c7d9e58011 | whole diff against the approved one, line by line with renames mapped; comments and threads since 2026-12-01; `src/index.ts` on master | none yet; entry 9 open |
+| 2026-12-11 | 33e3e174c3 | c7d9e58011 | whole diff against the approved one, line by line with renames mapped; comments and threads since 2026-12-01; `src/index.ts` on master | none; entry 9 raised and settled with Brian the same day, no comment |
 
 ## Ledger
 
@@ -141,8 +142,9 @@ The thread does not mention ADR 0003 or the new endpoint. The ADR text "the endp
 
 ### 9. Does removing `enableCourseSortingByStartDate` change an exported type?
 
-Status: open
-Rests on: `src/index.ts`, `src/data/catalog-search/types.ts`, `src/data/catalog-search/api.ts`, `src/data/catalog-search/hooks.ts` at c7d9e58011; `git tag --contains 56bc146` and `git tag --contains 5e4948f` in the code worktree; `npm view @openedx/frontend-app-catalog dist-tags versions`, read 2026-12-11
+Status: resolved, no comment
+Decided: Brian on 2026-12-11, in chat: "we haven't shipped a non-alpha 1.0 yet so there's no released version to break". He asked what in the app uses the type and whether it reaches a slot; it does not (trace below).
+Rests on: `src/index.ts`, `src/data/catalog-search/types.ts`, `src/data/catalog-search/api.ts`, `src/data/catalog-search/hooks.ts`, `src/catalog/CatalogPage.tsx`, `src/home/components/catalog-list/CatalogList.tsx`, `src/slots/CourseCatalogDataTableSlots/CatalogDataTableSlot/index.tsx` at c7d9e58011; `git tag --contains 56bc146` and `git tag --contains 5e4948f` in the code worktree; `npm view @openedx/frontend-app-catalog dist-tags versions`, read 2026-12-11
 
 Yes. Facts, no verdict:
 
@@ -154,3 +156,11 @@ Yes. Facts, no verdict:
 - The commit subject is `fix:`, and neither the commit body nor the PR description mentions the type.
 - ADR 0003 on master (lines 68 to 69) already says the frontend removes the flag at cutover (entry 7).
 
+Trace at c7d9e58011. `git grep "CatalogSearchParams\|CourseListSearchParams"` over the whole tree gives eleven lines in four files, none in a test or a slot:
+
+- `types.ts` lines 31 and 106: the interface and its deprecated alias.
+- `index.ts` lines 41 and 43: the two type exports.
+- `api.ts` line 61: the parameter of `fetchCatalogSearch`.
+- `hooks.ts` line 19, the argument of `useCatalogSearch` as `Partial<CatalogSearchParams>`; line 20, the `useState` that holds the params; line 42, the object `fetchData` builds for `setParams`.
+
+The value stays inside the hook: it is the `useQuery` key and the argument to `fetchCatalogSearch`, and `useCatalogSearch` returns `CatalogSearchHook` (`data`, `isLoading`, `isFetching`, `isError`, `error`, `fetchData`), which has no params field. `fetchData` takes `DataTableParams`, a different type whose `filters` is an array of `{ id, value }`. The two callers, `CatalogPage.tsx` line 31 and `CatalogList.tsx` line 35, pass object literals in and take `data`, the flags and `fetchData` out. The one slot that gets anything request-shaped is `CatalogDataTableSlot`, whose `handleFetchData` prop is `(params: DataTableParams) => void` (lines 39 and 49).
