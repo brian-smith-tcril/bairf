@@ -153,7 +153,7 @@ Diff context (new file, every line is `+`; `>` marks the anchor line):
 > import { PathwaysPanel, PathwaysPanelProps } from '@src/containers/PathwaysPanel';
 > ```
 
-Brian, 2026-12-11: "just an inline suggestion with the disclaimer (no prose)". The draft's prose is gone; the other added imports that climb with `../` have their own suggestion-only comments, 9 to 11.
+Brian, 2026-12-11: "just an inline suggestion with the disclaimer (no prose)". The draft's prose is gone; the other added import that climbs out of its feature directory has its own suggestion-only comment, 9. Comments 10 and 11, the two `../messages` imports, are dropped.
 
 ## 6. The README example and an empty category
 
@@ -267,7 +267,7 @@ Diff context (new file, every line is `+`; `>` marks the anchor line):
 File: `src/containers/CourseCard/components/CourseHeaderActions.tsx`
 Line: 7 (the `messages` import), side RIGHT
 Ledger: entry 16, finding 2
-Status: draft
+Status: dropped, not posted (Brian, 2026-12-11; entry 16's third "Decided" line). Kept below as drafted
 
 Diff context (new file, every line is `+`; `>` marks the anchor line):
 
@@ -293,7 +293,7 @@ Diff context (new file, every line is `+`; `>` marks the anchor line):
 File: `src/containers/CourseCard/components/CourseHeaderActions.test.tsx`
 Line: 5 (the `messages` import), side RIGHT
 Ledger: entry 16, finding 2
-Status: draft
+Status: dropped, not posted (Brian, 2026-12-11; entry 16's third "Decided" line). Kept below as drafted
 
 Diff context (new file, every line is `+`; `>` marks the anchor line):
 
