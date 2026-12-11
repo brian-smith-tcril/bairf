@@ -1,0 +1,23 @@
+diff --git a/src/pathways/data/api.ts b/src/pathways/data/api.ts
+index 85aa5d6..8d48974 100644
+--- a/src/pathways/data/api.ts
++++ b/src/pathways/data/api.ts
+@@ -1,8 +1,16 @@
+ import type { PathwaysByCourse } from './types';
++import {
++  dataEngineering, loremIpsum, machineLearning, nemoEnim, sedUt,
++} from './__fixtures__/pathways';
++
++// DEV ONLY: every course gets the mock pathways, enough of them to fill the strip
++// and show the "+N" popover.
++const DUMMY_PATHWAYS = [dataEngineering, machineLearning, loremIpsum, sedUt, nemoEnim];
+ 
+ // TODO The backend is missing.
+ // This endpoint should receive a list of course IDs and return a map
+ // containing the pathways in which the learner is enrolled for each course.
+ // The response must be mapped here to the `PathwayData` shape.
+-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+-export const getPathwaysByCourse = async (_courseIds: string[]): Promise<PathwaysByCourse> => ({});
++export const getPathwaysByCourse = async (courseIds: string[]): Promise<PathwaysByCourse> => (
++  Object.fromEntries(courseIds.map((courseId) => [courseId, DUMMY_PATHWAYS]))
++);
