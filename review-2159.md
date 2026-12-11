@@ -583,3 +583,13 @@ Ways to remove the shift, the design unchanged:
 - `className="position-static"` on the `Badge` in `MoreItemsPopover.tsx`: Paragon's utility (`position: static !important`), under which `top` does nothing. No stylesheet line.
 - `top: 0` in the PR's existing `.info-strip-trigger .badge` rule: one more declaration in the custom stylesheet.
 - In Paragon: the `.btn .badge` shift predates `.btn` being a centred flex container there. A matter for Paragon or for openedx/paragon#4607, not for this PR.
+
+2026-12-11, Brian's inspector check at 5f50fcf6ec: two screenshots of the hovered trigger, `top: -1px` on `.btn .badge` ticked and unticked, pasted in chat (not saved here). His words: both "look wrong", "but unchecked looks better". Measured by Claude from the two images' pixels (4 image pixels to a CSS pixel: the circle is 80 wide; edges read off by luminance, the triangle's to about a quarter of a CSS pixel):
+
+- Hover rectangle: 62.5 by 26 CSS pixels in both.
+- Ticked: the circle is 2px from the rectangle's top edge and 4px from its bottom edge, the figures predicted above. Unticked: 3px and 3px. So the shift is the whole of the circle's vertical offset.
+- The digit is centred in the circle in both, to within an eighth of a CSS pixel each way.
+- The triangle does not move between the two. Its centre is 0.4px below the rectangle's centre: the path of Paragon's `ArrowDropDown` is `M7 10L12 15L17 10H7Z` in a 24 by 24 box, so its own centre is at 12.5 of 24. Ticked, circle and triangle centres are 1.4px apart; unticked, 0.4px.
+- Left to right, the same in both: 9px from the rectangle's left edge to the circle, 14px from the circle to the triangle, 11.25px from the triangle to the rectangle's right edge. Read from the CSS: the left is the trigger's 0.5rem padding and the 1px border; the triangle fills 10 of the icon's 24 units, so the 20px `Icon` box has 5.8px of nothing on each side of it; the middle is that plus Paragon's `.btn .btn-icon-after { margin-inline-start: 0.5rem }`; the right is that plus the padding and border, less the same rule's `margin-right: -0.25em` (3.5px at `.btn-sm`'s 0.875rem).
+
+What still reads wrong to Brian with the shift off is not established: he has not said. Measurable candidates: the circle and triangle sit 2.25px left of the rectangle's centre, and the space between them (14px) is wider than the space on either side.
