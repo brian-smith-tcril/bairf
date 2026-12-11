@@ -11,14 +11,14 @@ Before 750397b the ref's "no unit seen yet" and a missing unit were the same val
 
 `isInitialLoadRef` is not new either: on `master` the unit-shift branch already reads it ([lines 53 to 56](https://github.com/openedx/frontend-app-learning/blob/494c7a781923e4a21600bf2d56b87e877e4c1039/src/courseware/course/sidebar/hooks/useUnitShiftBehavior.ts#L53-L56)) to tell its first run from later ones, and sets it to `false` there. What 750397b adds is reading it in the condition, `isInitialLoadRef.current ||` at [line 48](https://github.com/openedx/frontend-app-learning/blob/750397b27f83a18e6fd997b3924f5881858be7a3/src/courseware/course/sidebar/hooks/useUnitShiftBehavior.ts#L48), so it now also decides whether the branch runs at all. That changes one of the cases:
 
-| Situation | Before 750397b | Refs and default swapped to `undefined`, comparison unchanged | 750397b as committed |
+| Situation | Before 750397b | 750397b as committed | For comparison: 750397b without the added condition |
 |---|---|---|---|
-| First effect, URL has a unit | `null !== 'u1'`: runs | `undefined !== 'u1'`: runs | runs |
-| First effect, URL has no unit | `null !== null`: does not run | `undefined !== undefined`: does not run | **runs** |
-| Unit arrives after a start with no unit | `null !== 'u1'`: runs, as the initial load | `undefined !== 'u1'`: runs, as the initial load | runs, **no longer as the initial load** |
+| First effect, URL has a unit | `null !== 'u1'`: runs | runs | `undefined !== 'u1'`: runs |
+| First effect, URL has no unit | `null !== null`: does not run | **runs**, and sets `isInitialLoadRef.current` to `false` | `undefined !== undefined`: does not run |
+| The unit then arrives (the step after the row above) | `null !== 'u1'`: runs, as the initial load | runs, **no longer as the initial load**, because the row above already set `isInitialLoadRef.current` to `false` | `undefined !== 'u1'`: runs, as the initial load |
 | Effect re-fires on the same unit | does not run | does not run | does not run |
 | Navigation to another unit | runs | runs | runs |
-| Unit goes away | `'u1' !== null`: runs | `'u1' !== undefined`: runs | runs |
+| Unit goes away | `'u1' !== null`: runs | runs | `'u1' !== undefined`: runs |
 
 What the two bold cells do:
 
