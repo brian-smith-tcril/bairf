@@ -22,6 +22,8 @@ Entry 5 (small things) was never posted; all of it was still in the diff at the 
 
 Run locally at c7d9e58011: `npm run test -- src/data/catalog-search/__tests__/catalogSearch.test.tsx --coverage=false -t "useCatalogSearch"` gives 10 passed, 29 skipped; `npm run test -- src/data/catalog-search src/home src/catalog --coverage=false` gives 13 suites, 186 tests passed; `npm run lint` exits 0 with one warning, in `src/slots/CourseCatalogDataTableSlots/__tests__/slotContracts.test.tsx`, a file the PR does not touch. Not run by this review: the app in a browser against a platform with mixed start dates.
 
+Closed 2026-12-11: merged.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
