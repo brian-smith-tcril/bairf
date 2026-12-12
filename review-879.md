@@ -66,6 +66,8 @@ Since then (GitHub read 2026-11-17, 2026-11-19 and 2026-11-23; no commit, commen
 
 2026-12-12: Node CI on 63408c7853 completed with success at 03:05 UTC (lint, the suite, both builds), Release CI at 03:04 UTC; Brian looked at CI on `master` for the landed commit and it "looks good". The review effort closes on his word.
 
+Closed 2026-12-11: merged.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
