@@ -24,6 +24,8 @@ Waiting on: #879 and #880 landing, then ChrisChV's rebase of this branch (entry 
 
 2026-12-11 21:30 UTC, from GitHub only: nothing on this PR since the force-push of 2026-12-10; head e5237a9a9e, review decision approved. #879 moved to 36404fcacf on 2026-12-11 at 16:44 UTC (two commits answering Brian's review of 05:19 UTC), after this head was made, so this branch and #880 (10718c1f72, unchanged) are out of step with #879 again (entry 2). On #880 ChrisChV answered Brian's one thread and requested his review at 17:18 UTC. Waiting on: #879 and #880 landing, and the rebase after.
 
+2026-12-12 03:10 UTC, from GitHub and a fetch into the hub: #879 landed at 03:03 UTC as a squash merge, 63408c7853 on `master`. As the 2026-12-11 05:23 UTC paragraph expected, this branch carries #879's commits unsquashed: `git merge-tree origin/master e5237a9a9e` conflicts in twenty files. Head e5237a9a9e, unchanged, review decision approved. Waiting on: ChrisChV's rebase of #880 and of this branch, and #880 landing.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
