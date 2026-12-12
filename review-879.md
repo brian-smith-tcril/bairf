@@ -60,6 +60,8 @@ Since then (GitHub read 2026-11-17, 2026-11-19 and 2026-11-23; no commit, commen
 
 2026-12-11 21:30 UTC, from GitHub and a fetch of the PR head into the hub (no sync, nothing run or rendered; the two new commits read by Claude as the compare patch, not by Brian; the code worktree is still at f9605debd3, clean): ChrisChV answered all seven comments of review 6293353861. a96135f370, `fix: Nits on the code` (16:39 UTC), and 36404fcacf, `refactor: move the pathway types next to the API that returns them` (16:44 UTC), two commits on f9605debd3 with no rebase, fifteen files. He replied on each thread between 16:45 and 16:46 UTC, "Updated" with a96135f370 on six and "Refactored in" 36404fcacf on the `api.ts` one, and re-requested Brian's review at 16:46 UTC. Claude's read (entry 17): the six suggestions are applied as written, and `PathwayData` and `PathwaysInCategoryData` are in a new `src/data/services/lms/types.ts` with their nine importers following. 36404fcacf adds one import that climbs with `../`, `'../types'` on line 1 of `src/data/services/lms/__mocks__/pathways.ts`, the kind entry 16's second "Decided" line gave suggestion-only comments; not raised with anyone. GitHub: head 36404fcacf, 37 files, +841/-7 against `master`, all six checks pass, mergeable, merge state behind (`master` is d32c59410b, #890, a dependency bump on 73ed8b0f75), review decision approved (kdmccormick's, of 2026-10-29), Brian's review requested, 18 threads, 8 unresolved: the seven, each outdated with ChrisChV's reply the last word, and rpenido's padding one. #880 (10718c1f72) and #881 (e5237a9a9e) are unchanged and carry neither commit. Waiting on Brian: his read of the two commits, the seven threads, the `../types` import, and what he does with the review request. Still not done: a run at the head.
 
+2026-12-11, later, from GitHub and Brian's word: Brian read the diff of the two commits and resolved six of his seven threads; 18 threads, 2 unresolved, the `api.ts` types one (his, ChrisChV's "Refactored in" the last word) and rpenido's padding one. He does not want another round for the `../types` import alone (entry 17's "Decided" line). Claude's second look at the two commits, per commit and with the touched files whole at the head, found nothing else to raise (entry 17). Head 36404fcacf, review decision approved (kdmccormick's), Brian's review requested, merge state behind. #880's head now conflicts with this one in `api.ts` and `usePathwayData.ts`. Waiting on Brian: what he does with the review request. Still not done: a run at the head; the page has not been looked at since before f9605debd3.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
@@ -399,7 +401,7 @@ Decided (Brian, 2026-12-11), on comments 10 and 11, the two `import messages fro
 
 ### 17. Do a96135f370 and 36404fcacf do what the seven comments of review 6293353861 asked?
 
-Status: open: Claude's read (2026-12-11) is that they do; one added `../` import to put to Brian; Brian has not read the two commits
+Status: resolved, no comment: Brian read the diff (2026-12-11) and the `../types` import is not worth another round (the "Decided" line at the end of this entry); Claude's second look found nothing else to raise. Open beside it: a look at the page at the head
 Rests on: the compare patch f9605debd3...36404fcacf from GitHub; `git grep "usePathwayData'" -- src` at 36404fcacf and `git diff -U0 origin/master...36404fcacf -- src` from a fetch into the hub (`master` at d32c59410b); `src/data/services/lms/api.ts` lines 1 to 6 at 36404fcacf
 
 Two commits on f9605debd3, no rebase. Read as one combined patch: which commit carries which line is from ChrisChV's replies, not checked per commit. Nothing run or rendered here; all six checks pass at the head.
@@ -421,3 +423,18 @@ New with 36404fcacf, both in files or lines that are this PR's (neither `__mocks
 - `src/data/services/lms/api.ts` line 6, `from './types'`, a sibling import. The file's three other imports from its own directory, lines 2 to 4 (`constants`, `urls`, `utils`), are written `@src/data/services/lms/...`.
 
 Not checked: `npm run types` and the suite at the head (CI's `tests` check passes); anything rendered.
+
+Decided (Brian, 2026-12-11): he read the diff, resolved the threads, and on the `../types` import: "i know there's one import in there that uses relative paths but i don't want to do another round for that one alone". So it is not raised with the author unless something else needs a round, and not raised with Brian again. The `./types` line in `api.ts` stays inside its own directory, which the house rule on climbing imports does not cover; not a finding.
+
+2026-12-11, second look, on Brian's word ("let's look for anything else in there"): the two commits one at a time (`git show --stat` for each: a96135f370 six files, +6/-7; 36404fcacf ten files, +33/-33), and at 36404fcacf `types.ts`, `usePathwayData.ts`, `CourseHeaderActions.tsx`, `PathwaysList.tsx`, `PathwayCard/index.tsx`, `PathwaysPanel/index.tsx` and `Dashboard/index.scss` whole, against `openedx/reviewing.md`, `openedx/frontend-app-code.md` and entry 16. Nothing else to raise:
+
+- No file or line outside what the seven comments asked for is touched, bar the blank line after the moved import in `CourseHeaderActions.tsx`.
+- `types.ts` sits with `constants.js`, `urls.js` and `utils.js` in `src/data/services/lms/` and is named like them. Nothing outside `src` names the two types or `usePathwayData`.
+- The six container and test imports of the types are still written without `import type`. Those lines changed only their path; the item is in entry 16's "Considered, not drafted" list and lint accepts it.
+- Types at the head are checked by CI: `npm run build` is `tsc --project tsconfig.build.json`, which covers `src/**/*` less the tests and `src/__mocks__`, so it includes `src/data/services/lms/__mocks__/pathways.ts` and its `../types` import. The test files' type imports are not compiled by it; each was read in the patch and points at `@src/data/services/lms/types`.
+- The body's `dev-pathways-panel-dummy-data.patch` was replaced (now `user-attachments/files/36233288`): its context has the `./types` import line, and `git apply --cached --check` passes at 36404fcacf and fails at f9605debd3. So the testing instructions work at the head.
+- `package.json`, the lock and `.nvmrc` are unchanged from f9605debd3, so the code worktree's `node_modules` serves the head after a sync.
+
+For #880, not for this PR: `git merge-tree` of 36404fcacf and #880's head 10718c1f72 conflicts in `src/data/services/lms/api.ts` and `src/hooks/usePathwayData.ts` (#880 adds `useCoursePathways` to the hook's file, where the two interfaces still are on its branch). The rebase is the author's.
+
+Not observed by anyone: the page at any head since f9605debd3's heading-height change. Comment 7's edit, now committed, rests on Paragon's stylesheet as read (entry 16, finding 4), not on a render.
