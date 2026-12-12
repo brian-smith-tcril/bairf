@@ -48,6 +48,8 @@ Checked 2026-12-08 08:03 UTC, from GitHub only: nothing on the PR since 2026-12-
 
 2026-12-12 03:28 UTC, landed: Brian approved at 840fec5cd7 at 03:27 UTC (no body) and squash-merged at 03:28 UTC, 065bc3a90c on `master`, `feat: Pathways strip in course pages [FC-0137] (#2159)`, on 494c7a7819. Its tree is 10852546e6, the tree `git merge-tree origin/master 840fec5cd7` gave before the merge, so what landed is what entry 24 read. Left behind on the PR, none of it blocking: five outdated threads unresolved, none Brian's (kdmccormick's four of 2026-10-09, with Brian's unanswered 2026-11-09 question to design on the slot README one, and rpenido's `types.ts` note), and cassiezamparini's 2026-11-18 "anything else" question to Brian, unanswered. Carried elsewhere: openedx/paragon#4607 for the component (the parked small things of entry 6 and the phone-width result of entry 16 are not on it); #2231 above, which stops at cd6dbcf710 and conflicts with `master` in thirteen files after the squash (its record next door). The code worktree is on the local branch `chris/fal-4397-course-pathway-strip` at 5f50fcf6ec with two uncommitted edits: the `top: 0` line, now on `master`, and the dummy-data edit to `src/pathways/data/api.ts`, identical to `patches/dummy-data-at-e7df5ac466.patch`. Nothing listens on port 2000. The effort is not closed yet.
 
+Closed 2026-12-11: merged.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
