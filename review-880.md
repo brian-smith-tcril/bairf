@@ -18,6 +18,8 @@ GitHub at 16:12 UTC: all six checks pass, mergeable, merge state blocked, review
 
 2026-12-12 03:10 UTC, from GitHub and a fetch into the hub: #879 landed at 03:03 UTC, Brian's squash merge of its head 36404fcacf, 63408c7853 on `master`. This branch still carries #879's commits unsquashed and only up to f9605debd3, so `git merge-tree origin/master 10718c1f72` conflicts in twenty files (thirteen add/add in files #879 added, seven by content, among them `api.ts`, `src/data/hooks/queryHooks.ts` and `Dashboard/index.scss`). After the rebase the two interfaces #880's `usePathwayData.ts` still declares are in `src/data/services/lms/types.ts` on `master`. Head 10718c1f72, unchanged, review decision review required. Waiting on ChrisChV: the rebase onto `master`. Waiting on Brian: entry 1's thread; the pass over the own range is better started after the rebase.
 
+2026-12-14 15:49 UTC, from GitHub only: no push, comment, review or thread reply since. On 2026-12-13 at 10:52 UTC itsjeyd added the label "waiting for eng review" and changed the PR's project status (to what was not read). Head 10718c1f72, conflicting with `master` (63408c7853, unchanged), all six checks pass, review decision review required, reviews requested of kdmccormick and Brian, three threads unresolved. openedx/paragon#4607 not updated since 2026-12-11. Waiting on ChrisChV and on Brian as above.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
