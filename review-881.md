@@ -26,6 +26,8 @@ Waiting on: #879 and #880 landing, then ChrisChV's rebase of this branch (entry 
 
 2026-12-12 03:10 UTC, from GitHub and a fetch into the hub: #879 landed at 03:03 UTC as a squash merge, 63408c7853 on `master`. As the 2026-12-11 05:23 UTC paragraph expected, this branch carries #879's commits unsquashed: `git merge-tree origin/master e5237a9a9e` conflicts in twenty files. Head e5237a9a9e, unchanged, review decision approved. Waiting on: ChrisChV's rebase of #880 and of this branch, and #880 landing.
 
+2026-12-14 15:49 UTC, from GitHub only: no push, comment or review since. On 2026-12-13 at 10:37 UTC itsjeyd added the label "waiting on author". Head e5237a9a9e, conflicting with `master` (63408c7853, unchanged), all six checks pass, review decision approved, kdmccormick's review still requested. Waiting on: the same.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
