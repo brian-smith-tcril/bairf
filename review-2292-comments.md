@@ -54,9 +54,5 @@ Probably worth a follow-up issue rather than a change here. For the retired ID s
 
 `useDiscussionsSidebarAvailable` passes the context's `unitId` to [`isEnabledInContext(topics, unitId: string | null)`](https://github.com/openedx/frontend-app-discussions/blob/0e0482aa72436f4a0de596f21da7f65a1fa13924/src/widgets/InContextSidebar/data.ts#L53-L69). With `unitId?: string` here, that argument is `string | undefined`. This is from reading 0e0482a, not from a type check.
 
-### What the pass covered
-
-The three commits were read, and the sidebar and `Course` test suites were run at 9dae0fe (22 suites, 312 tests pass). Nothing was rendered in a browser.
-
 </details>
 ````
