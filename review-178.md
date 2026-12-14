@@ -123,6 +123,13 @@ Tests: on `legacy-mfe` none renders the slot or the table's cards with `isLoadin
 
 Result: the slot has forwarded `isLoading` to plugins and to `CourseCard` in every version, through the conversion included, and `CourseCard` knows what to do with it. What has not existed at any commit is a caller that sets it. So it did not use to get a value; #137 did not break it and nothing on `legacy-mfe` did.
 
+Brian, 2026-12-14: "i could have sworn the whole card skeleton stuff was working at one point". Two things in the history fit that, read not watched:
+
+- Whole skeleton cards in the catalog table, a71048e (#33) to 5a4f439 (#42): `<DataTable isLoading={isFetching}>` with `skeletonCardCount={3}` made `CardView` show three of Paragon's `DefaultSkeletonCardComponent` (`<Card isLoading>` with an image cap, a section and a footer) on every refetch. #33's body item 6 and Brian's captions there ("Clicking - goes to loading state", "the 1 loading state row") describe it. It was Paragon's card and not `CourseCard`, and no slot existed yet.
+- The home page's loading grid: `CourseCard`'s own whole-card skeleton through `<HomeCourseCardSlot ... isLoading />`, since 1cf6194 (#18) and still on `master` and `legacy-mfe`.
+
+What is not in the history: `CourseCard`'s whole-card skeleton in the catalog table. Before #31 the page was a spinner and then a `CardGrid` of `<CourseCard course={course} />`. The unsquashed branches of #31, #33, #42, #63 and #70 (`refs/pull/<n>/head`; 2, 2, 10, 4 and 2 commits) have one commit each touching these lines, matching the squashed result, and no `SkeletonCardComponent` in any commit. Commits force-pushed away from those branches and local experiments cannot be seen.
+
 What a slot consumer gets from the removal, read not run: a documented prop, which has not worked, is gone along with its README lines. At run time the value goes from always `undefined` to absent. In types, `CatalogDataTableCourseCardSlotProps` and its deprecated alias, both exported from `src/index.ts`, lose the member, so a TypeScript site config written from the README example above no longer type-checks.
 
 Against rpenido's sentence, "Since they were introduced in previous PRs in this chain, I removed them from the slot without a version bump": true of `PathwayCard`, the two pathway card slots and `CatalogDataTableResultCard`; not true of `CatalogDataTableCourseCardSlot`, where the chain renamed the slot and forwarded the prop and did not introduce it. The body's "No behavior change" holds at run time; neither the body nor the commit message (`refactor: clean up the card slot props`, no body) says a slot prop documented since Ulmo is removed.
