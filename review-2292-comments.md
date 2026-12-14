@@ -4,7 +4,7 @@ Anchors refer to head 9dae0fef8a2fc1ad93ae82271eb95fdc999a93d6.
 
 ## Review summary
 
-Status: draft (Brian's approval body; the first two lines are his, 2026-12-14, the note block and the fold are Claude's draft)
+Status: posted https://github.com/openedx/frontend-app-learning/pull/2292#pullrequestreview-6335467066 (Brian's approval, submitted 2026-12-14 17:03 UTC; the body below is the text as posted, compared with GitHub's copy. The first two lines are his, the note block and the fold are Claude's draft)
 Ledger: entries 6 and 8 (entry 7 taken out on Brian's word, 2026-12-14)
 
 ````markdown
