@@ -365,7 +365,7 @@ Where Brian put it (2026-12-14): on the `aboveMain` line of the generic `LoadedT
 - Where `aboveMain` came from. `git log -S aboveMain origin/master..HEAD` names one commit, 43117ab; the string is not on `origin/master` (22b5ea9b55) or `origin/legacy-mfe`. The idea of a generic "region above `main`" is in the table of Brian's 2026-12-09 comment (the `LoadedTabPage` row), and entries 6 (choice 3) and 7 here spelled out the course's `AlertList` and the pathway's tabs filling it, which was not posted.
 - Whether `master` has anything like it. No: `LoadedTabPage` on `master` renders a fixed `<AlertList topic="outline">` above `main`, filled only through `pageAlerts` (alert components keyed by code; one caller, `OutlineTab.jsx`); `TabPage`'s `aboveContent?: ReactNode` renders above the whole frame, outside the column that holds `main` (one use, the outline's screen-reader-only tour button).
 
-The comment as it stands in the pending review (the fourth paragraph added by Brian after the slot's history below was read, still pending, read 2026-12-14):
+The comment as it stands in the pending review (the fourth paragraph added by Brian after the slot's history below was read, then reworded by him after the mechanism below was read: its second sentence first floated changing the slot and widget to a `learningNavigationBar` "(or something like that)" with pathway support; still pending, read 2026-12-14):
 
 > I'm not sure if this `aboveMain` prop makes sense to have with `frontend-base`. This PR is currently using it for the tab bar/links for pathways, and the `AlertList` for courses.
 >
@@ -373,7 +373,7 @@ The comment as it stands in the pending review (the fourth paragraph added by Br
 >
 > I'm thinking for this PR it makes sense to follow the pattern course pages use for the tab bar/links instead of making a new slot for the pathway tab bar/links and putting it into this new `aboveMain` prop.
 >
-> This is a little complicated because courses currently use `frontend-base`'s `org.openedx.frontend.slot.header.courseNavigationBar.v1` slot/`org.openedx.frontend.widget.header.courseNavigationBar.v1` widget. I think it likely makes sense to change that to be a `learningNavigationBar` (or something like that) and add support for pathways there. I'd like to hear @arbrandes's thoughts on this one.
+> This is a little complicated because courses currently use `frontend-base`'s `org.openedx.frontend.slot.header.courseNavigationBar.v1` slot/`org.openedx.frontend.widget.header.courseNavigationBar.v1` widget. It'd be good to be able to do the equivalent for pathways, but that slot and widget are both currently quite course-specific. I'd like to hear @arbrandes's thoughts on this one.
 >
 > I'm also thinking as a follow-up we should decide how we want to handle this "above main" content for courses to see if there's a more `frontend-base`-y pattern we can use.
 
@@ -398,3 +398,5 @@ How Learning gets the course tabs into `org.openedx.frontend.slot.header.courseN
 What in that is tied to a course: the slot is not, but for its name (an empty `<Slot>` in the layout that any app can append to with any condition); the opt-in is a role list under a key named for the course bar; the widget is, throughout (`courseId`, the course_home endpoint, the "Course material" label, `id="course-nav"`). frontend-base has no tabs component that takes a list of tabs: the only files with `variant="tabs"` or `Nav.Link` are `CourseTabsNavigation.tsx` and its stylesheet, and `shell/header/index.ts` exports `headerApp`, the two `provides` ids, `Header` and the help button, not the tabs component.
 
 Brian, 2026-12-14: `learningNavigationBar` in his draft comment stands for "something generic that can include pathways and courses"; the path of changing the existing slot and widget to work with pathways "is just an idea", the comment is still a draft, and he does not want to go deep on it yet. His read: "it seems like there's a need for a 'tab bar links go here' slot that isn't course specific". Against the code that is two separate things. A place for a bar exists and is generic in everything but its name. A bar that an app hands its links to does not exist: the course one fetches its own.
+
+Against the reworded fourth paragraph ("that slot and widget are both currently quite course-specific"): the widget is, throughout; the slot is in its name only (the paragraph above).
