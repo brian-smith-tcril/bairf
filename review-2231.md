@@ -28,6 +28,8 @@ Not started: any pass over the whole diff. Read so far: `src/tab-page/` and the 
 
 2026-12-14 17:05 UTC, from GitHub only: no push, comment, review or label since. Head 17925ae6bb, unchanged since 2026-12-11 01:52 UTC; GitHub has recomputed mergeability and says conflicting with `master`; check rollup success, review decision review required, kdmccormick's and Brian's reviews requested, eight threads all resolved, ChrisChV's "I made the refactor in" 43117ab of 2026-12-11 00:29 UTC the last comment. Waiting on ChrisChV and on Brian as above.
 
+2026-12-14, later: on Brian's word ("let's look at 2231") the code worktree was synced from his local `non-course-tab-pages` (fd32225, still a local branch in the hub and `patches/non-course-tab-pages-1-view-frame.patch`) to the PR head 17925ae6bb, now on `chris/fal-4398-pathway-tabs`, and Claude read 43117ab and 17925ae6bb against entries 6 and 7 and Brian's 2026-12-09 comment (entry 8); Brian has not read it. The refactor is the shape his comment describes: a generic `TabPage` and `LoadedTabPage`, with `CourseTabPage` and `CourseLoadedTabPage` for the course and `PathwayTabPage` for the pathway on top of them, and a course page renders the same elements as before it. Two things differ from what was written here: the toast is in `CourseTabPage`, not in the generic `TabPage` (entry 6's decision, which was never put on the PR), and `CourseTabPage` sits under `TabWithTimer`, not above it as in the comment's sketch. The PR body still describes the shape before the refactor. Nothing run, `npm ci` has not been run in the code worktree yet, nothing drafted, nothing raised. Still conflicting with `master`; none of the thirteen conflicting files is under `src/tab-page/` or `src/pathways/tab-page/`. Waiting on ChrisChV: the rebase onto `master`. Waiting on Brian: what to raise of entry 8, and entry 4's question, which the refactor being a commit inside this PR leaves open. Still not started: any pass over the whole diff.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
@@ -35,7 +37,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
 | 2026-12-08 | 9b69394f04 | ffcb4bcb98 | effort opened: the PR body, comments, reviews and the eight review threads; the stack position (cd6dbcf710 an ancestor of the head) and the own range's commit list and file stat; CI checks. The diff not read, not run, suite not run | none |
-| 2026-12-14 | 33f4c773e1 | 17925ae6bb | | |
+| 2026-12-14 | 33f4c773e1 | 17925ae6bb | Claude's read, Brian has not read it: 43117ab and 17925ae6bb only (e58cd2c..17925ae6bb, 19 files). Whole at the head: `src/tab-page/TabPage.tsx`, `LoadedTabPage.tsx`, `CourseTabPage.tsx`, `CourseLoadedTabPage.tsx`, `TabWithTimer.tsx`, `index.js`, `utils.ts`, `src/pathways/tab-page/PathwayTabPage.tsx` and `messages.ts`; the two commits' hunks in the tests, `CoursewareContainer.tsx`, the three pathway pages and `src/routes.test.tsx`; `src/tab-page/TabPage.tsx`, `LoadedTabPage.tsx` and `src/pathways/tab-page/TabPage.tsx` at e58cd2c for the comparison; the pathway routes in `src/routes.tsx`; the PR body. The rest of the diff not read, not run, suite not run | none (entry 8) |
 
 ## Ledger
 
@@ -62,7 +64,7 @@ What the pathway `TabPage` does not share with the course one: it is its own com
 
 ### 2. The pathway `TabPage` is a second frame beside the course one, sharing only `deriveView`: is that a problem?
 
-Status: open (Brian, 2026-12-08: "that feels like a problem right?"; the mechanism and the solution space are below, nothing picked, nothing drafted)
+Status: stale at 17925ae6bb: 43117ab removes `src/pathways/tab-page/TabPage.tsx`, and `PathwayTabPage` renders through the generic `TabPage` and `LoadedTabPage` (entry 8). Before that: open (Brian, 2026-12-08: "that feels like a problem right?"; the mechanism and the solution space are below, nothing picked, nothing drafted)
 Rests on: `src/tab-page/TabPage.tsx`, `src/tab-page/LoadedTabPage.tsx`, `src/pages/CourseTabPage.tsx`, `src/pages/messages.ts`, `src/pathways/tab-page/TabPage.tsx`, `src/pathways/pathway-tabs/PathwayTabsNavigation.tsx`, `src/pages/Pathway*Page.tsx`, `src/widgets/LearningHeader/CourseInfo.tsx` and `PathwayInfo.tsx` at ffcb4bcb98; `origin/master` at 817d7a41f1 for where the error block comes from
 
 How a course tab is put together on `master` since the frontend-base conversion (#2267), in three layers. The page, `src/pages/CourseTabPage.tsx`, does the route's jobs: the document title, from the translatable messages `learning.courseTab.page.title` (`{tabTitle} | {courseTitle} | {siteName}`) and `learning.course.page.title` in `src/pages/messages.ts`, and the redirect of a learner denied access. The frame, `src/tab-page/TabPage.tsx`, takes the queries, calls `deriveView`, and renders the toast, `aboveContent`, the loading state (`PageLoading`), the error block and `LoadedTabPage`. `LoadedTabPage` is the loaded course frame: it takes a required `courseId`, reads `useCourseHomeMeta` and throws without it, and renders the streak modal, the two `AlertList` topics, the tours and the `Container` that is the `main` landmark.
@@ -160,7 +162,7 @@ fd32225 is saved as `patches/non-course-tab-pages-1-view-frame.patch` in this wo
 
 ### 6. fd32225 leaves the course in `TabPage`: where the line between generic and course falls
 
-Status: open, with the naming question (choice 2) answered: it was asked of arbrandes in https://github.com/openedx/frontend-app-learning/pull/2231#issuecomment-7557126566, and Brian's 2026-12-09 18:23 UTC edit of that comment says "Discussed with @arbrandes and `CoursePageWrapper` can be the new name for `CourseTabPage`. I can PR that rename."; the rename PR is openedx/frontend-app-learning#2293, opened by Brian 2026-12-10 19:45 UTC, not merged. The rest is as it was (Brian, 2026-12-08, after reading fd32225: it makes more sense, but "the split feels a little odd to me, tabpage still has course status in it but it will be used for non course stuff"; save the commit, then think through cleaner ways. The solution space is below; nothing picked, nothing built)
+Status: open; what 43117ab does with each of the three choices is entry 8. The naming question (choice 2) is answered: it was asked of arbrandes in https://github.com/openedx/frontend-app-learning/pull/2231#issuecomment-7557126566, and Brian's 2026-12-09 18:23 UTC edit of that comment says "Discussed with @arbrandes and `CoursePageWrapper` can be the new name for `CourseTabPage`. I can PR that rename."; the rename PR is openedx/frontend-app-learning#2293, opened by Brian 2026-12-10 19:45 UTC, not merged. The rest is as it was (Brian, 2026-12-08, after reading fd32225: it makes more sense, but "the split feels a little odd to me, tabpage still has course status in it but it will be used for non course stuff"; save the commit, then think through cleaner ways. The solution space is below; nothing picked, nothing built)
 Rests on: fd32225 (`src/tab-page/TabPage.tsx`, `TabViewFrame.tsx`, `utils.ts`); `src/tab-page/LoadedTabPage.tsx`, `TabWithTimer.tsx`, `index.js`, `messages.ts`, `src/generic/ToastContext.tsx`, `LearningWidgetProviders.tsx` and `TabWidgetSuspense.tsx` at cd6dbcf710; a grep of `src` at cd6dbcf710 for `<TabPage`, `<TabWithTimer`, `CourseStatus` and imports of `tab-page`; the pathway `TabPage` and `PathwayOutlinePage` at 926ef71f3f (#2268)
 
 In fd32225 a non-course page would not call `TabPage`: it would call `deriveView` and render through `TabViewFrame`. `TabPage` stays the course frame. What reads as odd is that the names say the reverse: the plainly named component in the plainly named directory is the course one, and the generic piece got an invented name.
@@ -270,3 +272,53 @@ What Brian posted (2026-12-09 15:57 UTC, https://github.com/openedx/frontend-app
 - Choice 3: "`TabPage` and `LoadedTabPage` should become generic (drop course-specific logic)". That is the layout going generic under the name `LoadedTabPage`, with the streak modal, the masquerade banners and the tours moving to the course component; the proposed course tree above kept `LoadedTabPage` as the course's and added a generic layout under it.
 - Where the course component sits: above `TabWithTimer` in his sketch, between `TabWithTimer` and `TabPage` in the proposed tree above. Not settled; `CoursewareContainer.tsx` calls `TabPage` without `TabWithTimer`, so whichever is picked has to serve both call paths.
 - The open question he asked arbrandes: where the name `CourseTabPage` came from, to find names that work for course and non-course pages without the conflict.
+
+### 8. Does 43117ab draw the line between generic and course where entries 6 and 7 and Brian's comment put it?
+
+Status: open (Claude's read, 2026-12-14, on Brian's word "let's look at 2231"; Brian has not read it, nothing drafted, nothing raised)
+Rests on: `src/tab-page/TabPage.tsx`, `LoadedTabPage.tsx`, `CourseTabPage.tsx`, `CourseLoadedTabPage.tsx`, `TabWithTimer.tsx`, `index.js`, `utils.ts`, their tests, `src/pathways/tab-page/PathwayTabPage.tsx`, `src/courseware/CoursewareContainer.tsx`, `src/pages/Pathway*Page.tsx`, `src/routes.tsx` and `src/routes.test.tsx` at 17925ae6bb; `src/tab-page/TabPage.tsx`, `LoadedTabPage.tsx` and `src/pathways/tab-page/TabPage.tsx` at e58cd2c; the PR body as of 2026-12-11 02:07 UTC; entries 5, 6 and 7
+
+The render trees at 17925ae6bb, from the frame down:
+
+```
+course (outline)                                   pathway (outline)
+TabWithTimer                                       PathwayOutlinePage      reads pathwayId, usePathway
+└─ CourseTabPage        access rule, the           └─ PathwayTabPage       the pathway's two messages, the tabs,
+   │                    course's two messages,        │                    the title (Helmet), no access rule
+   │                    the toast, courseId guard     └─ TabPage           generic
+   └─ TabPage           generic: loading / error         └─ LoadedTabPage  generic; aboveMain: PathwayTabsNavigation
+      │                 / denied, aboveContent              └─ content
+      └─ CourseLoadedTabPage   metadata required, tours,
+         │                     masquerade banners, streak
+         │                     modal; aboveMain: the
+         │                     `outline` AlertList
+         └─ LoadedTabPage      generic: column, aboveMain,
+            │                  Container as main or div
+            └─ content
+```
+
+What matches Brian's 2026-12-09 comment ("`TabPage` and `LoadedTabPage` should become generic (drop course-specific logic)", a `TabPage` "used by a new `PathwayTabPage` component and `CourseTabPage` component"):
+
+- `TabPage.tsx` imports `PageLoading` and `./utils` and nothing of a course. Props: `status`, `hasAccess?`, `showWhenDenied?`, `loadingMessage`, `failureMessage`, `aboveContent?`, `children`. That is choice 1(b) of entry 6 but for the toast.
+- `LoadedTabPage.tsx` is the layout only (`aboveMain?`, `ownsMainLandmark?`, `mainClassName?`, `children`): choice 3 as the comment has it, the name `LoadedTabPage` going to the generic layout and the course's things to a new `CourseLoadedTabPage`.
+- The course frame is `CourseTabPage`, the name #2293 freed (`src/pages/CoursePageWrapper.tsx` is on the branch through the merge e58cd2c): choice 2(b). `src/tab-page/index.js` now exports `CourseTabPage` and `TabWithTimer`; `CoursewareContainer.tsx` and `TabWithTimer.tsx` follow, the five `TabWithTimer` callers do not change.
+- `src/pathways/tab-page/TabPage.tsx` is gone; `PathwayTabPage.tsx` keeps what is the pathway's and takes the rest from the two generic components. Entry 2's second frame is over.
+
+A course page renders the same elements, in the same order, under the same conditions as at e58cd2c (compared by reading both versions, not run): `CourseTabPage` hands the `<Toast>` and the caller's `aboveContent` to `TabPage` as one `aboveContent`, rendered under the same `!isPending && !isError`; the denied `null`, the loading and the error block are the moved lines; `CourseLoadedTabPage` passes the `outline` `AlertList` as `aboveMain` and `mt-3` as `mainClassName`, which gives the `Container` the same class string. Tests: the two course test files are renames with every case kept (`CourseTabPage.test.jsx`, `CourseLoadedTabPage.test.jsx`; only the component name, the mock target and the thrown message change), plus new `TabPage.test.tsx` (six cases) and `LoadedTabPage.test.tsx` (two). 17925ae6bb adds three route cases (each pathway path renders its page, the pages mocked) and drops `children = null` from `LoadedTabPage`.
+
+What differs from what is written here:
+
+1. The toast. `useToast` and the `<Toast>` are in `CourseTabPage.tsx` (lines 39 and 52 to 59); the generic `TabPage` has none and `PathwayTabPage` shows none. Entry 6's decision (Brian, 2026-12-09) is the toast in the generic piece, "so it doesn't end up reimplemented and we have consistency in toasts". That decision was never put on the PR: the comment's tree has "toast" on `master`'s `TabPage` line and its table counts the toast among what is "otherwise not about courses", but no sentence asks for it in the generic component. From this change. The size of doing it: the `useToast` call, the `<Toast>` element and the close label move from `CourseTabPage` to `TabPage` (about fifteen lines), `TabPage.test.tsx` gains a provider or the mock `CourseTabPage.test.jsx` has, and each pathway page needs a `ToastProvider` above the frame, since `useToast` throws without one and no file under `src/pathways/` or `src/pages/Pathway*` mounts `ToastProvider` or `LearningWidgetProviders` at 17925ae6bb (entry 6, "What follows from it"). No pathway code in this PR writes a toast.
+2. Where the course component sits. `TabWithTimer` wraps `CourseTabPage`; the comment's sketch has "`CourseTabPage` (naming conflict)" above `TabWithTimer`. Entry 7 recorded this as not settled, with the constraint that `CoursewareContainer.tsx` calls the frame without `TabWithTimer`; the refactor's placement is the one that serves both call paths with no new component.
+3. A pathway whose metadata query succeeds with no data. `PathwayTabPage` passes no `hasAccess`, so `deriveView` denies only on missing data; the old pathway frame ignored `isDenied` and rendered the page with an empty title, the generic `TabPage` renders nothing. Not reachable while `usePathway` resolves with data.
+
+Not changed by the two commits, still as the earlier entries have them:
+
+- The PR body describes the shape before the refactor: "Adds the pathway `TabPage`", and `deriveView` and the status type as the one thing made generic. It does not mention the generic `TabPage` and `LoadedTabPage`, `CourseTabPage`, `CourseLoadedTabPage`, or the `src/tab-page/index.js` export changing from `TabPage` to `CourseTabPage`.
+- Entry 4's question. The refactor is one commit on top of the feature commits and a merge of `master`, inside this PR: the feature commits add `src/pathways/tab-page/TabPage.tsx` and 43117ab removes it. #2159 landed as a squash; if this PR does, the refactor lands under the subject "feat: Pathway pages with tabs navigation". Brian's comment says he "would have titled" the refactor "refactor: support non-course pages"; it does not ask for a separate PR.
+- `pathway/:pathwayId` has no `DecodePageRoute` or `PageWrap` (need 4 of entry 5).
+- The pathway title is a template literal in a `Helmet` inside `TabPage`'s children (`PathwayTabPage.tsx` line 46), so it is set only once loaded (need 3 of entry 5).
+- `isPending` (entry 3).
+- `src/tab-page/` holds the generic and the course files side by side, the pathway wrapper is in `src/pathways/tab-page/` and reaches `TabPage`, `LoadedTabPage` and `utils` by file path; `src/tab-page/messages.ts` is the course's wording.
+
+None of the thirteen files that conflict with `master` (State, 2026-12-12) is under `src/tab-page/` or `src/pathways/tab-page/`, so the rebase need not move what this entry rests on.
