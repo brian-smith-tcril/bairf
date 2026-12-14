@@ -23,6 +23,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
 | 2026-12-14 | f728269054 | 84627152ac | effort opened; Claude's read, Brian has not read it, for entry 1 only: the PR body and comments; de57dc2 whole (8 files); of 8462715 the stat and the hunks in `CatalogDataTableCourseCardSlot/README.md`, `README.courseCatalogDataTableCardView.v1.md` and the card view `README.md`; `git log --follow`, `git blame -C` and `git log -S` at the base f728269 for the eight files, and `git tag --contains` for the commits they name, in a regular clone of openedx/frontend-app-catalog; the slot and its README at `release/ulmo.1`; `src/catalog/CatalogPage.tsx` lines 66 to 140 and `CatalogDataTableSlot/index.tsx` lines 76 to 110 at the head; openedx/paragon `src/DataTable/CardView.jsx` whole and the `isLoading` lines of `src/DataTable/index.jsx` at `v23.23.0`. The rest of 8462715 not read, not run, suite not run | none yet: entry 1 open |
+| 2026-12-14 | f728269054 | 84627152ac | | |
 
 ## Ledger
 
