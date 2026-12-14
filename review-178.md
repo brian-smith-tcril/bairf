@@ -6,15 +6,25 @@ The record of this review. The state is rewritten, never appended; the passes ta
 
 ## State
 
-Last of the five PRs split out of openedx/frontend-app-catalog#169 (rpenido, open-craft fork; his closing comment there lists #174, #175, #176, #177, #178), against `master`, and the base of navinkarkera's drafts #179 → #180 → #181 → #182. #174 to #177 are merged (reviews archived). Two commits on the merge base f728269054 (#183): de57dc2 `refactor: clean up the card slot props` (8 files, +64/-114) and 8462715 `docs: document pathway card slots` (17 files, +416/-5, eight of them screenshots). The body: new READMEs and screenshots for `HomePathwayCardSlot` and `CatalogDataTablePathwayCardSlot`; README updates for the card view, catalog course card, home course card and home courses list slots; and code that removes `isLoading` from `PathwayCard` and three card slots, derives the pathway slot props and `PathwayCardProps` from one shape built on `PathwayData`, and removes "the dead pass-through in the catalog card view. No behavior change." It discloses Claude Haiku 5.5 for the split and the description.
+Last of the five PRs split out of openedx/frontend-app-catalog#169 (rpenido, open-craft fork; his closing comment there lists #174, #175, #176, #177, #178), against `master`, and the base of navinkarkera's drafts #179 → #180 → #181 → #182. #174 to #177 are merged (reviews archived). Two commits on the merge base f728269054 (#183): de57dc2 `refactor: clean up the card slot props` (8 files, +64/-114) and 8462715 `docs: document pathway card slots` (17 files, +416/-5, ten of them screenshots). The body: new READMEs and screenshots for `HomePathwayCardSlot` and `CatalogDataTablePathwayCardSlot`; README updates for the card view, catalog course card, home course card and home courses list slots; and code that removes `isLoading` from `PathwayCard` and three card slots, derives the pathway slot props and `PathwayCardProps` from one shape built on `PathwayData`, and removes "the dead pass-through in the catalog card view. No behavior change." It discloses Claude Haiku 5.5 for the split and the description.
 
 rpenido's comment to Brian, 2026-12-11 18:14 UTC (https://github.com/openedx/frontend-app-catalog/pull/178#issuecomment-7630269033): "This is the next one in the stack", then "It was originally a docs-only PR, but I found some issues and fixed them here", the two issues being that `isLoading` is not used in `PathwayCard` and that `CatalogDataTableCourseCardSlot` never renders with `isLoading: true`, then "Since they were introduced in previous PRs in this chain, I removed them from the slot without a version bump. Let me know if you think it is an issue."
 
-GitHub at 2026-12-14 19:40 UTC: head 84627152ac, unchanged since the last force-push of 2026-12-11 20:50 UTC; check rollup success, mergeable, merge state behind (`master` is 8833b89bb6); review requested of Brian and kdmccormick; no review from anyone, no thread; labels "FC" and "open-source-contribution".
+Entry 1, the `isLoading` removal, is decided and not raised again: Brian answered rpenido on the PR himself on 2026-12-14 21:41 UTC (https://github.com/openedx/frontend-app-catalog/pull/178#issuecomment-7714823857): ok to remove, as a `fix:`, tracked in #184. Two things from it to look at on a later head: the commit that carries the removal, de57dc2, is `refactor:` under a `fix:` PR title (#174 to #177 each landed on `master` as one commit named by the PR title), and #184 has no entry for the removal yet (its one comment is of 2026-11-17).
 
-2026-12-14, effort opened on Brian's word. His first focus: the fixes the comment names, and whether they are fixes to things from this stack "as opposed to just random fixes for other stuff" (entry 1). Read: the PR body and comments, de57dc2 whole, and of 8462715 only its stat and the hunks in three READMEs under the card view. Claude's read; Brian has not read it. Three of the four `isLoading` removals, and everything else de57dc2 changes, are in code #176 and #177 added. The fourth is not: `isLoading` on `CatalogDataTableCourseCardSlot` is a documented slot prop from the legacy MFE (#63 and #70, 2025-12), in the Ulmo and Verawood tags and in every alpha since `v1.0.0-alpha.1`. Nothing passes it at the head, as rpenido says, but his "introduced in previous PRs in this chain" does not hold for that one. Nothing run, `npm ci` has not been run in the code worktree yet, nothing drafted, nothing raised. Not read: the rest of 8462715. Waiting on Brian: what to make of entry 1.
+GitHub at 2026-12-14 21:53 UTC: head 84627152ac, unchanged since the force-push of 2026-12-11 20:50 UTC; all six checks pass; mergeable, behind `master` (8833b89bb6, which adds only a `setup-node` action bump, #191); review requested of Brian and kdmccormick; no review from anyone, no inline thread, no reply to Brian's comment; labels "FC" and "open-source-contribution".
 
-2026-12-14 21:41 UTC, Brian answered rpenido on the PR himself (https://github.com/openedx/frontend-app-catalog/pull/178#issuecomment-7714823857; entry 1, decided): the `isLoading` removal is ok, as a `fix:`, tracked in #184. On the way there entry 1 grew: the prop has been forwarded by the slot in every version and set by no caller at any commit, the frontend-base conversion (#137) included; the catalog table's only card loading visual is the image cap skeleton. GitHub at 21:45 UTC: head still 84627152ac, mergeable, no review from anyone, no inline thread, review still requested of Brian and kdmccormick. Waiting on rpenido for whatever he changes in answer. On the next sync: the type of the commit that carries the removal (now `refactor:` under a `fix:` PR title), and whether #184 has the entry. Still not a review pass: the rest of 8462715 is unread, nothing has been run, `npm ci` has not been run in the code worktree yet.
+2026-12-14, first review pass, on Brian's word ("let's do a pass on catalog 178"). Claude's read; Brian has not read the diff. Read: both commits whole (25 files), the seven changed READMEs at the head, the ten new screenshots, and the archived records of #174 to #177 for what is already settled. Run at the head in the code worktree: `npm run lint` (0 errors), `npm run build` (exit 0), `npm run test` (46 suites, 462 tests, all pass), and a scripted compile check of the 20 example blocks in those READMEs (entry 3). Not rendered in a browser. Nothing drafted, nothing raised.
+
+No dealbreaker in what the PR changes: de57dc2 does what the #175 and #176 records already pointed at and its tests keep parity (entry 2), and all eight example blocks the PR adds compile. What the pass found, for Brian to pick from:
+
+- Entry 3: the card view README's props example does not compile and would draw pathway rows as course cards. It is the `filter` Brian suggested on #175 and said could wait "until we have a slot that can handle pathways"; that slot landed in #177, and this PR edits the example and says the card view README's examples match the code. Pre-existing (from #175). The deprecated page's example fails too, for a different pre-existing reason.
+- Entry 4: two new "renders its own skeletons while loading" sentences, one of them (the catalog table) describing skeletons entry 1 found the page never shows.
+- Entry 5: eight of the ten new screenshots were captured before #176's placeholder change and show the "Course" badge with no visible background.
+- Entry 6: small wording.
+- Entry 7, pre-existing and repo-wide: every README example, the eight new blocks included, sets `slots` after spreading `catalogApp`, which replaces the app's own header links and help button.
+
+Waiting on Brian: which of entries 3 to 6 go to rpenido, and whether entry 7 becomes a follow-up issue. Waiting on rpenido: whatever he changes in answer to Brian's comment.
 
 ## Passes
 
@@ -22,8 +32,8 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
-| 2026-12-14 | f728269054 | 84627152ac | effort opened; Claude's read, Brian has not read it, for entry 1 only: the PR body and comments; de57dc2 whole (8 files); of 8462715 the stat and the hunks in `CatalogDataTableCourseCardSlot/README.md`, `README.courseCatalogDataTableCardView.v1.md` and the card view `README.md`; `git log --follow`, `git blame -C` and `git log -S` at the base f728269 for the eight files, and `git tag --contains` for the commits they name, in a regular clone of openedx/frontend-app-catalog; the slot and its README at `release/ulmo.1`; `src/catalog/CatalogPage.tsx` lines 66 to 140 and `CatalogDataTableSlot/index.tsx` lines 76 to 110 at the head; openedx/paragon `src/DataTable/CardView.jsx` whole and the `isLoading` lines of `src/DataTable/index.jsx` at `v23.23.0`. The rest of 8462715 not read, not run, suite not run | none yet: entry 1 open |
-| 2026-12-14 | f728269054 | 84627152ac | | |
+| 2026-12-14 | f728269054 | 84627152ac | effort opened; Claude's read, Brian has not read it, for entry 1 only: the PR body and comments; de57dc2 whole (8 files); of 8462715 the stat and the hunks in `CatalogDataTableCourseCardSlot/README.md`, `README.courseCatalogDataTableCardView.v1.md` and the card view `README.md`; `git log --follow`, `git blame -C` and `git log -S` at the base f728269 for the eight files, and `git tag --contains` for the commits they name, in a regular clone of openedx/frontend-app-catalog; the slot and its README at `release/ulmo.1`; `src/catalog/CatalogPage.tsx` lines 66 to 140 and `CatalogDataTableSlot/index.tsx` lines 76 to 110 at the head; openedx/paragon `src/DataTable/CardView.jsx` whole and the `isLoading` lines of `src/DataTable/index.jsx` at `v23.23.0`. The rest of 8462715 not read, not run, suite not run | none from this read; entry 1 then went to rpenido as Brian's own PR comment of 21:41 UTC |
+| 2026-12-14 | f728269054 | 84627152ac | first review pass, Claude's read, Brian has not read the diff: both commits whole (de57dc2, 8 files; 8462715, 17 files, ten of them screenshots, each looked at); the seven changed READMEs whole at the head; `src/generic/pathway-card`, the three card slots and the card view slot, `CatalogList.tsx`, `src/index.ts`, `src/app.ts`, `src/slots.tsx`, `src/widgets/CatalogHeader/app.tsx`, `src/routes.tsx`, `src/constants.ts` at the head; the archived records of #174 to #177 for what is settled; run in the code worktree after `npm ci`: `npm run lint`, `npm run build`, `npm run test`, and the scripted compile check of the 20 README example blocks; image-cap color sampled in the ten screenshots. Not rendered in a browser; openedx/openedx-platform#39205 and frontend-base's docs not read | none yet: no dealbreaker found; entries 3 to 7 open or parked for Brian's pick, nothing drafted |
 
 ## Ledger
 
@@ -159,3 +169,122 @@ The choices this leaves, each on its own:
 3. What is said about it: the description and the commit as they are, or naming the removal of a pre-existing slot prop.
 
 Not looked into: Paragon versions other than `v23.18.2`, `v23.19.2` and `v23.23.0` (`package.json` allows `^23`); whether anything outside this repo uses the slot with `isLoading`; `HomeCourseCardSlot` beyond the one call that sets `isLoading`; the rest of 8462715, which by its stat also adds to the READMEs of two slots older than the stack (`HomeCourseCardSlot/README.md` +43, `HomeCoursesListSlot/README.md` +41).
+
+### 2. Beyond `isLoading`, does de57dc2 change what the pathway card and its slots do, and do the tests keep up?
+
+Status: resolved, no comment (Claude's read, 2026-12-14; it rests on decisions made on #174, #175 and #176, listed so they are not raised again)
+Rests on: de57dc2 whole at 84627152ac; at the head `src/generic/pathway-card/{index.tsx,types.ts,PathwayCard.test.tsx}`, `src/slots/HomePathwayCardSlot/index.tsx`, `CatalogDataTableCardViewSlot/{index.tsx,index.test.tsx}`, `CatalogDataTableCardViewSlot/CatalogDataTablePathwayCardSlot/index.tsx`, `src/home/components/catalog-list/CatalogList.tsx`; the archived records `review-175.md` entry 10, `review-174.md` entry 13, `review-176.md` entries 1 and 6, `review-177.md` entries 1 and 2; `npm run lint`, `npm run build` and `npm run test` at the head
+
+- The required fields. `PathwayData` has had `org`, `itemCount`, `content` and the four `category*` fields required since #175: Brian's comment there asked for `category` and `categoryLabel` (Decided, 2026-11-06), rpenido made the color pair required too, and that was settled on #174 (its entry 13). de57dc2 carries the same optionality to `PathwayCardProps` and to both slot props types. It is what two unraised notes of the #176 record (entry 6) pointed at: the same interface declared three times, and `(categoryLabel || '').trim()` guarding a field the type and ADR 0003 make required.
+- The three dropped guards (`pathwayId ?` in front of `resolveRouteByRole`, `(categoryLabel || '')`, `itemCount !== undefined`) each guarded a value the props type now excludes. Both callers hand the slots a `Pathway` row (`CatalogList.tsx` line 99, and the `pathway` case of `CatalogDataTableResultCard`), and `original` is required on both slots now. At run time `categoryLabel.trim()` throws for a pathway row that has no `category_label`. ADR 0003 makes the field required and fails the response on a slug the registry does not know; the backend (openedx/openedx-platform#39205) was not read. On a real site at this head no pathway row arrives at all: the app still posts to the legacy `course_list_search` URL (#177 record, entry 1).
+- Tests, old against new, in `PathwayCard.test.tsx`. Removed: `renders as a div without a pathway id` (a `pathwayId` the type no longer allows; the `div` rendering is still asserted by `does not look clickable when the pathway detail route is missing`, lines 46 to 54) and `renders skeletons while loading` (the removed prop). Reworded: `does not render a badge when the category label is empty` now passes `categoryLabel=""` over a fixture that has all four category values, and asserts the same thing as before, no `.badge`. In the card view's `index.test.tsx`, `renders the course card slot when there is no result` renders `CatalogDataTableResultCard` with no props where it passed `isLoading: true`. Each title matches its assertion.
+- The slot props types are now aliases. `HomePathwayCardSlotProps` and `CatalogDataTablePathwayCardSlotProps` are `PathwayCardProps`, the card component's own props type (the doc comment on it says so: "so the card and the two slot contracts stay in sync"). What a later change gets from that: a prop added to `PathwayCard` is added to both exported slot types by the same edit; a required one fails to compile in the two slots until they pass it, an optional one compiles without either slot passing it. The course card slots keep their own interfaces beside `CourseCardProps`. A fact for Brian; not raised.
+- Where the changed types have shipped: `v1.0.0-alpha.8` to `.10` only (entry 1's first table). Not released (Brian, 2026-12-11, on #183: "we haven't shipped a non-alpha 1.0 yet so there's no released version to break"), so the optional-to-required change is not raised.
+- Small, parked. `CatalogDataTableResultCardProps.original` stays optional and the reworded test covers the case with no `original`; Paragon's `CardView` renders `<CardComponent {...row} />` for each row (entry 1), so the table does not produce that case. `CatalogDataTableCourseCardSlot` keeps `original?: Course`, as before this PR.
+- Run at the head: `npm run lint` exits 0 with one warning, `@stylistic/member-delimiter-style` at `src/slots/CourseCatalogDataTableSlots/__tests__/slotContracts.test.tsx` line 15, a file this diff does not touch; `npm run build` exits 0; `npm run test`: 46 suites, 462 tests, all pass.
+- The body's "No behavior change": for `isLoading`, entry 1. For the rest it holds for every value the types allow.
+
+### 3. Do the README examples compile against the code at the head?
+
+Status: open, candidate comment: the new-id card view page's props example (Claude's read, 2026-12-14; Brian's pick, nothing drafted)
+Rests on: at 84627152ac the seven READMEs named in the table, `src/data/catalog-search/types.ts`, `src/generic/course-card/types.ts`, `CatalogDataTableCardViewSlot/CatalogDataTableCourseCardSlot/index.tsx`, `src/index.ts`, `src/constants.ts`, `src/routes.tsx`, `src/generic/course-card/utils.ts`, `src/utils.ts`; `readme-check/extract-examples.mjs` in this worktree and `npm run build` in the code worktree (`@openedx/frontend-base` 2.0.0-alpha.15, `@openedx/paragon` 23.23.0, `react-router-dom` 6.30.3); `git diff f728269054 84627152ac` over the type files; `git blame` of `CatalogDataTableCardViewSlot/README.md` lines 109 to 118; the archived `review-175.md` (its State and entry 14, defect 4)
+
+Method, scripted: nobody pasted an example into a running site. Each ```` ```diff ```` block of the seven READMEs this PR adds or edits was turned into a module (` ` and `+` lines kept, `-` lines dropped; the `// ...` placeholder filled with the required `SiteConfig` fields of `site.config.dev.tsx`; `./src` imported as `@src/index`; the style import dropped) under an untracked `src/readme-check/`, and type-checked by the repo's `npm run build`. 20 blocks; the files were deleted afterwards and the code worktree is clean. How to rerun: this worktree's README.
+
+| README | Blocks | Result |
+|---|---|---|
+| `HomePathwayCardSlot/README.md` (new) | layout replace, element replace, props component | all three compile |
+| `CatalogDataTablePathwayCardSlot/README.md` (new) | the same three | all three compile |
+| `HomeCourseCardSlot/README.md` | the new layout replace, and the two older blocks | all three compile |
+| `HomeCoursesListSlot/README.md` | the new layout replace, and the older block | both compile |
+| `CatalogDataTableCourseCardSlot/README.md` | three; this PR removes two `isLoading` lines from the props one | all three compile |
+| `CatalogDataTableCardViewSlot/README.md` | three; this PR removes `isLoading={false}` from the props one | the props block fails |
+| `CatalogDataTableCardViewSlot/README.courseCatalogDataTableCardView.v1.md` | three; the same one-line removal | the props block fails |
+
+So what the eight blocks this PR adds claim holds in types: the two slot ids, `LayoutOperationTypes.REPLACE` with `useWidgets`, `WidgetOperationTypes.REPLACE` on `defaultContent`, the two exported props types, `resolveRouteByRole` and `useIntl` from `@openedx/frontend-base`, and `<Card as={pathwayUrl ? Link : 'div'} to={pathwayUrl}>`.
+
+Failure 1, the new-id page, `CatalogDataTableCardViewSlot/README.md` lines 109 to 121 (`original={course}` is line 116):
+
+```
+error TS2322: Type 'CatalogSearchResult' is not assignable to type 'Course | undefined'.
+  Type 'Pathway' is not assignable to type 'Course'.
+    Types of property 'type' are incompatible.
+      Type '"pathway"' is not assignable to type '"course"'.
+```
+
+- `customCardView` takes `CatalogDataTableCardViewSlotProps`, maps `displayData.results` (`(Course | Pathway)[]`) and renders `<CatalogDataTableCourseCardSlot original={course} />` for each. Run as written past the type error, a pathway row is drawn by the course card slot.
+- Pre-existing, not from this change: the props type became the mixed one in #175 (`git blame`: line 109 is adb7edf, #175), and none of `Course`, `CatalogSearchResult` or the slot's `original?: Course` is changed by this diff. The #175 record read it from the types without compiling (its entry 14, defect 4); this is the compiler saying the same.
+- It was raised once and left on purpose. Brian's suggestion on #175, https://github.com/openedx/frontend-app-catalog/pull/175#discussion_r4755812142, a `filter` on `type === 'course'`, marked optional: "if you'd rather leave it and wait until we have a slot that can handle pathways here that works for me". rpenido left it; #188 did not carry it.
+- Why it comes due here. The slot that can handle pathways, `catalogDataTablePathwayCard.v1`, landed in #177. This PR edits this example (removes line `isLoading={false}`), adds at line 17 "Each result is dispatched to the card slot for its type: pathway results go to `catalogDataTablePathwayCard` and everything else to `catalogDataTableCourseCard`", and its body says it updates the card view README "so the documented props, examples and result dispatch match the code". The example under that sentence still sends every result to the course card slot, and line 96 still says it "renders each course through the standard course card slot".
+- Fix size, two ways. The `filter` from the #175 thread: one line, and the example then shows courses only. Or the dispatch the new sentence describes: import `CatalogDataTablePathwayCardSlot` beside the course one and pick by `result.type`, as `CatalogDataTableResultCard` does; about six changed lines, one import and the sentence at line 96. Neither was compiled here.
+
+Failure 2, the deprecated page, `README.courseCatalogDataTableCardView.v1.md` lines 106 to 118 (`original={course}` is line 113):
+
+```
+error TS2322: Type '{ id: string; index: string; type: string; title: string; data: { ... }; }' is not assignable to type 'Course'.
+  Types of property 'type' are incompatible.
+    Type 'string' is not assignable to type '"course"'.
+```
+
+- The deprecated id's `displayData` is `CourseListSearchResponse`, whose rows have `type: string`; `Course.type` is `'course'`. Both are from #175 and neither file is in this diff, so pre-existing; this PR removes the neighboring `isLoading={false}` line and nothing else on the page. At run time the rows are the `Course` objects `toCourseResponse` keeps, so the mismatch is in the types only.
+- Fix size: not in the example alone without a cast; the row type in `CourseListSearchResponse` would have to say `type: 'course'` (one line in `src/data/catalog-search/types.ts`, not compiled here). A deprecated page; Brian's own #188 fixed its line 10.
+
+Checked by reading, and fine:
+
+- The slot ids in the four READMEs are the `id` each component passes to `Slot`.
+- Both new props lists match `PathwayCardProps` member for member, eleven props, optional where the type is optional.
+- `HomePathwayCardSlotProps` and `CatalogDataTablePathwayCardSlotProps` are exported from `src/index.ts` (lines 8 and 38).
+- The role string in the two props examples is `pathwayDetailRole` (`src/constants.ts` line 5). No route has that role at this head (`src/routes.tsx`), and both READMEs say so: "renders without a link until the pathway detail page registers that role".
+- The examples' date expression is what the default card does: `getStartDateDisplay` returns `advertisedStart`, else `formatDate`, which is `intl.formatDate` with `DATE_FORMAT_OPTIONS`, the same three options the examples spell out. That is the body's "format dates like the default cards".
+- The two dispatch sentences (card view line 17, `HomeCoursesListSlot/README.md` lines 9 to 11) match `CatalogDataTableResultCard` and `CatalogList.tsx` lines 96 to 104.
+- `src/slots/README.md` already links both new READMEs' directories (lines 22 and 38, from #176 and #177); Brian decided on #176 (2026-12-08) that the READMEs themselves wait for this PR.
+
+### 4. Are the new "renders its own skeletons" sentences true?
+
+Status: open, small (Claude's read, 2026-12-14; nothing drafted)
+Rests on: `CatalogDataTablePathwayCardSlot/README.md` line 23, `HomePathwayCardSlot/README.md` line 23, `HomeCourseCardSlot/README.md` line 20, `CatalogDataTableCardViewSlot/index.tsx` lines 26 to 31, `src/home/components/catalog-list/CatalogList.tsx` lines 47 to 59 at 84627152ac; entry 1
+
+All three sentences and the comment are from this change.
+
+- The catalog table. `CatalogDataTablePathwayCardSlot/README.md` line 23: "The data table card view renders its own skeletons while loading, so this slot only mounts for loaded results." The second half holds. The first half does not describe this page: entry 1 found that `DataTable` is given no `isLoading` at any ref, so `CardView`'s skeleton branch is not reached; the first load is the page's `<Loading />` spinner and a refetch keeps the previous cards. Brian's comment on this PR says the same in public: "the closest thing to a loading state we have for course cards is the image cap loading state". It is the same word rpenido's comment was off by ("because the Catalog page renders its own skeletons", entry 1).
+- The same clause in code: the doc comment on `CatalogDataTableResultCard` gains "CardView renders its own skeletons while loading and never passes an isLoading prop here." True of Paragon's `CardView` as a component; in this app the first half never happens.
+- The home page. `HomePathwayCardSlot/README.md` line 23: "The Home page renders its own skeleton cards while loading, so this slot only mounts for loaded results." The skeleton cards are `<HomeCourseCardSlot isLoading />`, one per placeholder (`CatalogList.tsx` line 53), so they belong to the home course card slot and a widget there draws them. The sentence this PR adds to `HomeCourseCardSlot/README.md` (line 20) says exactly that; the pathway README's "its own" does not.
+- Fix size: one clause in each of the two READMEs and the comment.
+
+### 5. Do the new screenshots show the app at this head?
+
+Status: open, small (Claude's read, 2026-12-14; measured from the PNG files, nothing rendered here; nothing drafted)
+Rests on: the ten PNGs 8462715 adds; `src/assets/images/placeholder-image.svg` at 84627152ac and `src/assets/images/no-course-image.svg` at 73d4028^; `src/generic/course-card/index.tsx` lines 56 to 59; `src/widgets/CatalogHeader/messages.js`; `magick ... -format '%[hex:p{x,y}]'` at a point inside the first course card's image cap; the archived `review-176.md` entry 12
+
+8462715 adds ten screenshots (the State of this record said eight until this pass): four each for the two pathway slots, and `screenshot_custom_wrap.png` for `HomeCourseCardSlot` and `HomeCoursesListSlot`.
+
+- The pathway cards in them match their examples: the default cards with the "Bootcamp" and "Tutorial" badges, the dashed red border around each pathway card, the "🛤️" in place of each, and the custom card (title, org badge, "12 courses", "Starts: Jul 1, 2026").
+- Eight of the ten were captured before #176's placeholder change. The image cap of the course cards samples `#E1DDDB` in both `screenshot_default.png`, all four `screenshot_custom_wrap.png` and both `screenshot_custom_simple.png`; that is the fill of `no-course-image.svg` before cecded54ed (#176). At the head the placeholder is `placeholder-image.svg` with fill `#F8F7F6`, and the two `screenshot_custom_with_props.png` sample `#F8F7F6`. In the eight, the "Course" badge (`bg-light-500`, which computes to `#E1DDDB`) has no visible background: the state Brian's #176 comment was about, and that cecded54ed changed before #176 merged.
+- The two `screenshot_default.png` show the anonymous header link as "Explore courses"; at the head the message is "Explore" (a0a8ae6, #177). The eight customized shots show no header link at all (entry 7).
+- For scale: the sibling slots' screenshots date from #137 (2026-07-21) and predate the badges altogether.
+- Fix size: eight recaptures, or none if stale course cards around the pathway cards are acceptable in a pathway slot's docs.
+
+### 6. Small things in the new READMEs
+
+Status: parked (Claude's list, 2026-12-14)
+Rests on: the files named in each bullet at 84627152ac
+
+All from this change.
+
+- `CatalogDataTablePathwayCardSlot/README.md` says "Course catalog page" four times (the description on line 21 and the alt texts on lines 29, 74 and 104). Its sibling `CatalogDataTableCourseCardSlot/README.md` says "Catalog page", after 016f9435f on #174 ("docs: drop remaining course catalog wording"), which applied the patch from Brian's review body there. `HomePathwayCardSlot/README.md` has none.
+- "The diff below is against this app's `site.config.dev.tsx`." is on two of the three blocks of `HomePathwayCardSlot/README.md` and on none in the data table one. Each matches its own sibling README.
+- The props examples print `{itemCount} courses`, so a pathway of one reads "1 courses"; the default card pluralizes.
+- Widget ids: `customDataTablePathwayCard` against the sibling's `customCourseCatalogDataTableCourseCard`.
+- The body does not say that two READMEs of slots older than the stack (`HomeCourseCardSlot`, `HomeCoursesListSlot`) each gain a "Wrapped with a red border" example and screenshot; it says they are updated "so the documented props, examples and result dispatch match the code".
+
+### 7. Every README example replaces the app's own slot operations
+
+Status: open, pre-existing and repo-wide; Brian's pick between nothing, a note here and a follow-up issue (Claude's read, 2026-12-14; read from the code, not rendered)
+Rests on: `src/app.ts`, `src/slots.tsx`, `src/widgets/CatalogHeader/app.tsx`, `site.config.dev.tsx` at 84627152ac; `git grep -e '\.\.\.catalogApp,'` over `src/slots` at f728269054 and at the head; `git log --diff-filter=A` for `src/slots.tsx`; the ten new screenshots and `src/slots/HomeCourseCardSlot/images/screenshot_custom_simple.png`
+
+- `catalogApp` has slot operations of its own. `src/app.ts` sets `slots` from `src/slots.tsx`, which is `catalogHeaderApp.slots`: four header links (`headerLinkCourses.v1`, `headerLinkPrograms.v1`, `headerLinkDiscover.v1`, `headerLinkExploreCourses.v1`) and `helpButtonSlotOperation`.
+- Every example in `src/slots` is written as `{ ...catalogApp, slots: [ <the example's operation> ] }`: 84 blocks in 31 READMEs at the head, and in all 84 the line after `...catalogApp,` is `slots: [`. A `slots` key after the spread replaces the app's array, so a site config written from any example loses those five operations.
+- Pre-existing: 76 blocks in 29 READMEs at the base, and the app has had its own `slots` since 5e4948f (#137, 2026-07-21), the commit that added `src/slots.tsx` and wrote the examples in this form. This PR adds eight more blocks in the same form (three in each new README, and the two "Wrapped with a red border" blocks).
+- The screenshots agree, as far as they go: the two new `screenshot_default.png` show a header link and the eight new customized shots show none; the #137 shot `HomeCourseCardSlot/images/screenshot_custom_simple.png` shows none either.
+- Not checked: what frontend-base's docs say about where an operator's slot operations go (an entry of its own in `apps`, or the app's entry), and no page was rendered here with and without the override.
+- Fix size if it is taken up: the same one-line change in all 84 blocks (keep `catalogApp.slots` in the array, or move the operation to a separate `apps` entry), which is wide and not this PR's.
