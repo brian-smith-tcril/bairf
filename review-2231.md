@@ -35,6 +35,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
 | 2026-12-08 | 9b69394f04 | ffcb4bcb98 | effort opened: the PR body, comments, reviews and the eight review threads; the stack position (cd6dbcf710 an ancestor of the head) and the own range's commit list and file stat; CI checks. The diff not read, not run, suite not run | none |
+| 2026-12-14 | 33f4c773e1 | 17925ae6bb | | |
 
 ## Ledger
 
