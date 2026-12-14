@@ -32,6 +32,8 @@ Not started: any pass over the whole diff. Read so far: `src/tab-page/` and the 
 
 2026-12-14 17:26 UTC: Brian started his pass ("starting the pass") with a pending review at 17925ae6bb (6335931003, not submitted; read through GraphQL, the REST comment endpoint answers 404 until it is submitted). One inline comment so far, his own words, on the `<Toast>` in `src/tab-page/CourseTabPage.tsx` lines 52 to 59: entry 8's difference 1, asked as a question. The pass is his; what he has read beyond that hunk is not known here.
 
+2026-12-14 19:01 UTC: a second inline comment in the same pending review, his own words, on `src/tab-page/LoadedTabPage.tsx` line 27 (`{aboveMain}`): the pathway tab bar should follow the pattern the course pages use and not a new slot placed through the new `aboveMain` prop, with a follow-up to decide how the course's "above main" content is handled (entry 10). On the way, reading the body's compare view file by file: the optional `category*` fields are #2159's old lines (entry 9, no comment), and that view carries 27 files of `master`'s from the merge e58cd2c, all identical to `master` at the head but `package-lock.json`, which is identical to 33f4c773e1 (entry 9). The review is still pending with two comments; how far through the files he is is not known here.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
@@ -39,7 +41,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
 | 2026-12-08 | 9b69394f04 | ffcb4bcb98 | effort opened: the PR body, comments, reviews and the eight review threads; the stack position (cd6dbcf710 an ancestor of the head) and the own range's commit list and file stat; CI checks. The diff not read, not run, suite not run | none |
-| 2026-12-14 | 33f4c773e1 | 17925ae6bb | Claude's read, Brian has not read it: 43117ab and 17925ae6bb only (e58cd2c..17925ae6bb, 19 files). Whole at the head: `src/tab-page/TabPage.tsx`, `LoadedTabPage.tsx`, `CourseTabPage.tsx`, `CourseLoadedTabPage.tsx`, `TabWithTimer.tsx`, `index.js`, `utils.ts`, `src/pathways/tab-page/PathwayTabPage.tsx` and `messages.ts`; the two commits' hunks in the tests, `CoursewareContainer.tsx`, the three pathway pages and `src/routes.test.tsx`; `src/tab-page/TabPage.tsx`, `LoadedTabPage.tsx` and `src/pathways/tab-page/TabPage.tsx` at e58cd2c for the comparison; the pathway routes in `src/routes.tsx`; the PR body. The rest of the diff not read, not run, suite not run. Then Brian's own pass, in progress from 17:26 UTC, scope his | in progress: Brian's pending review 6335931003, one inline comment so far, https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4917229187 (entry 8, the toast) |
+| 2026-12-14 | 33f4c773e1 | 17925ae6bb | Claude's read, Brian has not read it: 43117ab and 17925ae6bb only (e58cd2c..17925ae6bb, 19 files). Whole at the head: `src/tab-page/TabPage.tsx`, `LoadedTabPage.tsx`, `CourseTabPage.tsx`, `CourseLoadedTabPage.tsx`, `TabWithTimer.tsx`, `index.js`, `utils.ts`, `src/pathways/tab-page/PathwayTabPage.tsx` and `messages.ts`; the two commits' hunks in the tests, `CoursewareContainer.tsx`, the three pathway pages and `src/routes.test.tsx`; `src/tab-page/TabPage.tsx`, `LoadedTabPage.tsx` and `src/pathways/tab-page/TabPage.tsx` at e58cd2c for the comparison; the pathway routes in `src/routes.tsx`; the PR body. The rest of the diff not read, not run, suite not run. Then Brian's own pass, in progress from 17:26 UTC, scope his | in progress: Brian's pending review 6335931003, two inline comments so far, https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4917229187 (entry 8, the toast) and https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4918568198 (entry 10, `aboveMain` and the pathway tab bar) |
 
 ## Ledger
 
@@ -338,7 +340,7 @@ The body's "Review only the changes of this PR" link (`open-craft/frontend-app-l
 
 ### 10. Is the pathway tab links slot a literal port of the legacy course tab links slot, where the frontend-base app has no such slot?
 
-Status: open (Brian's note during his pass, 2026-12-14, on seeing `PathwayTabLinksSlotProps` in `src/tests/readmeTypes.ts`: it "feels like a 'too literal' port of a pre-frontend-base design for handling links on the tab bar for pathways routes"; not the file he wants to comment on. The mechanism and the solution space are below, nothing picked, nothing drafted)
+Status: pending https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4918568198 (Brian's own words, 2026-12-14 19:01 UTC, in his pending review 6335931003, on `src/tab-page/LoadedTabPage.tsx` line 27, `{aboveMain}`; the text is at the end of this entry; not submitted, so not yet visible to the author). Before that: open (Brian's note during his pass, 2026-12-14, on seeing `PathwayTabLinksSlotProps` in `src/tests/readmeTypes.ts`: it "feels like a 'too literal' port of a pre-frontend-base design for handling links on the tab bar for pathways routes"; not the file he wants to comment on. The mechanism and the solution space are below, nothing picked, nothing drafted)
 Rests on: `src/slots/PathwayTabLinksSlot/index.tsx` and `README.md`, `src/pathways/pathway-tabs/PathwayTabsNavigation.tsx`, `PathwayTabLinksList.tsx`, `PathwayTabLink.tsx`, `hooks.ts`, `src/provides.ts`, `src/widgets/LearningHeader/app.tsx`, `src/widgets/CoursewareSearch/app.tsx`, `src/widgets/CourseInfoStrip/app.tsx` and the `src/slots/` listing at 17925ae6bb; 2fd9d73 and 7f08df5 as file stats; `src/plugin-slots/CourseTabLinksSlot/index.tsx` and `src/course-tabs/CourseTabsNavigation.tsx` on `origin/legacy-mfe`; `@openedx/frontend-base` 2.0.0-alpha.21 as built in the #2292 review's `node_modules` (`dist/shell/header/Header.js`, `app.js`, `course-bar/utils.js`, `course-bar/navigation/CourseTabsNavigation.js`); the PR body
 
 What the PR has. `PathwayTabPage` hands `PathwayTabsNavigation` to `LoadedTabPage` as `aboveMain`, so the tab bar is in the page body. `PathwayTabsNavigation.tsx` is a `<nav>` with `div.nav.nav-tabs`, and inside it `PathwayTabLinksSlot`: a frontend-base `<Slot id="org.openedx.frontend.slot.learning.pathwayTabLinks.v1" tabs activeTabSlug>` whose default content is `PathwayTabLinksList`, one `PathwayTabLink` (a router `Link` with `nav-item nav-link`) per tab. The tabs are three constants in `hooks.ts`. The public surface it adds: the slot id, `PathwayTabLinksSlotProps` (`tabs`, `activeTabSlug`), and `PathwayTabLink`, exported from `src/index.ts` for the README's "add a custom tab" example.
@@ -356,3 +358,21 @@ Solution space, each a way to build the same tab bar; the three are independent 
 - The markup. (a) Paragon `Nav variant="tabs"` and `Nav.Link`, as the shell's bar. (b) The hand-written classes, as now.
 
 Where a comment on this would anchor: `src/slots/PathwayTabLinksSlot/index.tsx` lines 13 to 17 if it is about the slot; `src/pathways/pathway-tabs/PathwayTabsNavigation.tsx` lines 17 to 26 if it is about the bar as a whole.
+
+Where Brian put it (2026-12-14): on the `aboveMain` line of the generic `LoadedTabPage`, "the crux of the pattern being bad". What he asked on the way, and what was found:
+
+- Whether the course puts anything in `aboveMain`. It does: `src/tab-page/CourseLoadedTabPage.tsx` lines 78 to 87 pass the `outline` `AlertList` (`pageAlerts`). The pathway's use is `src/pathways/tab-page/PathwayTabPage.tsx` line 48, `PathwayTabsNavigation`.
+- Where `aboveMain` came from. `git log -S aboveMain origin/master..HEAD` names one commit, 43117ab; the string is not on `origin/master` (22b5ea9b55) or `origin/legacy-mfe`. The idea of a generic "region above `main`" is in the table of Brian's 2026-12-09 comment (the `LoadedTabPage` row), and entries 6 (choice 3) and 7 here spelled out the course's `AlertList` and the pathway's tabs filling it, which was not posted.
+- Whether `master` has anything like it. No: `LoadedTabPage` on `master` renders a fixed `<AlertList topic="outline">` above `main`, filled only through `pageAlerts` (alert components keyed by code; one caller, `OutlineTab.jsx`); `TabPage`'s `aboveContent?: ReactNode` renders above the whole frame, outside the column that holds `main` (one use, the outline's screen-reader-only tour button).
+
+The comment as it stands in the pending review:
+
+> I'm not sure if this `aboveMain` prop makes sense to have with `frontend-base`. This PR is currently using it for the tab bar/links for pathways, and the `AlertList` for courses.
+>
+> `master` just has the `AlertList` hardcoded into a course-specific `LoadedTabPage`.
+>
+> I'm thinking for this PR it makes sense to follow the pattern course pages use for the tab bar/links instead of making a new slot for the pathway tab bar/links and putting it into this new `aboveMain` prop.
+>
+> I'm also thinking as a follow-up we should decide how we want to handle this "above main" content for courses to see if there's a more `frontend-base`-y pattern we can use.
+
+Against the solution space above: it asks for "where the bar renders" (a) and "slot around the links" (a), and says nothing of the markup. Not said in it: which slot "the pattern course pages use" is. The course bar is frontend-base's own widget in `org.openedx.frontend.slot.header.courseNavigationBar.v1`; it reads `courseId` and the course_home API, so a pathway cannot switch it on through `providesCourseBarRolesId` and would append a widget of Learning's own to that slot.
