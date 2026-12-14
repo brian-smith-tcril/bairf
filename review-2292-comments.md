@@ -5,7 +5,7 @@ Anchors refer to head 9dae0fef8a2fc1ad93ae82271eb95fdc999a93d6.
 ## Review summary
 
 Status: draft (Brian's approval body; the first two lines are his, 2026-12-14, the note block and the fold are Claude's draft)
-Ledger: entries 6, 7 and 8
+Ledger: entries 6 and 8 (entry 7 taken out on Brian's word, 2026-12-14)
 
 ````markdown
 Looks great!
@@ -28,29 +28,7 @@ Since 9dae0fe, `SidebarAvailabilityContext` has [`unitId?: string`](https://gith
 
 [`.releaserc`](https://github.com/openedx/frontend-app-learning/blob/9dae0fef8a2fc1ad93ae82271eb95fdc999a93d6/.releaserc) runs the release notes generator on `master`, so if the three commits land as they are, the release notes will tell widget authors to handle `null`. It'd be nice to fold 9dae0fe into 5c29cd7 with the footer reworded, or to reword the footer on its own.
 
-### 2. A stored sidebar whose widget is not available leaves a wide screen with no sidebar open (not from this PR)
-
-The [README paragraph](https://github.com/openedx/frontend-app-learning/blob/9dae0fef8a2fc1ad93ae82271eb95fdc999a93d6/src/courseware/course/sidebar/README.md?plain=1#L175) this PR adds describes it: a stored sidebar that names the old discussions widget "is treated as a widget that is never available", and on a unit where no widget is available "nothing opens, not even the course outline, and the old ID stays stored until the learner picks a sidebar."
-
-That is already how `master` behaves for any stored widget that is not available on the unit:
-
-- `useInitialSidebar` keeps the stored ID when no widget is available ([line 54](https://github.com/openedx/frontend-app-learning/blob/9dae0fef8a2fc1ad93ae82271eb95fdc999a93d6/src/courseware/course/sidebar/hooks/useInitialSidebar.ts#L54)).
-- Case 2 of `useUnitShiftBehavior` keeps a current panel "provisionally" ([lines 77 to 84](https://github.com/openedx/frontend-app-learning/blob/9dae0fef8a2fc1ad93ae82271eb95fdc999a93d6/src/courseware/course/sidebar/hooks/useUnitShiftBehavior.ts#L77-L84)), and nothing ends that state for a widget that never becomes available.
-
-A routed jest test (jsdom, mocked requests, 1400px wide, no sidebar widget added by the test, the course on the `legacy` discussions provider) gives the same result before and after this PR:
-
-| Stored sidebar | Course outline open at 494c7a7 (base) | Course outline open at 9dae0fe (head) |
-|---|---|---|
-| nothing | yes | yes |
-| `COURSE_OUTLINE` | yes | yes |
-| `org.openedx.frontend.widget.learning.discussionsSidebar.v1` | no, and the ID stays stored | no, and the ID stays stored |
-| `DISCUSSIONS` | no, and the ID stays stored | no, and the ID stays stored |
-
-What this PR changes is how often it happens. At the base it takes a unit where discussions is not available. Between this release and the Discussions one that follows it, no widget is available on any unit, so a learner who last had the discussions panel open gets no sidebar on a wide screen until they click a trigger.
-
-Probably worth a follow-up issue rather than a change here. For the retired ID specifically: the provider has the whole widget list before any check has data, so a stored ID that names no widget in the list could fall back to the course outline in `useInitialSidebar`.
-
-### 3. openedx/frontend-app-discussions#896 still types `unitId` as `string | null`
+### 2. openedx/frontend-app-discussions#896 still types `unitId` as `string | null`
 
 `useDiscussionsSidebarAvailable` passes the context's `unitId` to [`isEnabledInContext(topics, unitId: string | null)`](https://github.com/openedx/frontend-app-discussions/blob/0e0482aa72436f4a0de596f21da7f65a1fa13924/src/widgets/InContextSidebar/data.ts#L53-L69). With `unitId?: string` here, that argument is `string | undefined`. This is from reading 0e0482a, not from a type check.
 

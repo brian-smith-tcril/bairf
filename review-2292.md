@@ -241,7 +241,7 @@ Size of the fix: folding 9dae0fef8a into 5c29cd7442 with the footer reworded, or
 
 ### 7. A stored sidebar whose widget is not available leaves a wide screen with nothing open, not even the course outline
 
-Status: open: pre-existing behavior, the same at the base; this PR's README describes it and its removal widens when it happens. Drafted as item 2 of the approval body in `review-2292-comments.md` (2026-12-14), not posted; a follow-up issue is the other candidate
+Status: resolved, no comment (Brian, 2026-12-14). Pre-existing behavior, the same at the base; this PR's README describes it and its removal widens when it happens. It was drafted as item 2 of the approval body and taken out
 Rests on: `useInitialSidebar.ts` line 54, `useUnitShiftBehavior.ts` lines 77 to 84, `useSidebarSync.ts`, `Sidebar.jsx` and `CourseOutlineTray.tsx` line 10 at 9dae0fef8a; `src/courseware/course/sidebar/README.md` line 175 at the head and its counterpart at the base; the probe, `patches/stored-sidebar-probe.test.jsx`, with its outputs `patches/stored-sidebar-probe-output-head-9dae0fef8a.txt` and `patches/stored-sidebar-probe-output-base-494c7a7819.txt`
 
 The README paragraph d7479b41bf writes: a stored sidebar that names the old widget "is treated as a widget that is never available. On a wide screen, a unit where some widget is available opens the first one. On a unit where none is, nothing opens, not even the course outline, and the old ID stays stored until the learner picks a sidebar." The base's README said of the legacy `DISCUSSIONS` that "the sidebar falls back to its usual choice once."
@@ -263,9 +263,11 @@ What is this PR's: the README paragraph, which is accurate where the base's was 
 
 Size of a fix, not built: the provider has the whole widget list before any check has data, so a stored ID that names no widget in the list can be told from one whose check is still waiting, and dropped for the course outline in `useInitialSidebar`. A stored widget that exists and is not available on the unit is the same state with a different cause, and is not covered by that.
 
+Decided (Brian, 2026-12-14): not raised on this PR. What the PR adds to it is only "the temporary state of master between when this lands and the discussions non-iframe stuff lands": "not worth mentioning". The behavior itself is not from this PR. Not to be re-raised on #2292; no follow-up issue was asked for.
+
 ### 8. openedx/frontend-app-discussions#896 is still typed against `unitId: string | null`
 
-Status: open: a fact for the other PR, not this one; drafted as item 3 of the approval body in `review-2292-comments.md` (2026-12-14), not posted
+Status: open: a fact for the other PR, not this one; drafted as item 2 of the approval body in `review-2292-comments.md` (2026-12-14), not posted
 Rests on: `src/widgets/InContextSidebar/data.ts` and `app.tsx` of openedx/frontend-app-discussions#896 at 0e0482aa72, read through the GitHub API; `SidebarAvailabilityContext` at 9dae0fef8a. Read only, not type-checked
 
 `useDiscussionsSidebarAvailable` passes the context's `unitId` to `isEnabledInContext(topics: UnitTopic[], unitId: string | null)`. With this PR's head the context's `unitId` is `string | undefined`, which that parameter does not accept. So the change the `unitId` thread asked for here has a follow-on there. This PR's body asks for the two to be reviewed together; #896 is open, review required, with no review effort here.
