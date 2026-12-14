@@ -324,3 +324,12 @@ Not changed by the two commits, still as the earlier entries have them:
 - `src/tab-page/` holds the generic and the course files side by side, the pathway wrapper is in `src/pathways/tab-page/` and reaches `TabPage`, `LoadedTabPage` and `utils` by file path; `src/tab-page/messages.ts` is the course's wording.
 
 None of the thirteen files that conflict with `master` (State, 2026-12-12) is under `src/tab-page/` or `src/pathways/tab-page/`, so the rebase need not move what this entry rests on.
+
+### 9. The four `category*` fields of `PathwayData` are optional in `src/pathways/data/types.ts`: are they this PR's?
+
+Status: resolved, no comment (Brian's note during his pass, 2026-12-14: "pretty sure those aren't going to be optional". They are not this PR's lines, and `master` already has them required, on his own suggestion in #2159)
+Rests on: `src/pathways/data/types.ts` at 17925ae6bb, at cd6dbcf710 and on `origin/master` at 22b5ea9b55; the review threads of openedx/frontend-app-learning#2159 on that file
+
+At 17925ae6bb lines 9 to 12 are `category?`, `categoryLabel?`, `categoryBackgroundColor?` and `categoryTextColor?`. `git diff cd6dbcf..HEAD -- src/pathways/data/types.ts` is empty and none of this PR's eight own commits touches the file: the lines are #2159's as of cd6dbcf710, which this branch still carries unsquashed. In #2159 Brian suggested the four fields without the `?` on 2026-12-09 (https://github.com/openedx/frontend-app-learning/pull/2159#discussion_r4863342310), ChrisChV answered "Fixed" with 64c739b on 2026-12-10 and the thread is resolved; 64c739b is not on this branch. `master` has the fields required since the squash 065bc3a90c. The file is one of the six under `src/pathways/data/` that conflict with `master`, so the rebase takes it out of this PR's diff. Nothing in `src` at 17925ae6bb reads a `category*` field outside the type and the fixtures.
+
+The same holds for every file that GitHub's diff shows (78 files, merge base 33f4c773e1) and that none of this PR's own commits touches (`git log --no-merges --name-only HEAD ^cd6dbcf ^33f4c77`), seventeen of them: `src/pathways/data/types.ts` and `__fixtures__/pathways.ts`; `src/pathways/pathways-strip/hooks.ts`, `hooks.test.tsx` and `messages.ts`; `src/slots.tsx`; the five files under `src/slots/CourseInfoStripSlot/`; the six under `src/widgets/CourseInfoStrip/`. What those show is #2159 as of cd6dbcf710 against a `master` that had not yet received it.
