@@ -58,6 +58,21 @@ rpenido's reason for removing it holds at the head. Nothing has ever set it:
 
 So at this slot the prop has been `undefined` on every render, and the new comment in the card view slot ("CardView renders its own skeletons while loading and never passes an isLoading prop here") matches Paragon. That corrects the archived #177 record, which says "`CardView` renders skeleton cards with `isLoading` and no row, so those go through `default` to the course card slot": at `v23.23.0` it does not, and the test that sentence leaned on (`renders the course card slot for loading rows without a result`) is the one de57dc2 rewords.
 
+Brian's follow-up, 2026-12-14: "that's just saying 'let's make sure plugin authors have access to a variable to let them know about the loading state' - is he saying that doesn't work on `master` (or legacy-mfe)?" Yes: rpenido's words are "the `CatalogDataTableCourseCardSlot` never renders with `isLoading: true`, because the Catalog page renders its own skeletons", and the code agrees on every line checked, read not run:
+
+| Ref | Locked `@openedx/paragon` | `DataTable` given `isLoading` | `CardView` given `SkeletonCardComponent` | First load | Refetch |
+|---|---|---|---|---|---|
+| `master` 8833b89 | 23.23.0 | no | no | `CatalogPage.tsx` returns `<Loading />` | `placeholderData: (previousData) => previousData` in `useCatalogSearch` |
+| `legacy-mfe` 4120c85 | 23.19.2 | no | no | the same | the same, in `useCourseListSearch` |
+| `release/verawood.2` 0435acd | 23.19.2 | no | no | the same | the same |
+| `release/ulmo.1` 2b170d2 | 23.18.2 | no | no | the same | the same |
+
+- openedx/paragon `src/DataTable/CardView.jsx` is byte-identical at `v23.18.2`, `v23.19.2` and `v23.23.0`: `<CardComponent {...row} />` and nothing else, and skeletons through `SkeletonCardComponent`, so the bullets above hold for the legacy versions too.
+- `isFetching` from the search hook goes to `useCatalog`, `useSearch` and the filter-progress effect in `CatalogPage.tsx`; it is never passed to `DataTable`.
+- So the README's "whether the card is in a loading state" has never been true at this slot, on `master` or in a legacy release. A plugin's `if (isLoading)` branch has never run.
+- rpenido's "because" is off in one word: the catalog page renders no skeleton cards at all. `<Loading />` is a Paragon `Spinner` in a `vh-100` div (`src/generic/loading-spinner/index.tsx`), a refetch keeps the previous results in the table, and `skeletonCardCount` is passed to a `CardView` whose skeleton branch is never reached. The conclusion is the same.
+- Where the prop does work: `HomeCourseCardSlot`. `src/home/components/catalog-list/CatalogList.tsx` line 53 on `master` (`CoursesList.tsx` line 49 on the legacy refs) renders `<HomeCourseCardSlot ... isLoading />` for the loading grid, which is why the PR keeps it there. The two slots have had the same props shape and README text since `release/ulmo.1`; that the data table slot's `isLoading` was carried over from the home slot is Claude's inference, not something #63 or #70 says.
+
 What a slot consumer gets from the removal, read not run: nothing at run time, since the value goes from always `undefined` to absent. In types, `CatalogDataTableCourseCardSlotProps` and its deprecated alias, both exported from `src/index.ts`, lose the member, so a TypeScript site config written from the README example above no longer type-checks.
 
 Against rpenido's sentence, "Since they were introduced in previous PRs in this chain, I removed them from the slot without a version bump": true of `PathwayCard`, the two pathway card slots and `CatalogDataTableResultCard`; not true of `CatalogDataTableCourseCardSlot`, where the chain renamed the slot and forwarded the prop and did not introduce it. The body's "No behavior change" holds at run time; neither the body nor the commit message (`refactor: clean up the card slot props`, no body) says a slot prop documented since Ulmo is removed.
@@ -68,4 +83,4 @@ The choices this leaves, each on its own:
 2. What happens to the prop. (a) Removed outright, as here. (b) Kept in `CatalogDataTableCourseCardSlotProps` as `@deprecated`, the way #174 kept the old type name, and removed later. (c) Left alone.
 3. What is said about it: the description and the commit as they are, or naming the removal of a pre-existing slot prop.
 
-Not looked into: Paragon versions other than `v23.23.0` (`package.json` allows `^23`) and the version the legacy releases used; whether anything outside this repo uses the slot with `isLoading`; the home page's `HomeCourseCardSlot`, which the body says keeps `isLoading` for the loading grid; the rest of 8462715, which by its stat also adds to the READMEs of two slots older than the stack (`HomeCourseCardSlot/README.md` +43, `HomeCoursesListSlot/README.md` +41).
+Not looked into: Paragon versions other than `v23.18.2`, `v23.19.2` and `v23.23.0` (`package.json` allows `^23`); whether anything outside this repo uses the slot with `isLoading`; `HomeCourseCardSlot` beyond the one call that sets `isLoading`; the rest of 8462715, which by its stat also adds to the READMEs of two slots older than the stack (`HomeCourseCardSlot/README.md` +43, `HomeCoursesListSlot/README.md` +41).
