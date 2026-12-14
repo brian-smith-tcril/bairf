@@ -230,7 +230,7 @@ The design itself (a check that may call hooks, held to a fixed order by mountin
 
 ### 6. 5c29cd7442's footer says `isAvailable` may receive a `null` `unitId`; at the head it receives none
 
-Status: open: a small thing, from this change; not raised, nothing drafted
+Status: open: a small thing, from this change; drafted as item 1 of the approval body in `review-2292-comments.md` (2026-12-14), not posted
 Rests on: the three commit messages at 9dae0fef8a; `.releaserc`; `git log` of `master` at 494c7a7819 for how multi-commit PRs landed
 
 5c29cd7442's message: "BREAKING CHANGE: `isAvailable` may receive a `null` `unitId`, and is called on every render of the sidebar provider." 9dae0fef8a, a `refactor:` on top, changes that type to `unitId?: string`, so the value on a URL with no unit is `undefined`, never `null`. Against `master` the net change to `SidebarAvailabilityContext` is `unitId: string` to `unitId?: string`.
@@ -241,7 +241,7 @@ Size of the fix: folding 9dae0fef8a into 5c29cd7442 with the footer reworded, or
 
 ### 7. A stored sidebar whose widget is not available leaves a wide screen with nothing open, not even the course outline
 
-Status: open: pre-existing behavior, the same at the base; this PR's README describes it and its removal widens when it happens. Not raised, nothing drafted; a follow-up issue is the other candidate
+Status: open: pre-existing behavior, the same at the base; this PR's README describes it and its removal widens when it happens. Drafted as item 2 of the approval body in `review-2292-comments.md` (2026-12-14), not posted; a follow-up issue is the other candidate
 Rests on: `useInitialSidebar.ts` line 54, `useUnitShiftBehavior.ts` lines 77 to 84, `useSidebarSync.ts`, `Sidebar.jsx` and `CourseOutlineTray.tsx` line 10 at 9dae0fef8a; `src/courseware/course/sidebar/README.md` line 175 at the head and its counterpart at the base; the probe, `patches/stored-sidebar-probe.test.jsx`, with its outputs `patches/stored-sidebar-probe-output-head-9dae0fef8a.txt` and `patches/stored-sidebar-probe-output-base-494c7a7819.txt`
 
 The README paragraph d7479b41bf writes: a stored sidebar that names the old widget "is treated as a widget that is never available. On a wide screen, a unit where some widget is available opens the first one. On a unit where none is, nothing opens, not even the course outline, and the old ID stays stored until the learner picks a sidebar." The base's README said of the legacy `DISCUSSIONS` that "the sidebar falls back to its usual choice once."
@@ -265,7 +265,7 @@ Size of a fix, not built: the provider has the whole widget list before any chec
 
 ### 8. openedx/frontend-app-discussions#896 is still typed against `unitId: string | null`
 
-Status: open: a fact for the other PR, not this one; not raised
+Status: open: a fact for the other PR, not this one; drafted as item 3 of the approval body in `review-2292-comments.md` (2026-12-14), not posted
 Rests on: `src/widgets/InContextSidebar/data.ts` and `app.tsx` of openedx/frontend-app-discussions#896 at 0e0482aa72, read through the GitHub API; `SidebarAvailabilityContext` at 9dae0fef8a. Read only, not type-checked
 
 `useDiscussionsSidebarAvailable` passes the context's `unitId` to `isEnabledInContext(topics: UnitTopic[], unitId: string | null)`. With this PR's head the context's `unitId` is `string | undefined`, which that parameter does not accept. So the change the `unitId` thread asked for here has a follow-on there. This PR's body asks for the two to be reviewed together; #896 is open, review required, with no review effort here.
