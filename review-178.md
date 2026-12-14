@@ -6,7 +6,13 @@ The record of this review. The state is rewritten, never appended; the passes ta
 
 ## State
 
-(current read of the PR)
+Last of the five PRs split out of openedx/frontend-app-catalog#169 (rpenido, open-craft fork; his closing comment there lists #174, #175, #176, #177, #178), against `master`, and the base of navinkarkera's drafts #179 → #180 → #181 → #182. #174 to #177 are merged (reviews archived). Two commits on the merge base f728269054 (#183): de57dc2 `refactor: clean up the card slot props` (8 files, +64/-114) and 8462715 `docs: document pathway card slots` (17 files, +416/-5, eight of them screenshots). The body: new READMEs and screenshots for `HomePathwayCardSlot` and `CatalogDataTablePathwayCardSlot`; README updates for the card view, catalog course card, home course card and home courses list slots; and code that removes `isLoading` from `PathwayCard` and three card slots, derives the pathway slot props and `PathwayCardProps` from one shape built on `PathwayData`, and removes "the dead pass-through in the catalog card view. No behavior change." It discloses Claude Haiku 5.5 for the split and the description.
+
+rpenido's comment to Brian, 2026-12-11 18:14 UTC (https://github.com/openedx/frontend-app-catalog/pull/178#issuecomment-7630269033): "This is the next one in the stack", then "It was originally a docs-only PR, but I found some issues and fixed them here", the two issues being that `isLoading` is not used in `PathwayCard` and that `CatalogDataTableCourseCardSlot` never renders with `isLoading: true`, then "Since they were introduced in previous PRs in this chain, I removed them from the slot without a version bump. Let me know if you think it is an issue."
+
+GitHub at 2026-12-14 19:40 UTC: head 84627152ac, unchanged since the last force-push of 2026-12-11 20:50 UTC; check rollup success, mergeable, merge state behind (`master` is 8833b89bb6); review requested of Brian and kdmccormick; no review from anyone, no thread; labels "FC" and "open-source-contribution".
+
+2026-12-14, effort opened on Brian's word. His first focus: the fixes the comment names, and whether they are fixes to things from this stack "as opposed to just random fixes for other stuff" (entry 1). Read: the PR body and comments, de57dc2 whole, and of 8462715 only its stat and the hunks in three READMEs under the card view. Claude's read; Brian has not read it. Three of the four `isLoading` removals, and everything else de57dc2 changes, are in code #176 and #177 added. The fourth is not: `isLoading` on `CatalogDataTableCourseCardSlot` is a documented slot prop from the legacy MFE (#63 and #70, 2025-12), in the Ulmo and Verawood tags and in every alpha since `v1.0.0-alpha.1`. rpenido's reason for removing it holds at the head (nothing ever passes it), but his "introduced in previous PRs in this chain" does not hold for that one. Nothing run, `npm ci` has not been run in the code worktree yet, nothing drafted, nothing raised. Not read: the rest of 8462715. Waiting on Brian: what to make of entry 1.
 
 ## Passes
 
@@ -14,8 +20,52 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
-| 2026-12-14 | f728269054 | 84627152ac | | |
+| 2026-12-14 | f728269054 | 84627152ac | effort opened; Claude's read, Brian has not read it, for entry 1 only: the PR body and comments; de57dc2 whole (8 files); of 8462715 the stat and the hunks in `CatalogDataTableCourseCardSlot/README.md`, `README.courseCatalogDataTableCardView.v1.md` and the card view `README.md`; `git log --follow`, `git blame -C` and `git log -S` at the base f728269 for the eight files, and `git tag --contains` for the commits they name, in a regular clone of openedx/frontend-app-catalog; the slot and its README at `release/ulmo.1`; `src/catalog/CatalogPage.tsx` lines 66 to 140 and `CatalogDataTableSlot/index.tsx` lines 76 to 110 at the head; openedx/paragon `src/DataTable/CardView.jsx` whole and the `isLoading` lines of `src/DataTable/index.jsx` at `v23.23.0`. The rest of 8462715 not read, not run, suite not run | none yet: entry 1 open |
 
 ## Ledger
 
 One entry per question, newest last: `### N. <question>`, a `Status:` line, a `Rests on:` line, then what was found, why no comment was needed, or what was posted. Status is one of: open; resolved, no comment; posted <thread url>; parked; stale. "Rests on" names the files and the head SHA the answer was reached at; a pass marks an entry stale when those files changed since.
+
+### 1. Are the fixes in de57dc2 fixes to things this stack added?
+
+Status: open (Brian's question, 2026-12-14: "for those fixes i want to make sure they're fixes related to things from this stack as opposed to just random fixes for other stuff"). Claude's read; Brian has not read it; nothing drafted, nothing raised.
+Rests on: de57dc2 whole and three README hunks of 8462715 at 84627152ac; `git log --follow`, `git blame -C`, `git log -S'isLoading'` and `git tag --contains` in a regular clone of openedx/frontend-app-catalog at `master` 8833b89bb6, blamed at the base f728269; the slot's `index.tsx`, `types.ts` and `README.md` at `release/ulmo.1` and `git grep isLoading` on them at `release/verawood.2`; `git grep 'isLoading='` over non-test `src` at `release/ulmo.1`, 5e4948f and f728269; `src/catalog/CatalogPage.tsx` lines 66 to 140, `CatalogDataTableSlot/index.tsx` lines 76 to 110 and `src/index.ts` lines 28 to 40; openedx/paragon `src/DataTable/CardView.jsx` and `src/DataTable/index.jsx` at `v23.23.0`, the version in the head's `package-lock.json`; the archived record `review-archive/frontend-app-catalog-177`, entry on `CatalogDataTableResultCard`. Nothing run.
+
+The stack is #174, #175, #176, #177 and this PR (rpenido's closing comment on #169). What de57dc2 changes, and where the changed lines came from:
+
+| What de57dc2 changes | Lines from | First tag |
+|---|---|---|
+| `PathwayCard` and `PathwayCardProps` (`src/generic/pathway-card/index.tsx`, `types.ts`): `isLoading` removed; `pathwayId`, `name`, `org`, `itemCount` and the four `category*` fields required and typed from `PathwayData`; the `pathwayId ?` guard on the route, `(categoryLabel \|\| '')` and `itemCount !== undefined` dropped | 73d4028, #176 | `v1.0.0-alpha.8` |
+| `HomePathwayCardSlot` and `HomePathwayCardSlotProps`: `isLoading` removed, `original` required, the props type an alias of `PathwayCardProps` | 73d4028, #176 | `v1.0.0-alpha.8` |
+| `CatalogDataTablePathwayCardSlot` and `CatalogDataTablePathwayCardSlotProps`: the same | 33e3e17, #177 | `v1.0.0-alpha.9` |
+| `CatalogDataTableResultCard` in the card view slot's `index.tsx`: no longer takes or forwards `isLoading` | 33e3e17, #177 | `v1.0.0-alpha.9` |
+| `CatalogDataTableCourseCardSlot` and `CatalogDataTableCourseCardSlotProps`: `isLoading` removed (four lines) | 8f08693, #63 (2025-12-01), which added the slot; the prop shape is 3eb4e9a, #70; carried through 5e4948f, #137 | `release/ulmo.1` |
+| `PathwayCard.test.tsx` (two tests removed, one reworded, four `category*` values added to the fixture) and the card view `index.test.tsx` (one test reworded) | 73d4028, #176 and 33e3e17, #177 | |
+
+So four of the five source rows are in code the stack added, shipped only in `v1.0.0-alpha.8` to `.10`. The fifth is not from the stack.
+
+The course card slot's `isLoading`, in full:
+
+- It has been a slot prop since the slot was added in the legacy MFE. At `release/ulmo.1` the slot is `org.openedx.frontend.catalog.course_catalog_page.data_table.course_card`, `isLoading` is in its `pluginProps`, and its README says "`isLoading` - Boolean. Indicates whether the course card is currently in a loading state." with an example that does `if (isLoading) { return <Card isLoading />; }`. 3eb4e9a is in all seven `release/ulmo.*` and `release/verawood.*` tags and in all ten `v1.0.0-alpha.*` tags.
+- What the stack did to this slot before this PR: #174 (56bc146, `v1.0.0-alpha.5`) renamed the id to `org.openedx.frontend.slot.catalog.catalogDataTableCourseCard.v1` with `org.openedx.frontend.slot.catalog.courseCatalogDataTableCourseCard.v1` as an alias, and renamed the props type to `CatalogDataTableCourseCardSlotProps` with `CourseCatalogDataTableCourseCardSlotProps` kept as a `@deprecated` alias. #177 put `CatalogDataTableResultCard` between `CardView` and the slot, forwarding `isLoading`. Neither added the prop.
+- The README at the base still documents it: "`isLoading?: boolean` — whether the card is in a loading state." (line 10), and the "custom component using the slot's props" example destructures it from `CatalogDataTableCourseCardSlotProps` and returns `<Card isLoading />` (lines 119 and 126). The two card view READMEs' examples pass `isLoading={false}` to `CatalogDataTableCourseCardSlot`. 8462715 removes those five lines.
+
+rpenido's reason for removing it holds at the head. Nothing has ever set it:
+
+- `CatalogDataTableSlot/index.tsx` gives `DataTable` no `isLoading`; the same at `release/ulmo.1`, at 5e4948f and at the base (no `isLoading=` in non-test `src` outside the two card components and, at the base, `CatalogDataTableResultCard`).
+- Paragon's `CardView` at `v23.23.0` reads `isLoading` from `DataTableContext` (the `DataTable` prop, default `false`). When it is set it renders `SkeletonCardComponent`, by default its own `DefaultSkeletonCardComponent`, and not `CardComponent`; otherwise `<CardComponent {...row} />`, a react-table row, which has no `isLoading`.
+- `CatalogPage.tsx` returns `<Loading />` while the query's `isLoading` is true, before the table is rendered.
+
+So at this slot the prop has been `undefined` on every render, and the new comment in the card view slot ("CardView renders its own skeletons while loading and never passes an isLoading prop here") matches Paragon. That corrects the archived #177 record, which says "`CardView` renders skeleton cards with `isLoading` and no row, so those go through `default` to the course card slot": at `v23.23.0` it does not, and the test that sentence leaned on (`renders the course card slot for loading rows without a result`) is the one de57dc2 rewords.
+
+What a slot consumer gets from the removal, read not run: nothing at run time, since the value goes from always `undefined` to absent. In types, `CatalogDataTableCourseCardSlotProps` and its deprecated alias, both exported from `src/index.ts`, lose the member, so a TypeScript site config written from the README example above no longer type-checks.
+
+Against rpenido's sentence, "Since they were introduced in previous PRs in this chain, I removed them from the slot without a version bump": true of `PathwayCard`, the two pathway card slots and `CatalogDataTableResultCard`; not true of `CatalogDataTableCourseCardSlot`, where the chain renamed the slot and forwarded the prop and did not introduce it. The body's "No behavior change" holds at run time; neither the body nor the commit message (`refactor: clean up the card slot props`, no body) says a slot prop documented since Ulmo is removed.
+
+The choices this leaves, each on its own:
+
+1. Where the course card slot's removal lives. (a) Here, as it is. (b) Its own PR: it is four lines of `CatalogDataTableCourseCardSlot/index.tsx` and the five README lines, and the rest of de57dc2 stands without it, since `CatalogDataTableResultCard` (the stack's) can stop forwarding either way.
+2. What happens to the prop. (a) Removed outright, as here. (b) Kept in `CatalogDataTableCourseCardSlotProps` as `@deprecated`, the way #174 kept the old type name, and removed later. (c) Left alone.
+3. What is said about it: the description and the commit as they are, or naming the removal of a pre-existing slot prop.
+
+Not looked into: Paragon versions other than `v23.23.0` (`package.json` allows `^23`) and the version the legacy releases used; whether anything outside this repo uses the slot with `isLoading`; the home page's `HomeCourseCardSlot`, which the body says keeps `isLoading` for the loading grid; the rest of 8462715, which by its stat also adds to the READMEs of two slots older than the stack (`HomeCourseCardSlot/README.md` +43, `HomeCoursesListSlot/README.md` +41).
