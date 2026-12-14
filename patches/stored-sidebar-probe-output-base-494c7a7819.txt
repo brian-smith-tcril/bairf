@@ -1,0 +1,4 @@
+PROBE | nothing stored | outline open: true | widget panels: 0 | stored after: null
+PROBE | COURSE_OUTLINE stored | outline open: true | widget panels: 0 | stored after: "COURSE_OUTLINE"
+PROBE | the retired widget ID stored | outline open: false | widget panels: 0 | stored after: "org.openedx.frontend.widget.learning.discussionsSidebar.v1"
+PROBE | the legacy DISCUSSIONS stored | outline open: false | widget panels: 0 | stored after: "DISCUSSIONS"
