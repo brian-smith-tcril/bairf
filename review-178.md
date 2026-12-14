@@ -94,6 +94,35 @@ Did it ever get a value, and what broke it (Brian, 2026-12-14: "dig through the 
 - How the slot came to have the prop: at #63 both `HomeCourseCardSlot` and the new slot typed their props with `CourseCardProps` (`{ original?: Course; isLoading?: boolean }`), the card component's own props type, and both READMEs carry the identical sentence. That replaces the inference in the bullet above with what the commit shows.
 - What the slot was meant to do with it is not stated in what was searched: the bodies, comments, review bodies and inline comments of #31, #33, #42, #63 and #70 for `isLoading`, `isFetching`, "skeleton" and "loading". On #63 the one match is a suggestion thread on the slot's `pluginProps` (`courseData,`); on #70 it is Brian's thread on `src/generic/course-card/index.tsx` about `original` and `isLoading` in `CourseCard`. The README sentence is the only statement of intent found.
 
+The dig done again, kept to the slot's own prop (Brian, 2026-12-14: "you were super confused when you did the previous dig apparently. try again."). Read, not run. This supersedes the timeline table above as the answer to "did it used to get a value"; that table is about `DataTable`'s prop.
+
+Three separate loading visuals exist, and the first pass mixed them:
+
+| Visual | Where it lives | What turns it on | In the catalog table |
+|---|---|---|---|
+| Whole-card skeleton | `CourseCard`: `<Card isLoading={isLoading}>`, four `react-loading-skeleton` elements (image, header, section, footer, per `CourseCard.test.tsx`) | the card's `isLoading` prop, which each card slot forwards | not reached: the slot's `isLoading` arrives `undefined` |
+| Card cap skeleton | `CourseCard`: `<Card.ImageCap skeletonDuringImageLoad>`, added in #42 with openedx/paragon#3992 | nothing from outside; Paragon's `CardImageCap` shows it until the image's `onLoad` | live, on every card while its image loads |
+| `CardView` skeleton cards | Paragon `CardView`: `skeletonCardCount` of `SkeletonCardComponent` | `DataTable`'s `isLoading` | not reached since #42: `DataTable` is given no `isLoading` |
+
+Brian, 2026-12-14, on Claude's "Nothing on the catalog page renders a card in a loading state today": "we have skeleton and the card cap skeleton". The card cap skeleton is live on every catalog card, so that sentence was wrong. Not established: which skeleton Brian's first word means, and whether he has seen skeleton cards in the table on a running build; by the code the other two are not reached there, and nothing here was run.
+
+The slot's file, at the six commits on any ref that touch it:
+
+| Commit | The slot and `isLoading` |
+|---|---|
+| 8f08693, #63 | added: `({ original: courseData, isLoading }: CourseCardProps)`, `pluginProps={{ courseData, isLoading }}`, `<CourseCard original={courseData} isLoading={isLoading} />` |
+| 3eb4e9a, #70 | own props type; `isLoading` is the first key of `courseCardProps`, which goes to `pluginProps` and is spread on `CourseCard`. The file is unchanged from here to 57259f5, the parent of #137 |
+| 5e4948f, #137 | `<PluginSlot ... pluginProps={courseCardProps}>` becomes `<Slot id=... {...slotProps}>` around `<CourseCard {...slotProps} />`. `isLoading` is read from the component's props and passed on exactly as before |
+| 49373e2 | commas to semicolons in the two types |
+| 56bc146, #174 | the renames and the alias |
+| adb7edf, #175 | the file moves, unchanged |
+
+Its callers, at the six commits where a mention of the component in non-README source changes (#63, #70, #137, #174, #175, #177): from #63 through #175 the one use is `CardComponent={...}` on `CardView`, the other hit being the barrel export; from #177 it is `<CatalogDataTableCourseCardSlot original={original} isLoading={isLoading} />` inside `CatalogDataTableResultCard`, which is itself the `CardComponent`. `legacy-mfe` has the same single `CardComponent=` use. So at every commit the slot's props are what `CardView` hands a `CardComponent`, the row.
+
+Tests: on `legacy-mfe` none renders the slot or the table's cards with `isLoading`; the `isLoading` lines in `CatalogPage.test.tsx` are the mocked search hook, `true` once, for the spinner. On `master` the one is #177's `renders the course card slot for loading rows without a result`, which calls `CatalogDataTableResultCard` directly with `isLoading: true`.
+
+Result: the slot has forwarded `isLoading` to plugins and to `CourseCard` in every version, through the conversion included, and `CourseCard` knows what to do with it. What has not existed at any commit is a caller that sets it. So it did not use to get a value; #137 did not break it and nothing on `legacy-mfe` did.
+
 What a slot consumer gets from the removal, read not run: a documented prop, which has not worked, is gone along with its README lines. At run time the value goes from always `undefined` to absent. In types, `CatalogDataTableCourseCardSlotProps` and its deprecated alias, both exported from `src/index.ts`, lose the member, so a TypeScript site config written from the README example above no longer type-checks.
 
 Against rpenido's sentence, "Since they were introduced in previous PRs in this chain, I removed them from the slot without a version bump": true of `PathwayCard`, the two pathway card slots and `CatalogDataTableResultCard`; not true of `CatalogDataTableCourseCardSlot`, where the chain renamed the slot and forwarded the prop and did not introduce it. The body's "No behavior change" holds at run time; neither the body nor the commit message (`refactor: clean up the card slot props`, no body) says a slot prop documented since Ulmo is removed.
@@ -101,7 +130,7 @@ Against rpenido's sentence, "Since they were introduced in previous PRs in this 
 The choices this leaves, each on its own:
 
 1. Where the course card slot's removal lives. (a) Here, as it is. (b) Its own PR: it is four lines of `CatalogDataTableCourseCardSlot/index.tsx` and the five README lines, and the rest of de57dc2 stands without it, since `CatalogDataTableResultCard` (the stack's) can stop forwarding either way.
-2. What happens to the prop. (a) Made to work: something has to render this slot with `isLoading`, as the home page's list does with `<HomeCourseCardSlot ... isLoading />`. Nothing on the catalog page renders a card in a loading state today (a spinner on first load, the previous cards on a refetch), so this needs a decision on when the catalog page shows loading cards at all. One route, a `SkeletonCardComponent` for `CardView` that renders this slot with `isLoading`, shows only while `DataTable`'s `isLoading` is on; that dependency is the only place the table's prop touches this. (b) Removed outright, as here. (c) Kept in `CatalogDataTableCourseCardSlotProps` as `@deprecated`, the way #174 kept the old type name, and removed later. (d) Left alone, documented and not working.
+2. What happens to the prop. (a) Made to work: something has to render this slot with `isLoading`, as the home page's list does with `<HomeCourseCardSlot ... isLoading />`. `CourseCard` already renders the whole-card skeleton when it gets the prop; in the table no caller sets it, and the cards' one loading visual there is the card cap skeleton. So this needs a decision on when the table shows a whole card as loading. One route, a `SkeletonCardComponent` for `CardView` that renders this slot with `isLoading`, shows only while `DataTable`'s `isLoading` is on; that dependency is the only place the table's prop touches this. (b) Removed outright, as here. (c) Kept in `CatalogDataTableCourseCardSlotProps` as `@deprecated`, the way #174 kept the old type name, and removed later. (d) Left alone, documented and not working.
 3. What is said about it: the description and the commit as they are, or naming the removal of a pre-existing slot prop.
 
 Not looked into: Paragon versions other than `v23.18.2`, `v23.19.2` and `v23.23.0` (`package.json` allows `^23`); whether anything outside this repo uses the slot with `isLoading`; `HomeCourseCardSlot` beyond the one call that sets `isLoading`; the rest of 8462715, which by its stat also adds to the READMEs of two slots older than the stack (`HomeCourseCardSlot/README.md` +43, `HomeCoursesListSlot/README.md` +41).
