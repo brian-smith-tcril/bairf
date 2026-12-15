@@ -9,7 +9,7 @@ The `Included in` strip on the course card renders larger than the Figma design.
 | Text | 18px | 13.5px | 12px |
 | Icon | 24px | 16px | 16px |
 | `+N` trigger height | 26px | 22px | 20px |
-| Separator line to badge | 18px | 14px | 5px |
+| Separator line to badge | 18px | 14px | about 10px |
 | Dropdown text | 15.75px | 13.5px | 12px |
 
 None of the suggestions adds a style rule. They are utility classes (`x-small`, `py-1.5`, `py-0 px-1`) and `size="xs"` on the `Icon`, and three declarations come out of `InfoStrip.scss`.
