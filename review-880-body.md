@@ -20,11 +20,11 @@ It is not 1:1 with the design: the count badge and the separator line are still 
 
 **At 4c05df2**
 
-IMAGE: images/880-strip-open-before.png
+<img width="1835" height="448" alt="880-strip-open-before" src="https://github.com/user-attachments/assets/a9bad3fa-29cc-40c6-9acc-bc8f739d493c" />
 
 **With the suggestions**
 
-IMAGE: images/880-strip-open-after.png
+<img width="1835" height="448" alt="880-strip-open-after" src="https://github.com/user-attachments/assets/036bc4bc-4f4f-4f57-b31f-c17499a9c6d4" />
 
 </details>
 
