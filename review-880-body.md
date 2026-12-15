@@ -8,13 +8,13 @@ The `Included in` strip on the course card renders larger than the Figma design.
 | Strip height | 56px | 33px (34px with a `+N` trigger) | 30px |
 | Text | 18px | 13.5px | 12px |
 | Icon | 24px | 16px | 16px |
-| `+N` trigger | 62.5 × 26px | 54.5 × 22px | 36 × 20px |
-| Separator to badge | 18px | 14px | 5px |
+| `+N` trigger height | 26px | 22px | 20px |
+| Separator line to badge | 18px | 14px | 5px |
 | Dropdown text | 15.75px | 13.5px | 12px |
 
 None of the suggestions adds a style rule. They are utility classes (`x-small`, `py-1.5`, `py-0 px-1`) and `size="xs"` on the `Icon`, and three declarations come out of `InfoStrip.scss`.
 
-It is not 1:1 with the design, as the table shows, and the count badge is 20px against the design's 16px. `x-small` is the style the design names for the dropdown's text ("Body/Extra Small"); it is 12px in the Figma and 13.5px in Paragon's CSS.
+It is not 1:1 with the design: the count badge and the separator line are still a little larger than the design's.
 
 **At 4c05df2**
 
