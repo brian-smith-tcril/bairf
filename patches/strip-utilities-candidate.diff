@@ -1,0 +1,81 @@
+diff --git a/src/components/InfoStrip/InfoStrip.scss b/src/components/InfoStrip/InfoStrip.scss
+index 0b6f578..ece66f3 100644
+--- a/src/components/InfoStrip/InfoStrip.scss
++++ b/src/components/InfoStrip/InfoStrip.scss
+@@ -1,14 +1,9 @@
+ .info-strip {
+-  min-height: 3.5rem;
+-
+   .info-strip-container {
+     position: relative;
+     flex: 1;
+     min-width: 0;
+     overflow: hidden;
+-    // The vertical space of the strip. It is inside the container, which hides its overflow,
+-    // so that the focus ring of the "+N" trigger, drawn around the button, is not cut.
+-    padding-block: 0.5rem;
+   }
+ 
+   .info-strip-label {
+@@ -33,8 +28,6 @@
+   }
+ 
+   .info-strip-trigger {
+-    padding: 0.125rem 0.5rem;
+-
+     .badge {
+       display: inline-flex;
+       align-items: center;
+diff --git a/src/components/InfoStrip/InfoStrip.tsx b/src/components/InfoStrip/InfoStrip.tsx
+index 8737aa5..8326cfa 100644
+--- a/src/components/InfoStrip/InfoStrip.tsx
++++ b/src/components/InfoStrip/InfoStrip.tsx
+@@ -30,11 +30,11 @@ export const InfoStrip = ({ label, items, getMoreItemsLabel }: InfoStripProps) =
+   } = useVisibleItems(items);
+ 
+   return (
+-    <div className="info-strip d-flex align-items-center w-100 bg-dark-100 px-1.5">
++    <div className="info-strip d-flex align-items-center w-100 bg-dark-100 px-1.5 x-small">
+       <div className="text-gray-500 flex-shrink-0 ml-2 mr-1">
+         {label}
+       </div>
+-      <div ref={containerRef} className="info-strip-container d-flex align-items-center">
++      <div ref={containerRef} className="info-strip-container d-flex align-items-center py-1.5">
+         {visibleItems.map((item) => (
+           <span key={item.id} className="info-strip-label">{item.label}</span>
+         ))}
+diff --git a/src/components/InfoStrip/MoreItemsPopover.tsx b/src/components/InfoStrip/MoreItemsPopover.tsx
+index 5ca88d8..3607d67 100644
+--- a/src/components/InfoStrip/MoreItemsPopover.tsx
++++ b/src/components/InfoStrip/MoreItemsPopover.tsx
+@@ -26,7 +26,7 @@ export const MoreItemsPopover = ({ items, label }: MoreItemsPopoverProps) => {
+           size="sm"
+           iconAfter={ArrowDropDown}
+           // Keeps the pressed look while the popup is open
+-          className={classNames('info-strip-trigger', { active: isOpen })}
++          className={classNames('info-strip-trigger py-0 px-1', { active: isOpen })}
+           aria-label={label}
+           aria-expanded={isOpen}
+           onClick={open}
+@@ -42,7 +42,7 @@ export const MoreItemsPopover = ({ items, label }: MoreItemsPopoverProps) => {
+         // The strip hides its overflow, so the popup is rendered outside of it
+         withPortal
+       >
+-        <div className="bg-white px-4 py-3 rounded shadow small">
++        <div className="bg-white px-4 py-3 rounded shadow x-small">
+           <ul className="mb-0 pl-3">
+             {items.map((item) => (
+               <li key={item.id}>{item.label}</li>
+diff --git a/src/containers/CourseCard/components/CourseCardPathways/index.tsx b/src/containers/CourseCard/components/CourseCardPathways/index.tsx
+index d620250..5be7be0 100644
+--- a/src/containers/CourseCard/components/CourseCardPathways/index.tsx
++++ b/src/containers/CourseCard/components/CourseCardPathways/index.tsx
+@@ -26,7 +26,7 @@ export const CourseCardPathways = ({ cardId }: { cardId: string }) => {
+       label={(
+         <Stack direction="horizontal" gap={1}>
+           <FormattedMessage {...messages.includedIn} />
+-          <Icon className="text-info-900" src={FilterNone} />
++          <Icon className="text-info-900" src={FilterNone} size="xs" />
+         </Stack>
+       )}
+       items={items}

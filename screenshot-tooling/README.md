@@ -1,0 +1,9 @@
+# Scripted renders for the #880 review
+
+Scripted, not done by hand: `strip-shot.mjs` drives a headless Chrome over the DevTools protocol, loads the dashboard, evaluates `measure-strip.js` in the page until two readings agree, prints the strip's boxes as JSON and saves a screenshot of the whole page at device pixel ratio 2. Adapted from `screenshot-tooling/shot.mjs` in the `review-archive/frontend-app-learner-dashboard-878` tag.
+
+- Browser: `flatpak run com.google.Chrome --headless=new --remote-debugging-port=9222 --user-data-dir=<a scratch directory> --no-first-run --hide-scrollbars --host-resolver-rules="MAP *.local.openedx.io 127.0.0.1, MAP local.openedx.io 127.0.0.1" about:blank`.
+- App: `npm run dev` (port 1996) in the code worktree, the same server Brian looks at in his own browser.
+- No backend, no sign-in, and only for a URL with `?harness`: `harnessInit.ts` (six made-up courses) goes to `src/data/services/lms/`, and the `initializeList` hunk of `patches/worktree-at-4c05df2de5.patch` returns it when `window.location.search` contains `harness`, so a signed-in browser on the same server keeps its real courses. `strip-shot.mjs` sets a made-up, unsigned `edx-jwt-cookie-header-payload` cookie, which is all frontend-base's `authenticatedLoader` reads. The pathways are the PR's own mock (`__mocks__/pathways.ts`), through the body's dummy-data edit.
+- `render.sh <name> [<n> | f<n>]`: one render at 1440 wide into `shots/` (not committed), a one-line summary per card, and `crop-strips.sh` stacks the top 100px of every card with a strip. `<n>` opens card n's dropdown first; `f<n>` shows its trigger's focus ring through Paragon's `.focus` class (a background tab does not match `:focus`).
+- `harnessInit.ts` in `src/` fails `npm run lint` (713 quote errors, all in that file); it is throwaway.

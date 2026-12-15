@@ -175,3 +175,21 @@ Not from this entry's files: design note 3 in the first picture, "The strip list
 2026-12-15, Brian: "i think we can probably use utility classes to get this looking better, go ahead and start making local changes so we can get it matching the figma better". Local, uncommitted edits in the code worktree, one per step while he watches the dev server; the running set is `patches/worktree-at-4c05df2de5.patch`, beside the dummy-data edit.
 
 - Step 1: `x-small` added to the root `div` of `InfoStrip` (`InfoStrip.tsx` line 33). Paragon's `.x-small` is `font-size: 75% !important`, 13.5px under the 18px body, the nearest class to the picture's 12 to 13px. Not yet looked at by Brian.
+- Brian's look at step 1 (his screenshot of his first card, pasted in chat): "this looks *rough*", and "you probably want to get something put together so you can render a card with the strip and look at it". With only the text smaller, the 56px strip, the 24px icon and the 26px trigger stand out more.
+
+Scripted renders from here on (`screenshot-tooling/`, its README; a headless Chrome on the same dev server with made-up courses behind `?harness`, nobody clicking through; Brian's signed-in page keeps his own two courses). Kept in `images/`: `strip-x-small-only-1440.png` (step 1), `strip-local-utilities-1440.png` and `strip-local-utilities-open-1440.png` (the set below). The set of local edits that came out of it is `patches/strip-utilities-candidate.diff`, six changes, no SCSS added and three custom declarations removed:
+
+| change | measured in the render | picture |
+|---|---|---|
+| `x-small` on the root of `InfoStrip` | text 18px to 13.5px | 12 to 13px |
+| `size="xs"` on the `Icon` in `CourseCardPathways/index.tsx` | icon 24px to 16px | 16 to 18px |
+| `min-height: 3.5rem` removed | with the two rows below, the strip is 33px with no trigger and 34px with one (was 56px) | 30 to 34px |
+| `py-1.5` on `.info-strip-container`, in place of `padding-block: 0.5rem` | 6px above and below, not 8px; the trigger's focus ring (5px beyond the button) is whole in the render | |
+| `py-0 px-1` on the trigger, in place of `padding: 0.125rem 0.5rem` | trigger 26px to 22px tall, so it stops being 5px taller than a text line; line to badge 18px to 14px | 10 to 11px |
+| `x-small` for `small` on the dropdown's wrapper | dropdown text 15.75px to 13.5px, the strip's size | the dropdown's text is the strip's size |
+
+Tried and dropped: `size="inline"` on the trigger. It leaves the trigger 26px (the badge box sets the height) and shrinks the arrow to 10.8px, where the picture's is about 20px.
+
+Still different from the picture and not reachable with a utility class: the badge is 20px (16 to 18px; `.badge` `height: 1.25rem`); the line before the trigger is the trigger's height, 22px (14 to 16px); the last label to the line is 12px (8 to 9px; `.info-strip-more` `margin-inline-start: 0.75rem`); the `•` and the dropdown's markers are rgb(69, 69, 69), the body color, where the picture's take the pathway's color (the contract, above). Also seen: at a 420px viewport (card 356px) no label fits and every pathway is in the dropdown, which is the hook's rule and not changed by this.
+
+Run with the edits in place: the four test files under `src/components/InfoStrip` and `CourseCardPathways` pass (25 tests); `npm run lint` reports only the throwaway `harnessInit.ts`. Not looked at by Brian yet.
