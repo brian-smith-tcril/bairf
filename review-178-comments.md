@@ -1,17 +1,27 @@
 # Review comments for openedx/frontend-app-catalog#178
 
-Anchors refer to head `84627152ac`. The five comments below were drafted by Claude on Brian's word (2026-12-14) and went up on his word ("go ahead and put up the draft review and i'll make sure it looks good on gh") on 2026-12-15 at about 04:45 UTC as one pending review, 6344607447 (node `PRR_kwDOOlAPAs8AAAABeisG1w`), one call per comment. The review is unsubmitted: only Brian sees it, and he submits it himself. Read back from GitHub after the last call: state `PENDING`, commit 84627152ac, five comments at the anchors below, each body equal to its draft (plus a trailing newline), review body empty. Brian read sections 1 and 2 in chat first: "both of those look good"; sections 3 to 5 were shown to him in chat. A sixth draft, on the home pathway README's "renders its own skeleton cards" (line 23), was dropped on his word the same day (entry 4). Status per comment: `draft`, then `pending <thread url>` while the review is unsubmitted, then `posted <thread url>`.
+Anchors refer to head `84627152ac`. The five comments below were drafted by Claude on Brian's word (2026-12-14) and went up on his word ("go ahead and put up the draft review and i'll make sure it looks good on gh") on 2026-12-15 at about 04:45 UTC as one pending review, 6344607447 (node `PRR_kwDOOlAPAs8AAAABeisG1w`), one call per comment. Brian submitted it himself on 2026-12-15 04:58 UTC as a comment review, https://github.com/openedx/frontend-app-catalog/pull/178#pullrequestreview-6344607447, with the five comments as they stood (each read back equal to its draft, comment 4 in its edited form). Read back from GitHub after the last call: state `PENDING`, commit 84627152ac, five comments at the anchors below, each body equal to its draft (plus a trailing newline), review body empty. Brian read sections 1 and 2 in chat first: "both of those look good"; sections 3 to 5 were shown to him in chat. A sixth draft, on the home pathway README's "renders its own skeleton cards" (line 23), was dropped on his word the same day (entry 4). Status per comment: `draft`, then `pending <thread url>` while the review is unsubmitted, then `posted <thread url>`.
 
 ## Review summary
 
-Status: not written; the pending review has no body. On #177 the summary was Brian's own text and each Claude comment carried its own note block; the comments below follow that, and no summary is drafted until he asks. He types it in the submit dialog. Entry 1 went up as his own PR comment (https://github.com/openedx/frontend-app-catalog/pull/178#issuecomment-7714823857), outside any review.
+Status: submitted by Brian on 2026-12-15 04:58 UTC as a comment review, https://github.com/openedx/frontend-app-catalog/pull/178#pullrequestreview-6344607447. The body is his own text, typed in the submit dialog and not drafted here; each Claude comment carries its own note block, as on #177.
+
+> Overall this is looking great!
+>
+> I went through this with claude and it found a few things. I reviewed the claude findings and had it post inline comments for the ones that made sense to me/I agreed with.
+>
+> It also found a couple places where "course catalog" is being used. I'll make a follow-up issue to do a sweep for those to keep this PR more focused.
+>
+> It also found a preexisting issue with slot README examples replacing the app's slot operations. I'll make a follow-up issue for that one too.
+
+Entry 1 went up earlier as his own PR comment (https://github.com/openedx/frontend-app-catalog/pull/178#issuecomment-7714823857), outside this review.
 
 ## 1. The new-id example sends every result to the course card slot
 
 File: `src/slots/CourseCatalogDataTableSlots/CatalogDataTableCardViewSlot/README.md`
 Lines: 114 to 116 (the `<CatalogDataTableCourseCardSlot` element in the props example, down to `original={course}`), side RIGHT. These are context lines of the hunk that removes `isLoading={false}`; the PR did not write them
 Ledger: entry 3, failure 1, fix (c)
-Status: pending https://github.com/openedx/frontend-app-catalog/pull/178#discussion_r4924407172 (added by Claude on Brian's word, 2026-12-15 04:45 UTC, creating his pending review 6344607447 at 84627152ac; body verbatim)
+Status: posted https://github.com/openedx/frontend-app-catalog/pull/178#discussion_r4924407172 (added by Claude on Brian's word, 2026-12-15 04:45 UTC, creating his pending review 6344607447 at 84627152ac; body verbatim; submitted by Brian 2026-12-15 04:58 UTC)
 
 Diff context (`>` marks the anchor lines):
 
@@ -61,7 +71,7 @@ Left out on purpose:
 File: `src/slots/CourseCatalogDataTableSlots/CatalogDataTableCardViewSlot/README.courseCatalogDataTableCardView.v1.md`
 Lines: 113 (`original={course}` in the props example), side RIGHT. A context line of the hunk that removes `isLoading={false}`; the PR did not write it
 Ledger: entry 3, failure 2
-Status: pending https://github.com/openedx/frontend-app-catalog/pull/178#discussion_r4924407842 (added by Claude on Brian's word, 2026-12-15 04:45 UTC, to his pending review 6344607447 at 84627152ac; body verbatim)
+Status: posted https://github.com/openedx/frontend-app-catalog/pull/178#discussion_r4924407842 (added by Claude on Brian's word, 2026-12-15 04:45 UTC, to his pending review 6344607447 at 84627152ac; body verbatim; submitted by Brian 2026-12-15 04:58 UTC)
 
 Diff context (`>` marks the anchor line):
 
@@ -109,7 +119,7 @@ Left out on purpose (Brian, 2026-12-14: note the error, leave the fix open): the
 File: `src/slots/CourseCatalogDataTableSlots/CatalogDataTableCardViewSlot/CatalogDataTablePathwayCardSlot/README.md`
 Lines: 23 (the second paragraph of the description; a line this PR adds), side RIGHT
 Ledger: entry 4, first bullet
-Status: pending https://github.com/openedx/frontend-app-catalog/pull/178#discussion_r4924408407 (added by Claude on Brian's word, 2026-12-15 04:46 UTC, to his pending review 6344607447 at 84627152ac; body verbatim)
+Status: posted https://github.com/openedx/frontend-app-catalog/pull/178#discussion_r4924408407 (added by Claude on Brian's word, 2026-12-15 04:46 UTC, to his pending review 6344607447 at 84627152ac; body verbatim; submitted by Brian 2026-12-15 04:58 UTC)
 
 Diff context (`>` marks the anchor line):
 
@@ -141,7 +151,7 @@ Removed from the body, 2026-12-14, after Brian asked "does it actually i don't r
 File: `src/slots/CourseCatalogDataTableSlots/CatalogDataTableCardViewSlot/index.tsx`
 Lines: 29 to 30 (the sentence this PR adds to the doc comment), side RIGHT
 Ledger: entry 4, second bullet
-Status: pending https://github.com/openedx/frontend-app-catalog/pull/178#discussion_r4924409016 (added by Claude on Brian's word, 2026-12-15 04:46 UTC, to his pending review 6344607447 at 84627152ac; body verbatim)
+Status: posted https://github.com/openedx/frontend-app-catalog/pull/178#discussion_r4924409016 (added by Claude on Brian's word, 2026-12-15 04:46 UTC, to his pending review 6344607447 at 84627152ac; body verbatim; submitted by Brian 2026-12-15 04:58 UTC)
 
 Diff context (`>` marks the anchor lines):
 
@@ -178,7 +188,7 @@ Edited in place in the pending review, 2026-12-15 (GraphQL `updatePullRequestRev
 File: `src/slots/HomePathwayCardSlot/README.md`
 Lines: 29 (the image line for `screenshot_default.png`, the first of the eight; a line this PR adds), side RIGHT
 Ledger: entry 5
-Status: pending https://github.com/openedx/frontend-app-catalog/pull/178#discussion_r4924409550 (added by Claude on Brian's word, 2026-12-15 04:46 UTC, to his pending review 6344607447 at 84627152ac; body verbatim)
+Status: posted https://github.com/openedx/frontend-app-catalog/pull/178#discussion_r4924409550 (added by Claude on Brian's word, 2026-12-15 04:46 UTC, to his pending review 6344607447 at 84627152ac; body verbatim; submitted by Brian 2026-12-15 04:58 UTC)
 
 Diff context (`>` marks the anchor line):
 
