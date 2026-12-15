@@ -44,7 +44,9 @@ Brian's read, 2026-12-15 after the `isCourse` check: "178 should be good to go" 
 
 Merged. Brian approved at 2026-12-15 19:52 UTC (https://github.com/openedx/frontend-app-catalog/pull/178, his latest review, state approved) and merged at 19:53 UTC: a squash under the PR title, cf1158c17f on `master`, parent 7c21f713d2, with the branch head c1402907fb still two commits behind `master`, so past the up-to-date rule (the facts he had are in the paragraph above). He is watching `master`'s CI himself.
 
-The code worktree is at c1402907fb, clean. Left in this effort, on Brian's word of 19:54 UTC ("next we should make the follow-up issues i mentioned"): the two follow-up issues (entries 6 and 7). Also his: the entry for the `isLoading` removal in #184 (entry 1). `bin/review close frontend-app-catalog-178 merged` waits for the issues, which are drafted in this worktree.
+The two follow-up issues are up, created by Claude on Brian's word on 2026-12-15, each body read back equal to its draft: https://github.com/openedx/frontend-app-catalog/issues/193 (`Final "course catalog" terminology sweep`, entry 6) and https://github.com/openedx/frontend-app-catalog/issues/194 (`Slot README examples replace the catalog app's own slot operations`, entry 7). Both are `in-review` in `UPSTREAM.md`: the bodies can still move on his comments, and neither is settled.
+
+The code worktree is at c1402907fb, clean. Left for Brian: his read of the two issues on GitHub and the word that settles each; the entry for the `isLoading` removal in #184 (entry 1); then `bin/review close frontend-app-catalog-178 merged`, which removes this worktree and the code worktree.
 
 ## Passes
 
@@ -310,7 +312,7 @@ Rests on: the ten PNGs 8462715 adds; `src/assets/images/placeholder-image.svg` a
 ### 6. Small things in the new READMEs
 
 Status: not raised on this PR. Decided (Brian, 2026-12-14): the "Course catalog" wording (first bullet) goes to a follow-up issue, "something like a 'final course catalog terminology sweep' because we still have directory names using it too". His review summary of 2026-12-15 04:58 UTC says so in public: "It also found a couple places where \"course catalog\" is being used. I'll make a follow-up issue to do a sweep for those to keep this PR more focused." No issue is drafted; issue drafting is gated on his word. The open #190 (his, from the review of #177) covers four user-facing messages that say "course" where results include pathways, not the "Course catalog" naming in docs and directory names. The other four bullets stay parked
-Upstream: unpublished `issue-body-course-catalog-sweep.md` (drafted by Claude 2026-12-15 on Brian's word after the merge, title `Final "course catalog" terminology sweep`; the inventory is at `master` cf1158c17f and is wider than this entry's first bullet: 9 lines of text and 9 example widget ids in current-id READMEs, the directory `src/slots/CourseCatalogDataTableSlots/`, and the three deprecated-id pages listed as undecided)
+Upstream: openedx/frontend-app-catalog#193 (in review), body in `issue-body-course-catalog-sweep.md` (drafted by Claude 2026-12-15 on Brian's word after the merge, title `Final "course catalog" terminology sweep`; the inventory is at `master` cf1158c17f and is wider than this entry's first bullet: 9 lines of text and 9 example widget ids in current-id READMEs, the directory `src/slots/CourseCatalogDataTableSlots/`, and the three deprecated-id pages listed as undecided)
 Rests on: the files named in each bullet at 84627152ac; `gh issue list` and #190's body, read 2026-12-14
 
 All from this change.
@@ -324,7 +326,7 @@ All from this change.
 ### 7. Every README example replaces the app's own slot operations
 
 Status: not raised on this PR. Decided (Brian, 2026-12-14): a follow-up issue, "since it's reaching well beyond this PR". His review summary of 2026-12-15 04:58 UTC says so in public: "It also found a preexisting issue with slot README examples replacing the app's slot operations. I'll make a follow-up issue for that one too." No issue is drafted; issue drafting is gated on his word, and the unchecked point below (what frontend-base's docs say) comes before a draft. No open issue covers it: #135 is about one legacy README example whose props never reached the plugin. Pre-existing and repo-wide; read from the code, not rendered
-Upstream: unpublished `issue-body-readme-examples-app-slots.md` (drafted by Claude 2026-12-15 on Brian's word after the merge, title `Slot README examples replace the catalog app's own slot operations`)
+Upstream: openedx/frontend-app-catalog#194 (in review), body in `issue-body-readme-examples-app-slots.md` (drafted by Claude 2026-12-15 on Brian's word after the merge, title `Slot README examples replace the catalog app's own slot operations`)
 Rests on: `src/app.ts`, `src/slots.tsx`, `src/widgets/CatalogHeader/app.tsx`, `site.config.dev.tsx` at 84627152ac; `git grep -e '\.\.\.catalogApp,'` over `src/slots` at f728269054 and at the head; `git log --diff-filter=A` for `src/slots.tsx`; the ten new screenshots and `src/slots/HomeCourseCardSlot/images/screenshot_custom_simple.png`
 
 - `catalogApp` has slot operations of its own. `src/app.ts` sets `slots` from `src/slots.tsx`, which is `catalogHeaderApp.slots`: four header links (`headerLinkCourses.v1`, `headerLinkPrograms.v1`, `headerLinkDiscover.v1`, `headerLinkExploreCourses.v1`) and `helpButtonSlotOperation`.
