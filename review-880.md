@@ -42,6 +42,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 |------|------|------|-------|---------|
 | 2026-12-11 | 73ed8b0f75 | 10718c1f72 | effort opened after Brian's comment: the PR body, the three review threads, the own range's commit list and file stat (f9605debd3..10718c1f72), `CourseCardPathways/index.tsx` lines 1 to 29 (the comment's hunk), openedx/paragon#4607, CI checks. The diff not read, not run, suite not run | comment review by Brian, https://github.com/openedx/frontend-app-learner-dashboard/pull/880#pullrequestreview-6302102274 (16:10 UTC, before the effort opened): one inline comment (entry 1) |
 | 2026-12-14 | 73ed8b0f75 | 10718c1f72 | no sync (row added by hand; head unchanged). In progress, Brian leading: `CourseCardPathways/index.tsx`, `hooks.ts`, `MorePathwaysPopover.tsx`, `index.scss` and `messages.ts` whole, and the `CourseCard/index.jsx` hunk, against openedx/frontend-app-learning `src/generic/info-strip/` and `src/pathways/pathways-strip/` at `master` 065bc3a90c (entry 2). Tests and the data layer not read, not run | comment review by Brian, https://github.com/openedx/frontend-app-learner-dashboard/pull/880#pullrequestreview-6334886607 (16:38 UTC): one inline comment (entry 2), https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4916417634. The pass stops there on his word; the eleven files outside `CourseCardPathways/` are left for after the split |
+| 2026-12-15 | 73ed8b0f75 | 4c05df2de5 | | |
 
 ## Ledger
 
