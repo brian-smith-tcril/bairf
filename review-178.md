@@ -26,7 +26,9 @@ No dealbreaker in what the PR changes: de57dc2 does what the #175 and #176 recor
 
 2026-12-14, after the pass: Brian asked whether the card view examples could render the exported `CatalogDataTableResultCard` in place of the course card slot. Compiled both (entry 3, fix (c)): on the new-id page the example then type-checks and does what line 17 says; on the deprecated page it does not, because the rows' `type: string` fails against the union as well. Brian's direction in chat the same day, not yet a comment: the new-id example can use `CatalogDataTableResultCard`; the deprecated example keeps `CatalogDataTableCourseCardSlot` directly (that id only ever gets courses); and the deprecated page gets a comment that notes the type error and leaves the fix open. Both are drafted in `review-178-comments.md` (sections 1 and 2), not posted; no review summary is drafted.
 
-Waiting on Brian: his read of the two drafts and the word to put them up as a pending review; whether entries 4 to 6 go to rpenido; whether entry 7 becomes a follow-up issue. Waiting on rpenido: whatever he changes in answer to Brian's comment.
+Brian's sort of the rest, 2026-12-14: entries 4 and 5 are raised on this PR (drafted, sections 3 to 6 of `review-178-comments.md`); entries 6 and 7 become follow-up issues, 6 as a "final course catalog terminology sweep" that also covers directory names. He read sections 1 and 2 ("both of those look good"); sections 3 to 6 are unread. Neither issue is drafted.
+
+Waiting on Brian: his read of sections 3 to 6; the word to put the six up as a pending review; the word to start either follow-up issue; the review summary, which is his own text. Waiting on rpenido: whatever he changes in answer to Brian's comment.
 
 ## Passes
 
@@ -255,7 +257,7 @@ Checked by reading, and fine:
 
 ### 4. Are the new "renders its own skeletons" sentences true?
 
-Status: open, small (Claude's read, 2026-12-14; nothing drafted)
+Status: three comments drafted on Brian's word (2026-12-14), not posted: `review-178-comments.md` sections 3 (the data table pathway README), 4 (the doc comment) and 5 (the home pathway README). Decided (Brian, 2026-12-14): raise it on this PR, "as part of the 'we don't pass isLoading so let's not pretend we do' thing"
 Rests on: `CatalogDataTablePathwayCardSlot/README.md` line 23, `HomePathwayCardSlot/README.md` line 23, `HomeCourseCardSlot/README.md` line 20, `CatalogDataTableCardViewSlot/index.tsx` lines 26 to 31, `src/home/components/catalog-list/CatalogList.tsx` lines 47 to 59 at 84627152ac; entry 1
 
 All three sentences and the comment are from this change.
@@ -267,7 +269,7 @@ All three sentences and the comment are from this change.
 
 ### 5. Do the new screenshots show the app at this head?
 
-Status: open, small (Claude's read, 2026-12-14; measured from the PNG files, nothing rendered here; nothing drafted)
+Status: comment drafted on Brian's word (2026-12-14), not posted: `review-178-comments.md` section 6. Decided (Brian, 2026-12-14): "worth bringing up here". Measured from the PNG files, three of them also looked at; nothing rendered here
 Rests on: the ten PNGs 8462715 adds; `src/assets/images/placeholder-image.svg` at 84627152ac and `src/assets/images/no-course-image.svg` at 73d4028^; `src/generic/course-card/index.tsx` lines 56 to 59; `src/widgets/CatalogHeader/messages.js`; `magick ... -format '%[hex:p{x,y}]'` at a point inside the first course card's image cap; the archived `review-176.md` entry 12
 
 8462715 adds ten screenshots (the State of this record said eight until this pass): four each for the two pathway slots, and `screenshot_custom_wrap.png` for `HomeCourseCardSlot` and `HomeCoursesListSlot`.
@@ -280,8 +282,8 @@ Rests on: the ten PNGs 8462715 adds; `src/assets/images/placeholder-image.svg` a
 
 ### 6. Small things in the new READMEs
 
-Status: parked (Claude's list, 2026-12-14)
-Rests on: the files named in each bullet at 84627152ac
+Status: not raised on this PR. Decided (Brian, 2026-12-14): the "Course catalog" wording (first bullet) goes to a follow-up issue, "something like a 'final course catalog terminology sweep' because we still have directory names using it too". No issue is drafted; issue drafting is gated on his word. The open #190 (his, from the review of #177) covers four user-facing messages that say "course" where results include pathways, not the "Course catalog" naming in docs and directory names. The other four bullets stay parked
+Rests on: the files named in each bullet at 84627152ac; `gh issue list` and #190's body, read 2026-12-14
 
 All from this change.
 
@@ -293,7 +295,7 @@ All from this change.
 
 ### 7. Every README example replaces the app's own slot operations
 
-Status: open, pre-existing and repo-wide; Brian's pick between nothing, a note here and a follow-up issue (Claude's read, 2026-12-14; read from the code, not rendered)
+Status: not raised on this PR. Decided (Brian, 2026-12-14): a follow-up issue, "since it's reaching well beyond this PR". No issue is drafted; issue drafting is gated on his word, and the unchecked point below (what frontend-base's docs say) comes before a draft. No open issue covers it: #135 is about one legacy README example whose props never reached the plugin. Pre-existing and repo-wide; read from the code, not rendered
 Rests on: `src/app.ts`, `src/slots.tsx`, `src/widgets/CatalogHeader/app.tsx`, `site.config.dev.tsx` at 84627152ac; `git grep -e '\.\.\.catalogApp,'` over `src/slots` at f728269054 and at the head; `git log --diff-filter=A` for `src/slots.tsx`; the ten new screenshots and `src/slots/HomeCourseCardSlot/images/screenshot_custom_simple.png`
 
 - `catalogApp` has slot operations of its own. `src/app.ts` sets `slots` from `src/slots.tsx`, which is `catalogHeaderApp.slots`: four header links (`headerLinkCourses.v1`, `headerLinkPrograms.v1`, `headerLinkDiscover.v1`, `headerLinkExploreCourses.v1`) and `helpButtonSlotOperation`.
