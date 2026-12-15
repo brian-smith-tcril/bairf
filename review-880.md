@@ -32,6 +32,8 @@ The branch is rebased onto #879's last unsquashed head 36404fcacf, not onto `mas
 
 GitHub at 05:01 UTC: head 4c05df2de5, 48 files, +1753/-8 against `master` (63408c7853, unchanged), conflicting, check rollup success, review decision review required, reviews requested of kdmccormick and Brian, labels "product review", "open-source-contribution" and "waiting for eng review", four threads, all unresolved (rpenido's two, outdated; entry 1's and entry 2's, each with ChrisChV's reply as the last word). The PR body was last edited 2026-12-10 22:24 UTC, before the split. openedx/paragon#4607 not updated since 2026-12-11 17:17 UTC. #881 above it still carries this PR's old commits (1b65259, 10718c1). Waiting on Brian: `bin/review sync`, the read of 4c05df2 against entry 2, and the pass over the eleven files left outside `CourseCardPathways/`. Waiting on ChrisChV: the rebase onto `master`.
 
+2026-12-15 15:43 UTC, from GitHub only: no push, comment, review or thread reply since. Head 4c05df2de5, conflicting with `master`, check rollup success (one check), review decision review required, reviews requested of kdmccormick and Brian, labels unchanged, four threads unresolved, ChrisChV's reply the last word on each. Waiting on Brian and on ChrisChV as above.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
