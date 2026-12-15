@@ -1,6 +1,6 @@
 # Review comments for openedx/frontend-app-learner-dashboard#880
 
-Anchors refer to head `4c05df2de5`. Drafted by Claude on 2026-12-15 on Brian's word: "leaving a review with those suggestions and comparison shots would be good. i want to note that you were able to match it without using too much from a custom styles (stylesheets or utility classes) perspective, and that from a paragon component perspective this shows a need for size variants (either smaller baked into a 'we're using this in a card' version or just a size prop like icon has). this one can be a review with the full disclaimer coming from you". Nothing is on GitHub yet. Status per comment: `draft`, then `pending <thread url>` while the review is unsubmitted, then `posted <thread url>`.
+Anchors refer to head `4c05df2de5`. Drafted by Claude on 2026-12-15 on Brian's word: "leaving a review with those suggestions and comparison shots would be good. i want to note that you were able to match it without using too much from a custom styles (stylesheets or utility classes) perspective, and that from a paragon component perspective this shows a need for size variants (either smaller baked into a 'we're using this in a card' version or just a size prop like icon has). this one can be a review with the full disclaimer coming from you". The six comments went up on Brian's word ("yeah, put them up as a pending review") on 2026-12-15 at about 19:22 UTC as one pending review, 6358500496 (node `PRR_kwDOHcaPgc8AAAABev8EkA`), one call per comment: the first through REST `POST pulls/880/reviews` with no event, the other five through GraphQL `addPullRequestReviewThread`. Read back from GitHub at 19:23 UTC: state `PENDING`, commit 4c05df2de5, six comments at the anchors below, none outdated, each body equal to its draft, review body empty. Brian submits it himself and pastes the summary. Status per comment: `draft`, then `pending <thread url>` while the review is unsubmitted, then `posted <thread url>`.
 
 The six suggestions together are `patches/strip-utilities-candidate.diff`, the set Brian looked at on his own page ("it isn't a perfect 1:1 with figma but it does look a lot better now"). Each suggestion block below replaces its anchor lines with the candidate's lines, so accepting all six gives that diff.
 
@@ -75,7 +75,7 @@ Left out on purpose:
 File: `src/components/InfoStrip/InfoStrip.tsx`
 Lines: 33 to 37 (the strip's root `div`, the lead-in `div`, and the container `div`), side RIGHT
 Ledger: entry 4
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4935387389 (added by Claude on Brian's word, 2026-12-15 19:22 UTC, creating his pending review 6358500496 at 4c05df2de5; body verbatim)
 
 Diff context (`>` marks the anchor lines):
 
@@ -113,7 +113,7 @@ Diff context (`>` marks the anchor lines):
 File: `src/components/InfoStrip/InfoStrip.scss`
 Lines: 2 to 11 (`min-height: 3.5rem` down to `padding-block: 0.5rem`), side RIGHT
 Ledger: entry 4
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4935388975 (added by Claude on Brian's word, 2026-12-15 19:22 UTC, to his pending review 6358500496 at 4c05df2de5; body verbatim)
 
 Diff context (`>` marks the anchor lines):
 
@@ -154,7 +154,7 @@ Diff context (`>` marks the anchor lines):
 File: `src/components/InfoStrip/InfoStrip.scss`
 Lines: 36 to 37 (`padding: 0.125rem 0.5rem;` and the blank line under it), side RIGHT
 Ledger: entry 4
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4935390118 (added by Claude on Brian's word, 2026-12-15 19:22 UTC, to his pending review 6358500496 at 4c05df2de5; body verbatim)
 
 Diff context (`>` marks the anchor lines):
 
@@ -182,7 +182,7 @@ Diff context (`>` marks the anchor lines):
 File: `src/components/InfoStrip/MoreItemsPopover.tsx`
 Lines: 29 (the `Button`'s `className`), side RIGHT
 Ledger: entry 4
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4935391220 (added by Claude on Brian's word, 2026-12-15 19:22 UTC, to his pending review 6358500496 at 4c05df2de5; body verbatim)
 
 Diff context (`>` marks the anchor line):
 
@@ -210,7 +210,7 @@ Diff context (`>` marks the anchor line):
 File: `src/components/InfoStrip/MoreItemsPopover.tsx`
 Lines: 45 (the `div` inside `ModalPopup`), side RIGHT
 Ledger: entry 4
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4935392816 (added by Claude on Brian's word, 2026-12-15 19:22 UTC, to his pending review 6358500496 at 4c05df2de5; body verbatim)
 
 Diff context (`>` marks the anchor line):
 
@@ -238,7 +238,7 @@ Diff context (`>` marks the anchor line):
 File: `src/containers/CourseCard/components/CourseCardPathways/index.tsx`
 Lines: 29 (the `Icon` in the strip's label), side RIGHT
 Ledger: entry 4
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4935394023 (added by Claude on Brian's word, 2026-12-15 19:22 UTC, to his pending review 6358500496 at 4c05df2de5; body verbatim)
 
 Diff context (`>` marks the anchor line):
 

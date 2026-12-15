@@ -40,6 +40,8 @@ GitHub at 05:01 UTC: head 4c05df2de5, 48 files, +1753/-8 against `master` (63408
 
 2026-12-15 18:55 UTC: Brian looked at the local strip edits (entry 4) and asked for them as a review: six suggestions, comparison shots, and a note for the Paragon component about size variants. The draft is `review-880-comments.md`, with `review-880-body.md` for pasting; four PNGs in `images/` wait for the URLs Brian gets from the GitHub editor. Nothing is on GitHub. GitHub at 18:51 UTC: head 4c05df2de5, no push, comment, review or thread reply since the 15:43 UTC read. The code worktree still holds the uncommitted edits (`patches/worktree-at-4c05df2de5.patch`), and the dev server (port 1996) and the headless Chrome (port 9222) from this session are still running.
 
+2026-12-15 19:23 UTC: the six inline comments of `review-880-comments.md` are on GitHub as Brian's pending review 6358500496 (https://github.com/openedx/frontend-app-learner-dashboard/pull/880#pullrequestreview-6358500496), put up by Claude on his word, one call per comment, and read back equal to the draft. Not submitted, so the author does not see it yet. The summary (`review-880-body.md`) is Brian's to paste at submit; it has the before and after image URLs and two `IMAGE:` placeholders left in the open-dropdown fold. The draft's design values are the exact ones Brian read from the Figma, except the separator to the badge ("about 10px", entry 4). Head 4c05df2de5, unchanged.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
