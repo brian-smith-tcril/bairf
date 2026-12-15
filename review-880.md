@@ -171,3 +171,7 @@ More measured off his picture for that, and a second ruler. The card title's cap
 So the horizontal gaps are about the design's in pixels; what differs is the scale of what sits in them (text, icon, badge at body size) and the minimum height.
 
 Not from this entry's files: design note 3 in the first picture, "The strip lists only the Pathways the learner is enrolled in", is a question for `useCoursePathways` and the API function, which are among the eleven files not read. The popup's items are underlined links in the mock; the links are one of the body's declared TODOs.
+
+2026-12-15, Brian: "i think we can probably use utility classes to get this looking better, go ahead and start making local changes so we can get it matching the figma better". Local, uncommitted edits in the code worktree, one per step while he watches the dev server; the running set is `patches/worktree-at-4c05df2de5.patch`, beside the dummy-data edit.
+
+- Step 1: `x-small` added to the root `div` of `InfoStrip` (`InfoStrip.tsx` line 33). Paragon's `.x-small` is `font-size: 75% !important`, 13.5px under the 18px body, the nearest class to the picture's 12 to 13px. Not yet looked at by Brian.

@@ -1,3 +1,16 @@
+diff --git a/src/components/InfoStrip/InfoStrip.tsx b/src/components/InfoStrip/InfoStrip.tsx
+index 8737aa5..e5cc662 100644
+--- a/src/components/InfoStrip/InfoStrip.tsx
++++ b/src/components/InfoStrip/InfoStrip.tsx
+@@ -30,7 +30,7 @@ export const InfoStrip = ({ label, items, getMoreItemsLabel }: InfoStripProps) =
+   } = useVisibleItems(items);
+ 
+   return (
+-    <div className="info-strip d-flex align-items-center w-100 bg-dark-100 px-1.5">
++    <div className="info-strip d-flex align-items-center w-100 bg-dark-100 px-1.5 x-small">
+       <div className="text-gray-500 flex-shrink-0 ml-2 mr-1">
+         {label}
+       </div>
 diff --git a/src/data/services/lms/api.ts b/src/data/services/lms/api.ts
 index 637b9a2..ae06e6e 100644
 --- a/src/data/services/lms/api.ts
