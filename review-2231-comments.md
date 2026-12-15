@@ -4,6 +4,8 @@ Anchors and line links refer to head `d2638e0d52673971f00c54cd1f179289fe784539`.
 
 ## Review summary
 
+The same text with no quote prefix, for pasting, is `review-2231-body.md` beside this file: it is generated from the block below (the `> ` prefix stripped), so an edit is made here and the body file regenerated.
+
 Status: draft (2026-12-15). The first three lines are Brian's, as he gave them in chat with two placeholders ("DISCLAIMER ABOUT CLAUDE FINDINGS", "CLAUDE FINDINGS"); the note block and everything under it are Claude's draft, shown to him in chat, not yet read back by him.
 
 > This is looking super close to ready to land!
