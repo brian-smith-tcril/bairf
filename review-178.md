@@ -30,7 +30,7 @@ To read on rpenido's next push:
 - From entry 1: de57dc2 is `refactor:` under a `fix:` PR title (#174 to #177 each landed on `master` as one commit named by the PR title), and #184 has no entry for the removal yet (its one comment is of 2026-11-17).
 - Not raised and not in this PR's diff: `CatalogDataTableSlot/README.md` line 165 passes `CardComponent={CatalogDataTableCourseCardSlot}` over the mixed results (entry 3). It belongs to neither follow-up issue yet.
 
-GitHub at 2026-12-15 05:00 UTC: head 84627152ac, unchanged since the force-push of 2026-12-11 20:50 UTC; the one review is Brian's; no reply from rpenido to the review or to Brian's comment of 2026-12-14. Checks, mergeability and requested reviewers were last read at 2026-12-14 21:53 UTC: all six checks passing, mergeable, behind `master` by #191's `setup-node` bump, review requested of Brian and kdmccormick.
+GitHub at 2026-12-15 15:43 UTC: head 84627152ac, unchanged since the force-push of 2026-12-11 20:50 UTC; the one review is Brian's; no reply from rpenido to the review or to Brian's comment of 2026-12-14; the five threads unresolved, each with its one comment. All six checks pass, mergeable, merge state behind (what `master` gained was last read at 2026-12-14 21:53 UTC: #191's `setup-node` bump), review decision empty, review requested of kdmccormick and no longer of Brian, labels "FC" and "open-source-contribution".
 
 Waiting on rpenido: his answers to the five threads and whatever he pushes. Waiting on Brian: the word to start either follow-up issue.
 
