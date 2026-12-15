@@ -235,6 +235,7 @@ error TS2322: Type '{ id: string; index: string; type: string; title: string; da
 
 - The deprecated id's `displayData` is `CourseListSearchResponse`, whose rows have `type: string`; `Course.type` is `'course'`. Both are from #175 and neither file is in this diff, so pre-existing; this PR removes the neighboring `isLoading={false}` line and nothing else on the page. At run time the rows are the `Course` objects `toCourseResponse` keeps, so the mismatch is in the types only.
 - Fix size: not in the example alone without a cast; the row type in `CourseListSearchResponse` would have to say `type: 'course'` (one line in `src/data/catalog-search/types.ts`, not compiled here). A deprecated page; Brian's own #188 fixed its line 10.
+- Where the type error would show: the root `tsconfig.json` includes `site.config.*.tsx`, so an editor reports it; `npm run build` uses `tsconfig.build.json`, which covers `src` only. Whether `openedx dev` or a site build type-checks a site config was not checked. The row's `type: string` dates from #31 (5356743), before pathways; `Course.type` became `'course'` in #175.
 - (c) above does not fix this one. Compiled with the same swap, the block fails against the union instead: `Type '{ id: string; index: string; type: string; ... }' is not assignable to type 'CatalogSearchResult | undefined'`, ending `Type 'string' is not assignable to type '"pathway"'`. The deprecated id's rows are courses only (`toCourseResponse` drops the pathway rows), so the course card slot is the component that fits there.
 
 Checked by reading, and fine:
