@@ -22,17 +22,23 @@ The summary also says in public that Brian will make two follow-up issues: a swe
 
 What the review rests on: Claude's read of both commits whole, the seven changed READMEs and the ten screenshots at 84627152ac; `npm run lint` (0 errors), `npm run build` (exit 0) and `npm run test` (46 suites, 462 tests, all pass) in the code worktree; scripted compile checks of the README examples and of each fix the comments name (entry 3). Brian read the findings and the comments, not the diff. Nothing was rendered in a browser. No dealbreaker was found in what the PR changes (entry 2).
 
-To read on rpenido's next push:
+rpenido pushed on 2026-12-15 and asked for another pass (the GitHub paragraph below). To read at the new head, none of it read yet:
 
-- Each of the five threads, and whether the two suggestions were applied.
+- Entry 3's two threads and entry 5's against 11a313e: the two README hunks and the ten replaced screenshots. Entry 4 needs no read: f79ae55's diff equals the two suggestions.
 - The card view README's line 96 ("renders each course through the standard course card slot"), which stops describing the example if it takes `CatalogDataTableResultCard`; left out of the comment on purpose.
 - Whether the eight screenshots were recaptured, and whether the customized ones show a header link (entry 7).
 - From entry 1: de57dc2 is `refactor:` under a `fix:` PR title (#174 to #177 each landed on `master` as one commit named by the PR title), and #184 has no entry for the removal yet (its one comment is of 2026-11-17).
 - Not raised and not in this PR's diff: `CatalogDataTableSlot/README.md` line 165 passes `CardComponent={CatalogDataTableCourseCardSlot}` over the mixed results (entry 3). It belongs to neither follow-up issue yet.
 
-GitHub at 2026-12-15 15:43 UTC: head 84627152ac, unchanged since the force-push of 2026-12-11 20:50 UTC; the one review is Brian's; no reply from rpenido to the review or to Brian's comment of 2026-12-14; the five threads unresolved, each with its one comment. All six checks pass, mergeable, merge state behind (what `master` gained was last read at 2026-12-14 21:53 UTC: #191's `setup-node` bump), review decision empty, review requested of kdmccormick and no longer of Brian, labels "FC" and "open-source-contribution".
+GitHub at 2026-12-15 19:36 UTC, with a fetch of the PR head into the hub (no sync: the code worktree is at 84627152ac, clean; of the new commits only f79ae55's diff is read, 11a313e is read as its message and file list): head c1402907fb, three commits on 84627152ac, which is an ancestor of it.
 
-Waiting on rpenido: his answers to the five threads and whatever he pushes. Waiting on Brian: the word to start either follow-up issue.
+- f79ae55 `docs: fixes from review` (16:17 UTC; 2 files, +2/-3; co-authored by Brian, so committed from the two suggestions on GitHub). Its diff equals entry 4's two suggestions. rpenido replied "Fixed:" with the commit link on both threads at 16:41 UTC (https://github.com/openedx/frontend-app-catalog/pull/178#discussion_r4933071253, https://github.com/openedx/frontend-app-catalog/pull/178#discussion_r4933072968) and resolved both.
+- 11a313e `fix: address the card slot docs review comments` (committed 16:36 UTC; 12 files, +16/-8): `README.courseCatalogDataTableCardView.v1.md` +10/-2, the card view `README.md` +6/-6, and all ten screenshots replaced, the two `screenshot_custom_with_props.png` included. GitHub records one force-push, 17c8bc6 → 11a313e at 17:02 UTC (17c8bc6 is not in the hub). His replies, all at 16:44 UTC: "Fixed in: 11a313e" on entry 3's two threads (https://github.com/openedx/frontend-app-catalog/pull/178#discussion_r4933130181, https://github.com/openedx/frontend-app-catalog/pull/178#discussion_r4933126494) and "Good catch! Fixed in: 11a313e" on entry 5's (https://github.com/openedx/frontend-app-catalog/pull/178#discussion_r4933120908). Those three threads are unresolved, his reply the last word on each; entry 3's two are outdated.
+- c140290, a merge of `master` at 8833b89bb6 (17:12 UTC), which brings #191's `setup-node` bump and nothing else.
+
+His comment at 17:13 UTC (https://github.com/openedx/frontend-app-catalog/pull/178#issuecomment-7743322077): "Thanks for the review @brian-smith-tcril! It is ready for another pass!" Brian's review is not re-requested through GitHub; review requested of kdmccormick. All six checks pass on the head, mergeable (`git merge-tree origin/master c1402907fb` has no conflict), merge state behind (`master` is 7c21f713d2: two `build:` commits of 2026-12-15 on `watch:build` past 8833b89bb6, touching no file of the PR), review decision empty, labels "FC" and "open-source-contribution", 25 files, +494/-126 against `master`. The PR title is unchanged. #184 is unchanged (its one comment is of 2026-11-17).
+
+Waiting on Brian: `bin/review sync`, the read of f79ae55..11a313e against entries 3 and 5 (the list above) and what to do with the three open threads; and the word to start either follow-up issue. Waiting on rpenido: nothing.
 
 ## Passes
 
