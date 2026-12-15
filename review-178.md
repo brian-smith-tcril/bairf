@@ -48,6 +48,8 @@ The two follow-up issues are up, created by Claude on Brian's word on 2026-12-15
 
 The code worktree is at c1402907fb, clean. Done: the note on the `isLoading` removal in #184 (entry 1), which he asked for on 2026-12-15 ("definitely need to add a note about isLoading to that one") and which is posted: https://github.com/openedx/frontend-app-catalog/issues/184#issuecomment-7748283566 (by Claude on his word, 2026-12-15, read back equal to `comment-184-isloading-removal.md`). Left: `bin/review close frontend-app-catalog-178 merged` on Brian's word, which removes this worktree and the code worktree.
 
+Closed 2026-12-15: merged.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
