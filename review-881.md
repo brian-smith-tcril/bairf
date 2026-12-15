@@ -28,6 +28,8 @@ Waiting on: #879 and #880 landing, then ChrisChV's rebase of this branch (entry 
 
 2026-12-14 15:49 UTC, from GitHub only: no push, comment or review since. On 2026-12-13 at 10:37 UTC itsjeyd added the label "waiting on author". Head e5237a9a9e, conflicting with `master` (63408c7853, unchanged), all six checks pass, review decision approved, kdmccormick's review still requested. Waiting on: the same.
 
+2026-12-15 05:01 UTC, from GitHub and the hub: nothing on this PR since itsjeyd's label of 2026-12-13. Head e5237a9a9e, conflicting with `master` (63408c7853, unchanged), check rollup success, review decision approved, kdmccormick's review still requested, label "waiting on author". #880 under it moved on 2026-12-14 at 21:35 UTC to 4c05df2de5: rebased onto #879's last unsquashed head 36404fcacf (not onto `master`), its two commits rewritten as e7cdb99 and 3474545, and a third on top, 4c05df2 `refactor: extract a generic InfoStrip component from the course card pathways strip`, ChrisChV's answer to Brian's comment there. 10718c1f72 is an ancestor of this head and 4c05df2de5 is not, so this branch carries #880's old commits and is out of step with #880 again (entry 2). Waiting on: #880 landing, then ChrisChV's rebase of this branch.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
