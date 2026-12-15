@@ -18,11 +18,11 @@ It is not 1:1 with the design: the count badge and the separator line are still 
 
 **At 4c05df2**
 
-IMAGE: images/880-strip-before.png
+<img width="1835" height="664" alt="880-strip-before" src="https://github.com/user-attachments/assets/1ef1a398-2def-4ee6-82eb-c4f64a3351ec" />
 
 **With the suggestions**
 
-IMAGE: images/880-strip-after.png
+<img width="1835" height="664" alt="880-strip-after" src="https://github.com/user-attachments/assets/a2cbc467-dae3-48c4-baf2-02b49c1428a5" />
 
 <details>
 <summary>With the dropdown open</summary>
