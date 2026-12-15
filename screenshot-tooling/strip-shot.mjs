@@ -86,6 +86,12 @@ if (openCard !== undefined && value && value.cards) {
 }
 console.log(JSON.stringify(value, null, 2));
 if (outPng && value && !value.error && !value.notReady) {
+  // The made-up courses have no thumbnail file; a flat gray box stands in for each image that failed to load
+  await evaluate(`(async () => {
+    const gray = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect width='300' height='200' fill='%23d7d3d1'/%3E%3C/svg%3E";
+    const failed = [...document.querySelectorAll('img')].filter((img) => img.complete && !img.naturalWidth);
+    await Promise.all(failed.map((img) => new Promise((resolve) => { img.onload = resolve; img.onerror = resolve; img.alt = ''; img.src = gray; })));
+  })()`);
   const { data } = await send('Page.captureScreenshot', { format: 'png' });
   writeFileSync(outPng, Buffer.from(data, 'base64'));
   console.error(`saved ${outPng}`);
