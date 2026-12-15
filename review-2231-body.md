@@ -11,6 +11,10 @@ Opening a pathway page, or switching between its tabs, does not call `sendPageEv
 
 This came up earlier in this PR (https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4587430362), and the reply there points to 1516856d57 as the fix, from before the port to `frontend-base`. It looks like the fix did not make it through the port.
 
+**The pathway document title's format is not translatable**
+
+`PathwayTabPage.tsx` joins the tab title, the pathway title and the site name with ` | ` in a template literal ([line 46](https://github.com/openedx/frontend-app-learning/blob/d2638e0d52673971f00c54cd1f179289fe784539/src/pathways/tab-page/PathwayTabPage.tsx#L46)), so a translation cannot reorder them or change the separator. Every other `<title>` in the app comes from a message, for example `learning.courseTab.page.title` for course pages ([`CoursePageWrapper.tsx` lines 44 to 46](https://github.com/openedx/frontend-app-learning/blob/d2638e0d52673971f00c54cd1f179289fe784539/src/pages/CoursePageWrapper.tsx#L44-L46)).
+
 **The description no longer matches the code**
 
 - It says the tabs navigation is "wrapped in the new `org.openedx.frontend.learning.pathway_tab_links.v1` plugin slot". As of d2638e0 there is no such slot: the tabs are the `org.openedx.frontend.widget.learning.pathwayNavigationBar.v1` widget in the shell's `org.openedx.frontend.slot.header.courseNavigationBar.v1` slot.

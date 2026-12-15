@@ -6,7 +6,7 @@ Anchors and line links refer to head `d2638e0d52673971f00c54cd1f179289fe784539`.
 
 The same text with no quote prefix, for pasting, is `review-2231-body.md` beside this file: it is generated from the block below (the `> ` prefix stripped), so an edit is made here and the body file regenerated.
 
-Status: draft (2026-12-15). The first three lines are Brian's, as he gave them in chat with two placeholders ("DISCLAIMER ABOUT CLAUDE FINDINGS", "CLAUDE FINDINGS"); the note block and everything under it are Claude's draft, shown to him in chat, not yet read back by him.
+Status: draft (2026-12-15). The first three lines are Brian's, as he gave them in chat with two placeholders ("DISCLAIMER ABOUT CLAUDE FINDINGS", "CLAUDE FINDINGS"); the note block and everything under it are Claude's draft, shown to him in chat. Three findings: the page events (reframed on his word), the document title (added on his word), the description.
 
 > This is looking super close to ready to land!
 >
@@ -21,25 +21,25 @@ Status: draft (2026-12-15). The first three lines are Brian's, as he gave them i
 >
 > This came up earlier in this PR (https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4587430362), and the reply there points to 1516856d57 as the fix, from before the port to `frontend-base`. It looks like the fix did not make it through the port.
 >
+> **The pathway document title's format is not translatable**
+>
+> `PathwayTabPage.tsx` joins the tab title, the pathway title and the site name with ` | ` in a template literal ([line 46](https://github.com/openedx/frontend-app-learning/blob/d2638e0d52673971f00c54cd1f179289fe784539/src/pathways/tab-page/PathwayTabPage.tsx#L46)), so a translation cannot reorder them or change the separator. Every other `<title>` in the app comes from a message, for example `learning.courseTab.page.title` for course pages ([`CoursePageWrapper.tsx` lines 44 to 46](https://github.com/openedx/frontend-app-learning/blob/d2638e0d52673971f00c54cd1f179289fe784539/src/pages/CoursePageWrapper.tsx#L44-L46)).
+>
 > **The description no longer matches the code**
 >
 > - It says the tabs navigation is "wrapped in the new `org.openedx.frontend.learning.pathway_tab_links.v1` plugin slot". As of d2638e0 there is no such slot: the tabs are the `org.openedx.frontend.widget.learning.pathwayNavigationBar.v1` widget in the shell's `org.openedx.frontend.slot.header.courseNavigationBar.v1` slot.
 > - It says the PR "Adds the pathway `TabPage`". Since 43117ab the PR makes `TabPage` and `LoadedTabPage` generic and builds `CourseTabPage`, `CourseLoadedTabPage` and `PathwayTabPage` on top of them, which the description does not mention.
 > - The "Review only the changes of this PR" compare link and "Depends on" #2159 are from before #2159 landed. The PR's own diff against `master` now shows only this PR's changes.
 
-Ledger: entry 5, need 4 (the page events); entries 8 and 10 (the description).
+Ledger: entry 5, need 4 (the page events); entry 5, need 3 (the document title); entries 8 and 10 (the description).
 
 Reframed on Brian's word (2026-12-15): the first finding was headed "The pathway routes are not inside `DecodePageRoute`" and led with the route wrapper. Brian: "the crux is that we aren't hitting sendPageEvent. i'd make that the headline, with course pages using decodepageroutes to do so as an implementation detail/context". The headline and first sentence are now the missing page event; `DecodePageRoute` is how the course routes get it. The sentence on `DecodePageRoute` redirecting encoded URLs and the closing question ("Could the pathway route get the same `element` as the course routes?") are out: the first is beside the crux, and the second named the fix. `src/routes.tsx` lines 228 and 253 at the head are the two `<PageWrap>` unsubscribe routes (from the grep of 2026-12-15); the draft links 228.
 
 What each statement rests on, all read 2026-12-15: `src/routes.tsx` lines 157 to 160 and 181 to 186 and `src/decode-page-route/index.jsx` at the head; openedx/frontend-base at `v2.0.0-alpha.23`, where the one caller of `sendPageEvent` outside the analytics service is `runtime/react/PageWrap.jsx` (`AuthenticatedPageRoute.jsx` renders `PageWrap`); rpenido's thread of 2026-11-16 and ChrisChV's reply of 2026-11-17 as GitHub has them (1516856d57 itself is not in the hub and was not read); the PR body as of 2026-12-15 (last edited 2026-11-27); `git diff --stat origin/master...d2638e0d52` (53 files, all this PR's).
 
-### Offered to Brian as a third finding, his to include or leave out
+### The title finding, added on Brian's word
 
-Seen on 2026-12-08 and not raised since (entry 5, need 3):
-
-> **The document title cannot be reordered by a translation**
->
-> `PathwayTabPage.tsx` builds the title with a template literal ([line 46](https://github.com/openedx/frontend-app-learning/blob/d2638e0d52673971f00c54cd1f179289fe784539/src/pathways/tab-page/PathwayTabPage.tsx#L46)): the tab title, the pathway title and the site name joined with ` | `. Course pages build theirs from the `learning.courseTab.page.title` message ([`CoursePageWrapper.tsx` lines 44 to 46](https://github.com/openedx/frontend-app-learning/blob/d2638e0d52673971f00c54cd1f179289fe784539/src/pages/CoursePageWrapper.tsx#L44-L46)). Could the pathway title come from a message the same way?
+Offered to him first as an optional third finding (seen on 2026-12-08 and not raised since; entry 5, need 3). He asked whether it is from this PR or already on `master`. It is from this PR: `src/pathways/tab-page/PathwayTabPage.tsx` is not on `master`, `git log -S` over `origin/master..d2638e0d52` names c201dd2 and 43117ab for the line, and the five `<title>` elements on `master` (`src/Main.tsx`, `src/pages/CoursePageWrapper.tsx`, and `CourseCelebration.jsx`, `CourseInProgress.jsx` and `CourseNonPassing.jsx` under `src/courseware/course/course-exit/`) are each built with `formatMessage`; none of those files is in the PR's diff. Brian: "ok, then add that". It went in second, between the page events and the description, reshaped as the first finding was: the crux as the headline, how the rest of the app does it as context, no closing question. As first offered it was headed "The document title cannot be reordered by a translation" and ended "Could the pathway title come from a message the same way?"
 
 ### Left out, and why
 
