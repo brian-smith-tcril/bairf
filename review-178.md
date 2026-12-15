@@ -26,9 +26,9 @@ No dealbreaker in what the PR changes: de57dc2 does what the #175 and #176 recor
 
 2026-12-14, after the pass: Brian asked whether the card view examples could render the exported `CatalogDataTableResultCard` in place of the course card slot. Compiled both (entry 3, fix (c)): on the new-id page the example then type-checks and does what line 17 says; on the deprecated page it does not, because the rows' `type: string` fails against the union as well. Brian's direction in chat the same day, not yet a comment: the new-id example can use `CatalogDataTableResultCard`; the deprecated example keeps `CatalogDataTableCourseCardSlot` directly (that id only ever gets courses); and the deprecated page gets a comment that notes the type error and leaves the fix open. Both are drafted in `review-178-comments.md` (sections 1 and 2), not posted; no review summary is drafted.
 
-Brian's sort of the rest, 2026-12-14: entries 4 and 5 are raised on this PR (drafted, sections 3 to 6 of `review-178-comments.md`); entries 6 and 7 become follow-up issues, 6 as a "final course catalog terminology sweep" that also covers directory names. He read sections 1 and 2 ("both of those look good"); sections 3 to 6 are unread. Neither issue is drafted.
+Brian's sort of the rest, 2026-12-14: entries 4 and 5 are raised on this PR (drafted, sections 3 to 5 of `review-178-comments.md`); entries 6 and 7 become follow-up issues, 6 as a "final course catalog terminology sweep" that also covers directory names. He read sections 1 and 2 ("both of those look good"). Of entry 4, only the catalog page pair is raised: the drafted comment on the home pathway README was dropped on his word. Neither issue is drafted.
 
-Waiting on Brian: his read of sections 3 to 6; the word to put the six up as a pending review; the word to start either follow-up issue; the review summary, which is his own text. Waiting on rpenido: whatever he changes in answer to Brian's comment.
+Waiting on Brian: his word on sections 3 to 5; the word to put the five up as a pending review; the word to start either follow-up issue; the review summary, which is his own text. Waiting on rpenido: whatever he changes in answer to Brian's comment.
 
 ## Passes
 
@@ -257,7 +257,7 @@ Checked by reading, and fine:
 
 ### 4. Are the new "renders its own skeletons" sentences true?
 
-Status: three comments drafted on Brian's word (2026-12-14), not posted: `review-178-comments.md` sections 3 (the data table pathway README), 4 (the doc comment) and 5 (the home pathway README). Decided (Brian, 2026-12-14): raise it on this PR, "as part of the 'we don't pass isLoading so let's not pretend we do' thing"
+Status: two comments drafted on Brian's word (2026-12-14), not posted: `review-178-comments.md` sections 3 (the data table pathway README) and 4 (the doc comment). Decided (Brian, 2026-12-14): raise the catalog page pair on this PR, "as part of the 'we don't pass isLoading so let's not pretend we do' thing". Decided (Brian, 2026-12-14): the home page bullet is not raised; a comment was drafted and dropped: "it feels like it's opening a can of worms we don't need to touch in this PR". Settled, not to be raised again on this PR: the home page does render skeleton cards while loading (`CatalogList.tsx` lines 47 to 58, each a `<HomeCourseCardSlot isLoading />` whose default content is `<CourseCard isLoading />`), so the README sentence is true as written
 Rests on: `CatalogDataTablePathwayCardSlot/README.md` line 23, `HomePathwayCardSlot/README.md` line 23, `HomeCourseCardSlot/README.md` line 20, `CatalogDataTableCardViewSlot/index.tsx` lines 26 to 31, `src/home/components/catalog-list/CatalogList.tsx` lines 47 to 59 at 84627152ac; entry 1
 
 All three sentences and the comment are from this change.
@@ -269,7 +269,7 @@ All three sentences and the comment are from this change.
 
 ### 5. Do the new screenshots show the app at this head?
 
-Status: comment drafted on Brian's word (2026-12-14), not posted: `review-178-comments.md` section 6. Decided (Brian, 2026-12-14): "worth bringing up here". Measured from the PNG files, three of them also looked at; nothing rendered here
+Status: comment drafted on Brian's word (2026-12-14), not posted: `review-178-comments.md` section 5. Decided (Brian, 2026-12-14): "worth bringing up here". Measured from the PNG files, three of them also looked at; nothing rendered here
 Rests on: the ten PNGs 8462715 adds; `src/assets/images/placeholder-image.svg` at 84627152ac and `src/assets/images/no-course-image.svg` at 73d4028^; `src/generic/course-card/index.tsx` lines 56 to 59; `src/widgets/CatalogHeader/messages.js`; `magick ... -format '%[hex:p{x,y}]'` at a point inside the first course card's image cap; the archived `review-176.md` entry 12
 
 8462715 adds ten screenshots (the State of this record said eight until this pass): four each for the two pathway slots, and `screenshot_custom_wrap.png` for `HomeCourseCardSlot` and `HomeCoursesListSlot`.
