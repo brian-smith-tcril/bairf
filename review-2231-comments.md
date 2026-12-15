@@ -6,7 +6,7 @@ Anchors and line links refer to head `d2638e0d52673971f00c54cd1f179289fe784539`.
 
 The same text with no quote prefix, for pasting, is `review-2231-body.md` beside this file: it is generated from the block below (the `> ` prefix stripped), so an edit is made here and the body file regenerated.
 
-Status: draft (2026-12-15). The first three lines are Brian's, as he gave them in chat with two placeholders ("DISCLAIMER ABOUT CLAUDE FINDINGS", "CLAUDE FINDINGS"); the note block and everything under it are Claude's draft, shown to him in chat. Three findings: the page events (reframed on his word), the document title (added on his word), the description.
+Status: submitted by Brian on 2026-12-15 15:40 UTC as a comment review at d2638e0d52, https://github.com/openedx/frontend-app-learning/pull/2231#pullrequestreview-6353785257. Read back from GitHub at 15:41 UTC: the body equals `review-2231-body.md` plus a trailing newline, and the two inline comments are as quoted below. The first three lines are Brian's, as he gave them in chat with two placeholders ("DISCLAIMER ABOUT CLAUDE FINDINGS", "CLAUDE FINDINGS"); the note block and everything under it are Claude's draft, shown to him in chat. Three findings: the page events (reframed on his word), the document title (added on his word), the description.
 
 > This is looking super close to ready to land!
 >
@@ -47,14 +47,14 @@ Offered to him first as an optional third finding (seen on 2026-12-08 and not ra
 - The link rule in `InfoStrip.scss`: decided, a matter for openedx/paragon#4607 (entry 14).
 - `isPending` (entry 3) and the refactor being a commit inside this PR (entry 4): Brian's own notes, not findings of the pass; entry 4 went up as his PR comment of 2026-12-09.
 
-## Inline comments (Brian's own, in pending review 6353785257)
+## Inline comments (Brian's own, in review 6353785257)
 
 ### 1. `mainClassName`
 
 File: `src/tab-page/LoadedTabPage.tsx`
 Lines: 11 (`mainClassName?: string;`), side RIGHT
 Ledger: entry 11
-Status: pending https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4931528994
+Status: posted https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4931528994 (submitted 2026-12-15 15:40 UTC)
 
 > With the changes from d2638e0 both courses and pathways are just putting `mt-3` in `mainClassName`. It seems to not be needed so I'd prefer to not add it.
 
@@ -63,6 +63,6 @@ Status: pending https://github.com/openedx/frontend-app-learning/pull/2231#discu
 File: `src/index.ts`
 Lines: 39 (`export { PathwayTabLink } from './pathways/pathway-tabs/PathwayTabLink';`), side RIGHT
 Ledger: entry 12
-Status: pending https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4931771358
+Status: posted https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4931771358 (submitted 2026-12-15 15:40 UTC)
 
 > I don't think we need to export this publicly. Neither this app nor `frontend-base` do this (or something similar) for courses.
