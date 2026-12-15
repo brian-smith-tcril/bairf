@@ -153,4 +153,21 @@ Against the Figma picture, by the same ruler: the strip is about 30px tall (63 i
 
 Colors, which settle two of entry 2's "neither mentions" items. In the Figma picture the `•` after the blue label is dark magenta (#6E003D; the label after it is #7D0045, the label before it #004D76), and in the open popup the list markers are the color of their text (#750041). The PR's screenshots, from before the split, show the same: the `•` and the popup's markers both #A21664. At 4c05df2de5 the `•` is `::before` content on `span.info-strip-label`, which has no color (the color is on the span inside it, `CourseCardPathways/index.tsx` line 17), and the popup's `li` has none either, so by the CSS both take the surrounding text color. The contract has no place to put it: `InfoStripItem` is `{ id, label }`, and the `•` and the marker are drawn by `InfoStrip`, outside `label`.
 
+2026-12-15, Brian's own look, on the dev server of this session at 4c05df2de5 with the dummy data (State), signed in to his Tutor dev site, two course cards (the mock's first two sets, so "+1" and "+2" dropdowns whose items are all the `tutorial` color): "the infostrip for the cards is feeling big to me compared to the figma", and "the spacing is just feeling kind of off, maybe the text is too big or something i'm not sure". He could not click into the strip's elements in Figma to read their spacing. What else he looked at on the page is not recorded.
+
+More measured off his picture for that, and a second ruler. The card title's capital height is 30 image pixels; if the title is Paragon's `h3` (22px) that is 1.9 image pixels to 1, where the button gave 2.09, so every size below is a range, and the sturdier statements are the ratios inside the picture: the strip is 0.68 of the "Begin Course" button's height (63 to 92), where on the page it is 56px to the button's 44px; the strip text's capital height is 0.6 of the title's (18 to 30), where 18px body text to a 22px title is 0.82. In pixels, picture against the code at 4c05df2de5 (computed from the CSS, not read off the page):
+
+| | Figma picture | code at 4c05df2de5 | set by |
+|---|---|---|---|
+| strip height | 30 to 34px | 56px | `min-height: 3.5rem`, `InfoStrip.scss` line 2 |
+| label and lead-in text | 12 to 13px | 18px | no font-size class on `.info-strip` (learning's has `small`); Paragon's `small` is 15.75px, `x-small` 13.5px |
+| icon after the lead-in | 16 to 18px | 24px | `Icon` with no `size` in `CourseCardPathways/index.tsx` line 29; `size="xs"` is 16px, `"sm"` 20px |
+| badge | 16 to 18px | 20px | `.badge` `height: 1.25rem`, as in learning's |
+| line before the trigger, height | 14 to 16px | the trigger's height, about 26px | `border-inline-start` on `span.info-strip-more` |
+| space each side of the `•` | 8 to 9px | 8px | `margin-inline: 0.5rem` |
+| last label to the line, line to the badge | 8 to 9px, 10 to 11px | 12px, 17px | `.info-strip-more` margin and padding, plus the button's `0.5rem` |
+| card edge to the lead-in | 12 to 14px | 14px | `px-1.5` and `ml-2` |
+
+So the horizontal gaps are about the design's in pixels; what differs is the scale of what sits in them (text, icon, badge at body size) and the minimum height.
+
 Not from this entry's files: design note 3 in the first picture, "The strip lists only the Pathways the learner is enrolled in", is a question for `useCoursePathways` and the API function, which are among the eleven files not read. The popup's items are underlined links in the mock; the links are one of the body's declared TODOs.
