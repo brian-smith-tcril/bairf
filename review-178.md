@@ -46,7 +46,7 @@ Merged. Brian approved at 2026-12-15 19:52 UTC (https://github.com/openedx/front
 
 The two follow-up issues are up, created by Claude on Brian's word on 2026-12-15, each body read back equal to its draft: https://github.com/openedx/frontend-app-catalog/issues/193 (`Final "course catalog" terminology sweep`, entry 6) and https://github.com/openedx/frontend-app-catalog/issues/194 (`Slot README examples replace the catalog app's own slot operations`, entry 7). Both are `in-review` in `UPSTREAM.md`: the bodies can still move on his comments, and neither is settled.
 
-The code worktree is at c1402907fb, clean. Left for Brian: his read of the two issues on GitHub and the word that settles each; the entry for the `isLoading` removal in #184 (entry 1); then `bin/review close frontend-app-catalog-178 merged`, which removes this worktree and the code worktree.
+The code worktree is at c1402907fb, clean. Left for Brian: his read of the two issues on GitHub and the word that settles each; the note on the `isLoading` removal in #184 (entry 1), which he asked for on 2026-12-15 ("definitely need to add a note about isLoading to that one") and which is drafted in `comment-184-isloading-removal.md`, not posted; then `bin/review close frontend-app-catalog-178 merged`, which removes this worktree and the code worktree.
 
 ## Passes
 
