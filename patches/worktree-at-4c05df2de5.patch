@@ -1,0 +1,34 @@
+diff --git a/src/data/services/lms/api.ts b/src/data/services/lms/api.ts
+index 637b9a2..ae06e6e 100644
+--- a/src/data/services/lms/api.ts
++++ b/src/data/services/lms/api.ts
+@@ -4,6 +4,7 @@ import urls from '@src/data/services/lms/urls';
+ import { stringifyUrl } from '@src/data/services/lms/utils';
+ import eventNames from '@src/tracking/constants';
+ import type { PathwayData, PathwaysInCategoryData } from './types';
++import { buildPathwaysByCourse, pathwaysByCategory } from '@src/data/services/lms/__mocks__/pathways';
+ 
+ type PathwaysByCourse = Record<string, PathwayData[]>;
+ 
+@@ -89,15 +90,19 @@ const sendConfirmEmail = async (sendEmailUrl: string) => {
+ // This endpoint should receive a list of course IDs and return a map
+ // containing the pathways in which the learner is enrolled for each course.
+ // The response must be mapped here to the `PathwayData` shape.
++// DEV ONLY: returns the mock pathways
+ // eslint-disable-next-line @typescript-eslint/no-unused-vars
+-const getPathwaysByCourse = async (_courseIds: string[], _user?: string): Promise<PathwaysByCourse> => ({});
++const getPathwaysByCourse = async (courseIds: string[], _user?: string): Promise<PathwaysByCourse> => (
++  buildPathwaysByCourse(courseIds)
++);
+ 
+ // TODO The backend is missing: https://github.com/openedx/openedx-platform/issues/39203
+ // The pathways must arrive from the backend already grouped by category,
+ // and the backend needs to return the category label in the plural form,
+ // already internationalized. The response must be mapped here to the `PathwaysInCategoryData` shape.
++// DEV ONLY: returns the mock pathways
+ // eslint-disable-next-line @typescript-eslint/no-unused-vars
+-const getPathwaysByCategory = async (_user?: string): Promise<PathwaysInCategoryData[]> => [];
++const getPathwaysByCategory = async (_user?: string): Promise<PathwaysInCategoryData[]> => pathwaysByCategory;
+ 
+ export {
+   initializeList,
