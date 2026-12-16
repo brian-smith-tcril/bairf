@@ -120,3 +120,42 @@ Checked against the draft, 2026-12-16, and told to Brian:
 - The course bar's bottom line is not Paragon's: the file imports `./course-tabs-navigation.scss`, which gives the `Navbar`'s `course-tabs-navigation` class `border-bottom: 2px solid var(--pgn-color-nav-tabs-base-border-base)` and takes the border off `.nav-tabs`. The pathway bar has the `border-bottom` utility on its `nav` and `border-bottom-0` on the tabs.
 - `PathwayTabLink` sets `aria-current="page"` on the active link (rpenido's 2026-11-16 point) and `PathwayTabsNavigation.test.tsx` asserts it; the course bar passes `active` to `Nav.Link` and sets no `aria-current` itself. What `Nav.Link` renders for `active` is not read.
 - The second paragraph's slot (read after it was posted): in openedx/frontend-base the one place that names `org.openedx.frontend.slot.header.courseNavigationBar.extraContent.v1` is `CourseTabsNavigation.tsx` line 82, which renders it inside the `Nav`, after the `Navbar.Collapse`; frontend-base puts nothing in it. In Learning at 073349a0b7 the one widget that targets it is `src/widgets/CoursewareSearch/app.tsx`, with `condition: { active: [learningCourseRole] }`, so on a pathway route the slot would be empty unless a site's own widget goes there without a role condition. The pathway bar and the course bar are never on the same page, so the slot id is rendered once per page either way.
+
+## Inline comment on 4806839 (Brian's own)
+
+Anchors in this section refer to head `4806839d9df9aa5760da229feabf75fdab29b9d4`.
+
+### 4. The `defaultProps` line in `src/setupTest.js`
+
+File: `src/setupTest.js`
+Lines: 24 to 26 (the openedx/paragon#3043 pattern and the comment and pattern the commit adds under it), side RIGHT
+Ledger: entry 15
+Status: pending https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4952456423 (written by Brian on GitHub, 2026-12-16 20:08 UTC, the one comment of his pending review 6379397484 at 4806839d9d, which has no body; not submitted as of 20:10 UTC, read through GraphQL, the REST comment endpoint answers 404)
+
+Diff context (`>` marks the anchor lines), from `bin/review hunk frontend-app-learning-2231 src/setupTest.js 24 26`:
+
+```
+  21 |        /^⚠️ React Router Future Flag Warning: .*`v7_startTransition`/,
+  22 |        /^⚠️ React Router Future Flag Warning: .*`v7_relativeSplatPath`/,
+  23 |        // https://github.com/openedx/paragon/issues/3043
+> 24 |        /^Warning: (AlertModal|CardItem|CardView|DataTable|DataTableLayout|FormControlDecoratorGroup|MarketingModal|ModalDialogBody|ModalDialogFooter|ModalDialogHero|ModalDialogHeroBackground|ModalDialogHeroContent|ModalDialogTitle|ModalPopup|PopoverContent|PopperElement|SearchFieldAdvanced|SearchFieldInput|SearchFieldLabel|SearchFieldSubmitButton|StandardModal|Table|TableFooter|Tabs): Support for defaultProps will be removed from function components/,
+> 25 | +      // https://github.com/openedx/paragon/issues/3043: the react-bootstrap navigation components Paragon re-exports.
+> 26 | +      /^Warning: (Nav|NavItem|NavLink|Navbar|NavbarCollapse|NavbarToggle): Support for defaultProps will be removed from function components/,
+  27 |        // react-share 4.x: its icon components declare defaultProps. 5.x does not, but drops the Facebook `quote` param.
+  28 |        /^Warning: Icon: Support for defaultProps will be removed from function components/,
+  29 |        // @edx/frontend-lib-special-exams 5.x: its own components declare defaultProps.
+```
+
+> While these are wrapping `react-bootstrap` components, the warning is coming from the Paragon side not the `react-bootstrap` side
+>
+>
+> ```suggestion
+>       /^Warning: (AlertModal|CardItem|CardView|DataTable|DataTableLayout|FormControlDecoratorGroup|MarketingModal|ModalDialogBody|ModalDialogFooter|ModalDialogHero|ModalDialogHeroBackground|ModalDialogHeroContent|ModalDialogTitle|ModalPopup|PopoverContent|PopperElement|SearchFieldAdvanced|SearchFieldInput|SearchFieldLabel|SearchFieldSubmitButton|StandardModal|Table|TableFooter|Tabs|Nav|NavItem|NavLink|Navbar|NavbarCollapse|NavbarToggle): Support for defaultProps will be removed from function components/,
+> ```
+
+The text above is the comment as it stands in the pending review, read from GitHub at 20:10 UTC; nothing of it was drafted here. Checked against it, 2026-12-16:
+
+- The suggestion is one line, equal to line 24 at the head with `|Nav|NavItem|NavLink|Navbar|NavbarCollapse|NavbarToggle` added after `Tabs`. On lines 24 to 26 it replaces the existing pattern, the added comment and the added pattern, and line 23's `// https://github.com/openedx/paragon/issues/3043` stays above it.
+- Run: with the suggestion applied by hand in the code worktree, `npm run test -- src/pathways/pathway-tabs/PathwayTabsNavigation.test.tsx` passes, 6 of 6. The file was restored after (`git status` clean).
+- The names before `Tabs` are in alphabetical order; the six go after it.
+
