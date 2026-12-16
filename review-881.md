@@ -42,6 +42,8 @@ Waiting on: #879 and #880 landing, then ChrisChV's rebase of this branch (entry 
 
 2026-12-16 20:26 UTC, from GitHub only: nothing on this PR since. Head e5237a9a9e, conflicting with `master` (57caf19521, unchanged), all six checks pass, review decision approved, kdmccormick's review still requested, label "waiting on author". #880 under it moved twice: a force-push at 19:37 UTC (68236e799e replaced by 00cc4c2460) and 084cccd597 on top at 20:11 UTC, ChrisChV's answers to Brian's 18:53 UTC review (its record next door); this branch is 3 commits ahead of and 7 behind that head, so still out of step with #880 (entry 2). Waiting on: the same.
 
+2026-12-16 21:20 UTC, from GitHub only: #880 under it is approved by Brian at 084cccd597 (21:19 UTC, its record next door) and lands once ChrisChV rebases it onto `master` and CI passes. Nothing on this PR; head e5237a9a9e. Waiting on: the same, #880 landing and then this branch rebased.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
