@@ -77,6 +77,8 @@ His PR comment at 22:06 UTC (https://github.com/openedx/frontend-app-learning/pu
 
 2026-12-16 21:27 UTC: Brian landed it, a squash merge of the approved head 4806839d9d, 9d08ebf571 on `master` (`feat: Pathway pages with tabs navigation [FC-0137] (#2231)`). The `src/setupTest.js` nit (entry 15) was not taken on the PR; its thread is unresolved, his 20:08 UTC comment the only one on it. He is taking it himself in a follow-up PR against `master` ("let's make a quick PR against master doing the setupTest fix (we can even do it alphabetically instead of just plopping the rest on the end)"), effort `task/setuptest-nav-silences`: branch `nav-silences-in-paragon-pattern`, one commit, 78d138d on 9d08ebf571; opened 2026-12-16 as https://github.com/openedx/frontend-app-learning/pull/2300 on his word. It differs from his suggestion on the thread in the order only: the six names go between `ModalPopup` and `PopoverContent` (`Nav|Navbar|NavbarCollapse|NavbarToggle|NavItem|NavLink`, case-insensitive order; Claude's pick, shown to Brian before the PR: "looks good"), not after `Tabs`. 2026-12-16 21:37 UTC: Brian replied on the thread, his own words, https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4953618848: "Made a follow-up PR for this https://github.com/openedx/frontend-app-learning/pull/2300"; the thread is left unresolved. Then his word to close the effort ("we can close the review effort").
 
+Closed 2026-12-16: merged.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
