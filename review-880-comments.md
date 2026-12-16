@@ -256,7 +256,7 @@ Diff context (`>` marks the anchor line):
 
 # Review of 2026-12-16 at `68236e799e`
 
-Anchors refer to head `68236e799ec175daabcc037baeda4689e3fc3142`. Drafted by Claude on 2026-12-16 on Brian's word, after the pass over the own range (entries 6 and 7): "go ahead and draft a review. i'm not sure if everything you mentioned has a line that makes sense for inline comments, if they do then cool we can do that, if not then we can just do one top-level review comment for it". Four findings have a line and are inline comments 7 to 10; the description and the failing tests have none and are in the summary. Nothing here is on GitHub.
+Anchors refer to head `68236e799ec175daabcc037baeda4689e3fc3142`. Drafted by Claude on 2026-12-16 on Brian's word, after the pass over the own range (entries 6 and 7): "go ahead and draft a review. i'm not sure if everything you mentioned has a line that makes sense for inline comments, if they do then cool we can do that, if not then we can just do one top-level review comment for it". Four findings have a line and are inline comments 7 to 10; the description and the failing tests have none and are in the summary. Comments 7 to 10 went up on Brian's word ("go ahead and add the inline comments to the draft review") on 2026-12-16 17:57 UTC, one call each (GraphQL `addPullRequestReviewThread`), into his pending review 6376427856; the summary is not on GitHub.
 
 Brian's pending review 6376427856 at this head already holds one inline comment of his own (below). It was created with no body, so the summary is his to paste at submit; comments 7 to 10 would be added to that review, one call each, on his word.
 
@@ -295,7 +295,7 @@ Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/8
 File: `src/containers/CourseCard/components/CourseCardPathways/index.tsx`
 Lines: 16 to 17 (the comment and the `label:` line that sets `color: pathway.categoryTextColor`), side RIGHT
 Ledger: entry 7
-Status: draft. A design and product question; who to ask is Brian's to write above the note block
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4950650459 (added by Claude on Brian's word, 2026-12-16 17:57 UTC, to his pending review 6376427856 at 68236e799e; body read back equal to the draft; not submitted). A design and product question; who to ask is Brian's to write
 
 Diff context (`>` marks the anchor lines):
 
@@ -324,7 +324,7 @@ Diff context (`>` marks the anchor lines):
 File: `src/components/InfoStrip/InfoStrip.tsx`
 Lines: 34 (the `div` around `{label}`), side RIGHT
 Ledger: entry 6, small thing 4
-Status: draft. Open before posting: the color the Figma gives "Included in" is not read; if the design's is `#707070`, this is a question for design and the suggestion block comes out
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4950651507 (added by Claude on Brian's word, 2026-12-16 17:57 UTC, to his pending review 6376427856 at 68236e799e; body read back equal to the draft; not submitted). Still open before submit: the color the Figma gives "Included in" is not read; if the design's is `#707070`, this is a question for design and the suggestion block comes out
 
 Diff context (`>` marks the anchor lines):
 
@@ -356,7 +356,7 @@ Diff context (`>` marks the anchor lines):
 File: `src/data/services/lms/api.ts`
 Lines: 9 (`type PathwaysByCourse = Record<string, PathwayData[]>;`), side RIGHT
 Ledger: entry 6, small thing 1
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4950652737 (added by Claude on Brian's word, 2026-12-16 17:57 UTC, to his pending review 6376427856 at 68236e799e; body read back equal to the draft; not submitted)
 
 Diff context (`>` marks the anchor lines):
 
@@ -380,7 +380,7 @@ Diff context (`>` marks the anchor lines):
 File: `src/data/services/lms/__mocks__/pathways.ts`
 Lines: 128 to 154 (`coursePathwaySets` and `buildPathwaysByCourse`, with their comments), side RIGHT
 Ledger: entry 6, small thing 2
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4950653967 (added by Claude on Brian's word, 2026-12-16 17:57 UTC, to his pending review 6376427856 at 68236e799e; body read back equal to the draft; not submitted)
 
 Diff context (`>` marks the anchor lines):
 
