@@ -17,7 +17,7 @@ Opened 2026-12-16. Brian wants to think through the options for openedx/paragon#
 
 Nothing is decided. `options.html` is the write-up; its recommendations are Claude's leans:
 
-- Paragon's own CSS: plain CSS on tokens, no framework.
+- Paragon ships plain CSS on tokens, under stable class names, not built on Bootstrap 5 or 6. Whether it is written by hand or with Tailwind is open; Brian pointed out that leaning "no framework" here contradicted offering Tailwind to apps.
 - Tailwind: available to apps and plugins through a Paragon preset and the `frontend-base` site build, prefixed `tw:`, beside the existing utilities. Depends on an untested prototype.
 - Component base: React Aria, less certain.
 
