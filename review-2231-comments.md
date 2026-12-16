@@ -66,3 +66,52 @@ Ledger: entry 12
 Status: posted https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4931771358 (submitted 2026-12-15 15:40 UTC)
 
 > I don't think we need to export this publicly. Neither this app nor `frontend-base` do this (or something similar) for courses.
+
+## Inline comments after the 2026-12-15 review (Brian's own)
+
+Anchors in this section refer to head `073349a0b78167facf7df4cdb398cebe44157f66`.
+
+### 3. The pathway tab bar's markup
+
+File: `src/pathways/pathway-tabs/PathwayTabsNavigation.tsx`
+Lines: 31 to 48 (`<nav` to `</nav>`), side RIGHT
+Ledger: entry 10
+Status: draft (Brian's own words, given in chat 2026-12-16; not on GitHub as far as read here)
+
+Diff context (`>` marks the anchor lines), from the `bin/review hunk` awk run in the hub on `git diff 2d2058fca1 073349a0b7` (no sync; the code worktree is at 17925ae6bb):
+
+```
+  28 | +  const activeTabId = tabs.find(({ url }) => matchPath({ path: url, end: false }, pathname))?.tabId;
+  29 | +
+  30 | +  return (
+> 31 | +    <nav
+> 32 | +      className="border-bottom"
+> 33 | +      aria-label={intl.formatMessage(messages.pathwayMaterial)}
+> 34 | +    >
+> 35 | +      <Container fluid size="xl">
+> 36 | +        <div className="nav nav-tabs flex-nowrap border-bottom-0">
+> 37 | +          {tabs.map(({ url, title, tabId }) => (
+> 38 | +            <PathwayTabLink
+> 39 | +              key={tabId}
+> 40 | +              url={url}
+> 41 | +              slug={tabId}
+> 42 | +              title={title}
+> 43 | +              activeTabSlug={activeTabId}
+> 44 | +            />
+> 45 | +          ))}
+> 46 | +        </div>
+> 47 | +      </Container>
+> 48 | +    </nav>
+  49 | +  );
+  50 | +};
+  51 | +
+```
+
+> This is supposed to be the same as the course tab bar right? Could we follow the pattern used there (https://github.com/openedx/frontend-base/blob/main/shell/header/course-bar/navigation/CourseTabsNavigation.tsx) and use `NavBar`/`Nav`/etc. instead?
+
+Checked against the draft, 2026-12-16, and told to Brian; the text above is as he gave it:
+
+- Paragon's export is `Navbar`, not `NavBar`. The course bar imports `Container, Nav, Navbar, Skeleton` from `@openedx/paragon` and renders `Navbar expand="sm"`, `Nav variant="tabs"`, `Navbar.Toggle`, `Navbar.Collapse`, `Nav.Item` and `Nav.Link` (with `as: Link` for a client route), lines 58 to 85.
+- The link is to the `main` branch. The file's blob is the same on `main` (87e9e4c5f5) and at `v2.0.0-alpha.23` (16284581f8), the version the PR's lock has; a link on a SHA is https://github.com/openedx/frontend-base/blob/16284581f8119febf1968db96e87978b046c41aa/shell/header/course-bar/navigation/CourseTabsNavigation.tsx#L58-L85.
+- The course bar's bottom line is not Paragon's: the file imports `./course-tabs-navigation.scss`, which gives the `Navbar`'s `course-tabs-navigation` class `border-bottom: 2px solid var(--pgn-color-nav-tabs-base-border-base)` and takes the border off `.nav-tabs`. The pathway bar has the `border-bottom` utility on its `nav` and `border-bottom-0` on the tabs.
+- `PathwayTabLink` sets `aria-current="page"` on the active link (rpenido's 2026-11-16 point) and `PathwayTabsNavigation.test.tsx` asserts it; the course bar passes `active` to `Nav.Link` and sets no `aria-current` itself. What `Nav.Link` renders for `active` is not read.
