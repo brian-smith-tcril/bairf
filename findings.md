@@ -60,6 +60,14 @@ Without dark:
 - It also cannot see a place where an app skipped a Paragon component, which is the problem the review threads describe.
 - App stylesheets: 334 of 987 colour declarations (34%) are hardcoded.
 
+## Accidental theming hooks
+
+- App stylesheets style 1,381 class names that are not Paragon's and are used in `className`.
+- Indigo targets 130 app class names. 119 of them are in that set; 11 have no app CSS.
+- Paragon ADR 0019: class names "should really be considered internal implementation details of Paragon components, and not used by consumers directly".
+- Paragon ADR 0021: application tokens let a brand set variables an app defines. `frontend-app-catalog` defines seven.
+- `frontend-base` runs css-loader with `modules.mode: 'icss'`, which does not scope class names. No checked repo has a `.module.css` or `.module.scss` file.
+
 ## Review threads
 
 Read: the 96 threads mentioning styling or components, of 221 with Brian in them, on 34 `frontend-app-catalog` PRs and the FC-0137 PRs in `frontend-app-learner-dashboard` (#875, #878 to #881) and `frontend-app-learning` (#2159, #2231 to #2233, #2268). About 20 ask for custom styling to go. By reading, not by script, they have four causes:

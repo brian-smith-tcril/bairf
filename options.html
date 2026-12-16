@@ -49,16 +49,17 @@ pre{overflow-x:auto;background:var(--navy);color:#e8f2fb;padding:16px 18px;borde
 <div><h1>Make stock Paragon the easiest way to build a page</h1>
 <p style="margin-top:20px">Options for <a href="https://github.com/openedx/paragon/issues/4591">openedx/paragon#4591</a>, leaving Bootstrap 4 and react-bootstrap. Nothing here is decided.</p>
 <ul class="ans">
-<li><b>Paragon ships plain CSS with stable class names.</b> Built on its own tokens, not on Bootstrap 5 or 6. Fairly confident.</li>
+<li><b>Paragon ships plain CSS on its own tokens.</b> Not built on Bootstrap 5 or 6. Fairly confident.</li>
 <li><b>Apps and plugins get Tailwind too.</b> For what Paragon doesn’t cover. Depends on a prototype. Whether Paragon is also written with it is open.</li>
 <li><b>Component base: React Aria.</b> Less certain. Try the tooltip and dropdown first.</li>
+<li><b>Theming hooks are chosen, not accidental.</b> Apps and Paragon decide what themes can target.</li>
 </ul></div>
 <div><h2 style="font-size:20px;letter-spacing:0">What to reach for, in order</h2>
 <ol class="ladder">
 <li><b>A Paragon component, as it comes</b><span>Looks, behaviour and theming are already handled.</span></li>
 <li><b>Utilities, to place it</b><span>Spacing and layout around components.</span></li>
 <li><b>Tailwind, mapped to Paragon tokens</b><span>When Paragon has nothing for it. Mostly plugins.</span></li>
-<li><b>Custom CSS, using tokens</b><span>Last resort, under a stable class name themes can target.</span></li>
+<li><b>Custom CSS, using tokens</b><span>Last resort. The class name is private to the app, not a theming hook.</span></li>
 </ol></div>
 </div></header>
 <nav aria-label="Sections"><div><a href="#why">Why apps go custom</a><a href="#themes">Themes</a><a href="#own">Paragon’s CSS</a><a href="#tailwind">Tailwind</a><a href="#layers">Cascade</a><a href="#base">Component base</a><a href="#path">Migration</a><a href="#decide">To decide</a><a href="#method">Method</a></div></nav>
@@ -76,22 +77,30 @@ pre{overflow-x:auto;background:var(--navy);color:#e8f2fb;padding:16px 18px;borde
 </div></section>
 
 <section class="band tint" id="themes"><div class="in">
-<h2>Themes struggle when there is nothing stable to target</h2>
-<div class="two"><div><h3>Elm stays inside the lines</h3>
-<p><a href="https://github.com/edx/elm-theme">Elm</a> is about 600 token values plus three small rules. Two of those set Paragon variables for buttons inside alerts and modal footers. That’s a good pattern to document: change variables within a region, not properties on a class.</p></div>
-<div><h3>Indigo redesigns whole pages</h3>
-<p><a href="https://github.com/overhangio/tutor-indigo">Indigo</a> ships 688 rules and 403 <code>!important</code>s before dark mode. Only about 7% of its declarations replace something the app’s own CSS set, and that’s a minimum. 46% restyle Paragon components or what’s inside them.</p></div></div>
-<p>The bigger warning is that <b>48% of Indigo’s rules use utility or grid classes as selectors</b>. With no stable names to hold on to, it writes these:</p>
+<h2>Theming hooks should be a decision, not a side effect</h2>
+<div class="two"><div><p>Today an app adds a class name because it needs somewhere to put a style. The name is then in the page, so themes target it, and the app has a theming API nobody chose. Renaming a class to tidy up a stylesheet can break a theme.</p>
+<p>Letting themes target elements is still worth supporting. The app should decide which ones, and treat them as a promise.</p></div>
+<div><span class="big">119 of 130</span><b>app class names that <a href="https://github.com/overhangio/tutor-indigo">Indigo</a> targets are ones the app styles itself.</b> The repos I checked have about 1,400 such names. A class name alone can’t tell a theme author which ones are safe to rely on.</div></div>
+<h3 style="margin-top:26px">Keep the two jobs apart</h3>
+<table class="stack"><thead><tr><th>Job</th><th>Use</th><th>State today</th></tr></thead><tbody>
+<tr><td><b>Adjust a style</b></td><td>Something that creates no name: a component prop, a utility, or Tailwind. If it needs CSS, a name scoped to the app</td><td>Apps invent a global class. <code>frontend-base</code> isn’t set up to scope class names, and no repo does</td></tr>
+<tr><td><b>Let themes change a value</b></td><td>An application token, such as <code>--catalog-home-page-banner-background-color</code></td><td>Supported since Paragon’s ADR 0021. <code>frontend-app-catalog</code> has seven</td></tr>
+<tr><td><b>Let themes target an element</b></td><td>A hook added on purpose, that the app’s own CSS never uses</td><td>Doesn’t exist</td></tr></tbody></table>
+<div class="two" style="margin-top:24px"><div><h3>Treat hooks like plugin slots</h3>
+<p>Slots already work this way: named, listed in a README, versioned, and only changed with a deprecation. Theming hooks could follow the same rules. A distinct form, such as a <code>data-</code> attribute, would make it obvious that something is a hook and not a style.</p></div>
+<div><h3>Paragon has the same problem</h3>
+<p>Its ADR 0019 says class names are “internal implementation details” and not for consumers. App stylesheets target them about 760 times, and 46% of Indigo’s declarations restyle Paragon components or what’s inside them. v24 should say which names are public, and offer variables for the rest.</p></div></div>
+<h3 style="margin-top:26px">What real themes need</h3>
+<div class="two"><p><b><a href="https://github.com/edx/elm-theme">Elm</a> rebrands.</b> It’s about 600 token values plus three small rules. Two of those set Paragon variables for buttons inside alerts and modal footers. Tokens nearly cover it.</p>
+<p><b>Indigo redesigns.</b> It ships 688 rules and 403 <code>!important</code>s before dark mode. 48% of its rules use utility or grid classes as selectors, so it targets whatever is there, named or not.</p></div>
 <pre>.pt-4 &gt; .mx-0.row
 div[role=heading].h2 + .list-unstyled.m-0.mt-4.pt-2</pre>
-<p style="margin-top:16px">A spacing tweak in an app can break those silently, and so would renaming utilities in v24. Custom CSS in apps and hard theming are linked, but mostly because skipping a Paragon component also skips everything a theme does to it.</p>
-<h3 style="margin-top:22px">What v24 can do for themes</h3>
-<ul><li>Give page regions stable, documented class names.</li><li>Document setting Paragon variables within a region.</li><li>Lint app stylesheets for hardcoded colours. About a third of their colour declarations are hardcoded today.</li><li>Write a migration guide for themes, separate from the one for apps.</li></ul>
+<p style="margin-top:16px">So hiding the accidental names isn’t enough. Themes will find something else to hold on to unless real hooks arrive first.</p>
 </div></section>
 
 <section class="band" id="own"><div class="in">
 <h2>Paragon should ship plain CSS, however it’s written</h2>
-<p>Apps and themes depend on what Paragon ships: plain CSS that reads its tokens, under class names that stay put. Writing it by hand or with Tailwind can both produce that, so the choice between them is open. If Paragon ships a Tailwind preset for plugins anyway, using it inside Paragon is a natural fit.</p>
+<p>Apps and themes depend on what Paragon ships: plain CSS that reads its tokens, with a deliberate list of what they can target. Writing it by hand or with Tailwind can both produce that, so the choice between them is open. If Paragon ships a Tailwind preset for plugins anyway, using it inside Paragon is a natural fit.</p>
 <p>The options I’d rule out are Bootstrap 5 and 6. Paragon already has its own tokens and class names, and 2,236 lines of forked or overridden Bootstrap SCSS.</p>
 <div id="optsA"></div></div></section>
 
@@ -135,7 +144,7 @@ div[role=heading].h2 + .list-unstyled.m-0.mt-4.pt-2</pre>
 <section class="band" id="path"><div class="in">
 <h2>Migration path</h2>
 <ol class="steps">
-<li><b>Prepare in v23</b>Agree the <code>utilities</code> layer. Prototype the Tailwind scan. Fix the open gaps that push apps to custom CSS. Align the Figma library with the code.</li>
+<li><b>Prepare in v23</b>Agree the <code>utilities</code> layer and how theming hooks work. Prototype the Tailwind scan. Fix the open gaps that push apps to custom CSS. Align the Figma library with the code.</li>
 <li><b>Swap underneath</b>Move components off react-bootstrap one at a time, starting with those that only apply class names. Keep props the same where possible.</li>
 <li><b>Break once in v24</b>Remove Bootstrap and move <code>DataTable</code> out. Ship one codemod, plus guides for apps, plugins and themes.</li>
 <li><b>Clean up after</b>Drop <code>!important</code> for layered sites. Decide whether the Bootstrap-style utilities stay once Tailwind has proved itself.</li></ol>
@@ -143,7 +152,7 @@ div[role=heading].h2 + .list-unstyled.m-0.mt-4.pt-2</pre>
 <li>Every removed or renamed class and its replacement, generated from the codemod’s own map.</li>
 <li>Bootstrap Sass. Apps have 49 <code>media-breakpoint</code> includes; Paragon’s <code>@custom-media</code> breakpoints cover them.</li>
 <li>Selectors. App stylesheets target component classes such as <code>.btn</code> and <code>.nav-link</code> about 760 times, and no codemod can safely fix those.</li>
-<li>Theme selectors built on utility classes, with a stable class to use instead.</li></ul></div>
+<li>Theme selectors built on app or utility classes, with the hook or token to use instead.</li></ul></div>
 <div><h3>Keep utility names stable in v24</h3>
 <p>The colour rework in <a href="https://github.com/openedx/paragon/issues/4288">#4288</a> may already change the meaning of about 1,400 colour class uses. Renaming spacing and layout classes at the same time would make that harder to review, and would break themes like Indigo.</p></div></div>
 </div></section>
@@ -153,7 +162,8 @@ div[role=heading].h2 + .list-unstyled.m-0.mt-4.pt-2</pre>
 <li><b>Does the site-level Tailwind scan work?</b> Build the prototype first. Most of the Tailwind case rests on it.</li>
 <li><b>Is Paragon itself written with Tailwind?</b> Decide after the prototype. If it works, start with one rebuilt component.</li>
 <li><b>Which utilities does v24 keep?</b> Placement only is one idea: spacing and layout stay, colour and type move into components and props. This needs its own look, including what plugins rely on.</li>
-<li><b>Does v24 support Indigo-style redesigns, or only rebrands?</b> Redesigns need stable page-region classes.</li>
+<li><b>What does a theming hook look like?</b> Its form, where it’s documented, how it’s versioned, and which Paragon class names become public.</li>
+<li><b>Does v24 support Indigo-style redesigns, or only rebrands?</b> Redesigns need many more hooks.</li>
 <li><b>Will <code>frontend-base</code> take a <code>utilities</code> layer?</b></li>
 <li><b>Is React Aria’s stricter tooltip trigger acceptable?</b> Build <code>OverlayTrigger</code> and <code>Dropdown</code> on it in one real app, then close <a href="https://github.com/openedx/paragon/issues/4589">#4589</a>.</li></ol>
 <div><h3>What would change my mind</h3><ul>
@@ -188,7 +198,7 @@ $('optsA').innerHTML=art([
 ['Contributors style Paragon one way and plugins another.','Less outside documentation for contributors.']],
 ['Written with Tailwind','Open','Contributors use Tailwind inside Paragon’s stylesheets. It compiles to ordinary CSS, so apps can’t tell.',
 ['One approach across Paragon, apps and plugins, and Paragon exercises its own preset.','Familiar docs for contributors.','Tested: the output needs no Tailwind on the page and follows token changes at runtime.'],
-['Rewriting styles that already work is churn. It suits new and rebuilt components best.','Only works for themes if the classes stay in stylesheets. In component markup, themes have nothing stable to target.']],
+['Rewriting styles that already work is churn. It suits new and rebuilt components best.','If the classes go in component markup, Paragon has to define its public hooks and variables first.']],
 ['Bootstrap 5.3','Not recommended','Stay with Bootstrap’s CSS, one major version up.',
 ['87% of today’s class uses keep working.','Mature and well known.'],
 ['Another migration follows. The team plans v5.4 “before we share an end of life date for Bootstrap 5”.','Keeps Sass and the bridge between Bootstrap variables and tokens.']],
@@ -197,7 +207,7 @@ $('optsA').innerHTML=art([
 ['Alpha only, with no stable date.','Alpha 2 requires Safari 26. Open edX’s browser list still includes iOS 18.','Its own token system would compete with Paragon’s.']]]);
 $('optsB').innerHTML=art([
 ['Tailwind beside today’s utilities','*Leaning here','The existing classes stay. Tailwind arrives with a prefix for what they can’t do.',
-['Nothing has to be renamed.','Plugin authors get hover, focus, responsive and one-off values without a stylesheet.','Token-mapped, so plugins follow the theme by default.'],
+['Nothing has to be renamed.','Plugin authors get hover, focus, responsive and one-off values without a stylesheet.','Token-mapped, so plugins follow the theme by default.','Adjusting a style no longer means inventing a class name, so it creates no accidental theming hook.'],
 ['Two sets of utilities until one is retired.','App developers can overuse it.','Needs work in <code>frontend-base</code>, and a separate answer for <code>frontend-build</code>.']],
 ['Static utilities only','Fallback','Paragon keeps generating the Bootstrap-style classes from tokens.',
 ['No build step. Works for plugins loaded at any time.','Keeps the pull towards components strong.'],
