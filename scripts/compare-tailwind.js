@@ -1,0 +1,35 @@
+const fs=require('fs'),{execFileSync}=require('child_process');process.env.PLAYWRIGHT_BROWSERS_PATH=__dirname+'/browsers';
+const {chromium}=require('playwright');const map=require('./map.js');const P='../ref/paragon/';
+const u=JSON.parse(fs.readFileSync('../work/usage.json')).cls;
+const rd=f=>fs.readFileSync(P+f,'utf8');
+const vars=rd('styles/css/core/variables.css')+rd('styles/css/core/abstraction-variables.css')+rd('styles/css/themes/light/variables.css')+rd('styles/css/themes/light/abstraction-variables.css');
+const pgn=rd('dist/core.css')+vars+rd('styles/css/themes/light/utility-classes.css');
+const names=new Set([...vars.matchAll(/--pgn-color-((?:primary|secondary|success|danger|warning|info|light|dark|brand|gray)-(?:\d{3}|base)|accent-[ab]|white|black|muted|body)/g)].map(m=>m[1]));
+const postcss=require('postcss');const base=postcss.root();postcss.parse(rd('dist/core.css')).walkRules(r=>{if(r.parent.type==='root'&&r.selectors.every(q=>/^(\*|html|body|:root|\*::(before|after)|::(before|after))$/.test(q.trim())))base.append(r.clone())});
+let theme=`@layer theme, base, components, utilities;\n@import "tailwindcss/theme.css" layer(theme);\n@import "tailwindcss/utilities.css" layer(utilities) source(none);\n@theme inline {\n --breakpoint-*: initial; --breakpoint-sm:576px; --breakpoint-md:768px; --breakpoint-lg:992px; --breakpoint-xl:1200px; --breakpoint-2xl:1400px;\n --spacing: calc(var(--pgn-spacing-spacer-base) / 4);\n --color-*: initial; --color-transparent: transparent;\n --radius-*: initial; --radius: var(--pgn-size-border-radius-base); --radius-sm: var(--pgn-size-border-radius-sm); --radius-lg: var(--pgn-size-border-radius-lg);\n`;
+for(const n of names)theme+=` --color-${n.replace(/-base$/,'')}: var(--pgn-color-${n});\n`;
+for(const n of ['text-muted','text-body'])0;
+theme+=' --shadow-*: initial; --shadow: var(--pgn-elevation-box-shadow-base-offset-x) var(--pgn-elevation-box-shadow-base-offset-y) var(--pgn-elevation-box-shadow-base-blur) var(--pgn-elevation-box-shadow-base-color); --shadow-sm: var(--pgn-elevation-box-shadow-sm-offset-x) var(--pgn-elevation-box-shadow-sm-offset-y) var(--pgn-elevation-box-shadow-sm-blur) var(--pgn-elevation-box-shadow-sm-color); --shadow-lg: var(--pgn-elevation-box-shadow-lg-offset-x) var(--pgn-elevation-box-shadow-lg-offset-y) var(--pgn-elevation-box-shadow-lg-blur) var(--pgn-elevation-box-shadow-lg-color);\n}\n@layer base{*,::before,::after{border-color: var(--pgn-color-border, #ccc)}}\n';
+const rows=Object.keys(u).map(c=>({c,n:u[c],...map(c)})).filter(r=>r.tw);
+theme+=`@source inline("${[...new Set(rows.flatMap(r=>[r.tw,r.c]))].join(' ').replace(/[{}]/g,'')}");\n`;
+fs.writeFileSync('tw-in.css',theme);
+execFileSync('npx',['tailwindcss','-i','tw-in.css','-o','tw-out.css'],{stdio:'pipe'});
+const tw=fs.readFileSync('tw-out.css','utf8');const cls=css=>{const q=new Set();postcss.parse(css).walkRules(r=>{for(const m of r.selector.matchAll(/\.((?:[\w-]|\\.)+)/g))q.add(m[1].replace(/\\/g,''))});return q};const twSel=cls(tw),pgSel=cls(pgn);const dead=Object.keys(u).filter(c=>!pgSel.has(c)).map(c=>[c,u[c]]).sort((a,b)=>b[1]-a[1]);console.log('not defined in Paragon CSS',dead.length,dead.reduce((a,b)=>a+b[1],0),dead.slice(0,60).map(x=>x.join(':')).join(' '));
+(async()=>{const b=await chromium.launch();
+ const mk=async css=>{const p=await b.newPage();await p.setContent(`<!doctype html><style>${vars}${base}</style><style>${css}</style><div id=p style="width:600px;height:400px;display:block"><div id=t>some text</div></div>`);return p};
+ const A=await mk(pgn),T=await mk(vars+tw);
+ const snap=(p,cls)=>p.evaluate(cs=>{const t=document.getElementById('t');const o={};for(const c of cs){t.className=c;const s=getComputedStyle(t);const r={};for(const k of s)r[k]=s.getPropertyValue(k).replace(/rgba\(0, 0, 0, 0\) 0px 0px 0px 0px(, )?/g,'').replace(/, $/,'')||'none';o[c]=r}return o},cls);
+ const bad={},same={};const naive={};
+ for(const w of [500,700,900,1100,1300,1500]){await A.setViewportSize({width:w,height:800});await T.setViewportSize({width:w,height:800});
+  const a=await snap(A,['',...rows.map(r=>r.c)]),t=await snap(T,['',...rows.map(r=>r.tw)]),o=await snap(T,['',...rows.map(r=>r.c)]);
+  const delta=(m,k,fam)=>{const d={};for(const x in m[k])if((fam==='border'?(/^border/.test(x)&&!(/color|style/.test(x)&&m[k][x.replace(/color|style/,'width')]==='0px')):(m[k][x]!==m[''][x]&&!/^border-.*color/.test(x)))&&!/^(perspective-origin|clip|word-break|overflow-wrap|border-.*-style|transform-origin|inline-size|block-size|-webkit)/.test(x)&&!x.startsWith('--'))d[x]=m[k][x];return d};
+  for(const r of rows){const x=delta(a,r.c,r.fam),y=delta(t,r.tw,r.fam),z=delta(o,r.c,r.fam);const ks=new Set([...Object.keys(x),...Object.keys(y)]);const df=[...ks].filter(k=>x[k]!==y[k]);if(df.length)(bad[r.c]??={tw:r.tw,n:r.n,d:{}}).d[w]=df.slice(0,3).map(k=>`${k}: ${x[k]} / ${y[k]}`);
+   if(twSel.has(r.c)){const e=[...new Set([...Object.keys(x),...Object.keys(z)])].some(k=>x[k]!==z[k]);if(e)naive[r.c]=1;else naive[r.c]??=0}}}
+ await b.close();
+ const ok=rows.filter(r=>!bad[r.c]);const s=a=>a.reduce((q,r)=>q+r.n,0);
+ console.log('mapped',rows.length,s(rows),'verified equal',ok.length,s(ok));
+ console.log(Object.entries(bad).sort((a,b)=>b[1].n-a[1].n).slice(0,45).map(([c,v])=>`${c}(${v.n})->${v.tw} ${JSON.stringify(Object.values(v.d)[0])}`).join('\n'));
+ const st={same:0,silent:0,rename:0};for(const r of rows){if(bad[r.c])continue;if(naive[r.c]===1)st.silent+=r.n;else if(naive[r.c]===0)st.same+=r.n;else st.rename+=r.n}
+ console.log(st,'silent distinct',Object.keys(naive).filter(k=>naive[k]===1&&!bad[k]).length,Object.keys(naive).filter(k=>naive[k]===1).map(k=>k+':'+u[k]).sort((a,b)=>b.split(':')[1]-a.split(':')[1]).slice(0,40).join(' '));
+ fs.writeFileSync('spike.json',JSON.stringify({bad,naive,okc:ok.map(r=>r.c)}));
+})();

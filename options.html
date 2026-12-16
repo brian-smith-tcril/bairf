@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paragon 24 options</title>
+<meta name="claude:search" content="Decision brief on how Paragon 24 can leave Bootstrap 4 and react-bootstrap. Compares owning the CSS, Tailwind v4, Bootstrap 5 and Bootstrap 6, and React Aria, Base UI and Radix as the component base, with pros, cons, measured migration cost, a recommendation and a migration path. Navy and magenta report page with a stacked bar chart.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1420);--ink:light-dark(#1b2733,#e8eef4);--soft:light-dark(#51606e,#a9b8c6);--line:light-dark(#d5dde4,#2a3a4b);--tint:light-dark(#f3f0ee,#132030);--navy:#0a3055;--pink:light-dark(#9d0054,#ff7ab5);--link:light-dark(#00688d,#6fcdf2);
+--c1:light-dark(#1b5e9b,#3568c0);--c2:light-dark(#2fa4d9,#4fb6e0);--c3:light-dark(#b80a63,#d93a80);--c4:light-dark(#b98900,#b98200)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,52px);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;letter-spacing:-.015em;margin-bottom:14px}
+h3{font-size:21px;font-weight:700;margin-bottom:8px}
+p,ul,ol{margin:0 0 14px}p,li{max-width:70ch}ul,ol{padding-left:20px}li{margin-bottom:7px}
+a{color:var(--link);text-underline-offset:2px}code{font:500 .88em/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.band{padding-block:clamp(36px,5vw,68px);padding-inline:max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.tint{background:var(--tint)}.soft{color:var(--soft)}.small{font-size:14px}
+.hero{background:var(--navy);color:#fff;--c1:#3f7fd6;--c2:#6cc9ee;--c3:#f0559a;--c4:#e0ac1c}.hero p{color:#dce8f3;font-size:18px}.hero a{color:#9bdcf7}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,60px);align-items:end}
+.hero .ans{font-size:17px;padding:0;margin:22px 0 0;list-style:none}.ans li{border-top:1px solid #ffffff38;padding:12px 0;margin:0;color:#dce8f3}.ans b{color:#fff}
+.chart h2{font-size:20px;letter-spacing:0;margin-bottom:6px}.chart>p{font-size:14px;margin-bottom:14px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;margin-bottom:18px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.row{margin-bottom:17px}.row b{display:block;font-size:15px;margin-bottom:5px}
+.bar{display:flex;gap:2px;height:34px}.bar span{border-radius:3px;display:block}.bar span:hover{filter:brightness(1.12)}
+.row small{display:block;font-size:13.5px;line-height:1.45;margin-top:5px;color:#c9d9e8}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}nav div{display:flex;gap:24px;max-width:1180px;margin:auto;padding:0}
+nav a{flex:none;padding:13px 0;text-decoration:none;font-weight:600;font-size:14.5px;white-space:nowrap}nav{padding-inline:max(5vw,16px);overflow-x:auto}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,44px)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,4vw,56px)}
+.big{font:700 clamp(34px,4vw,46px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:var(--pink);display:block;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.opt{border-top:2px solid var(--ink);padding:22px 0 14px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);gap:clamp(18px,3vw,40px)}
+.opt h4{margin:0 0 8px;font-size:15px}.opt ul{font-size:15px;line-height:1.5}.tag{display:inline-block;font-size:13.5px;font-weight:700;padding:3px 10px;border-radius:4px;background:var(--pink);color:light-dark(#fff,#2b0016);margin-bottom:10px}.tag.n{background:none;color:var(--soft);padding:3px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}thead th{border-bottom:2px solid var(--ink)}
+.scroll{overflow-x:auto}.num{font-variant-numeric:tabular-nums}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.steps li{border-top:6px solid var(--c1);padding-top:14px;font-size:15px}.steps li:nth-child(3){border-color:var(--pink)}.steps b{display:block;font-size:18px;margin-bottom:6px}
+pre{overflow-x:auto;background:var(--navy);color:#e8f2fb;padding:16px 18px;border-radius:6px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+@media(min-width:900px){nav{overflow:visible}}
+@media(max-width:899px){nav{position:static}.top,.cols,.two,.opt{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.opt{gap:10px}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack th{display:flow-root;border:0;padding:3px 0}.stack td{padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header class="band hero"><div class="in top">
+<div><h1>Leave Bootstrap without adopting another CSS framework</h1>
+<p style="margin-top:20px">Options for <a href="https://github.com/openedx/paragon/issues/4591">openedx/paragon#4591</a>, checked against Paragon's source and 33 Open edX frontend repos on 16 December 2026.</p>
+<ul class="ans">
+<li><b>CSS: own it.</b> Plain CSS on the existing design tokens, plus a small utility set generated from them. Fairly confident.</li>
+<li><b>Component base: React Aria.</b> Less certain. Prototype the tooltip and dropdown before committing in <a href="https://github.com/openedx/paragon/issues/4589">#4589</a>.</li>
+<li><b>Tailwind v4 is the real alternative.</b> Choose it if the goal is for apps to write much less SCSS. Bootstrap 5 and 6 are weaker choices.</li>
+</ul></div>
+<div class="chart"><h2>What happens to the 13,797 Bootstrap-style classes apps use today</h2>
+<p>Uses of class names that Paragon's CSS defines, in app and library source. Tests excluded.</p>
+<div class="key" id="key"></div><div id="bars"></div></div>
+</div></header>
+<nav aria-label="Sections"><div><a href="#today">Today</a><a href="#css">CSS options</a><a href="#layers">Cascade</a><a href="#base">Component base</a><a href="#path">Migration path</a><a href="#decide">To decide</a><a href="#method">Method</a></div></nav>
+
+<main>
+<section class="band" id="today"><div class="in">
+<h2>“Framework or not” is two separate choices</h2>
+<div class="two"><div>
+<p><b>How Paragon styles its own components.</b> Nobody outside Paragon needs to see this. It already has its own tokens, its own class names and forked copies of much of Bootstrap's component SCSS.</p>
+<p><b>Which utility classes apps write.</b> This is where the migration cost is. A framework could be used here and nowhere else.</p></div>
+<div><p>The component base is a third choice, and it barely touches the other two. React Aria, Base UI and Radix all ship unstyled, so each works with every CSS option below.</p>
+<p>Apps may be asked to migrate, with or without compatible class names, as long as the path is documented. The draft ADR in <a href="https://github.com/openedx/paragon/pull/4384">#4384</a> assumes the opposite: it keeps Bootstrap's class names as permanent public API.</p></div></div>
+<div class="cols" style="margin-top:30px">
+<div><span class="big">25</span><b>component folders use react-bootstrap at runtime.</b> By my reading about half need real behaviour (dropdown, tabs, overlays, toast, carousel). The rest, such as Badge, Card and Container, mostly apply class names.</div>
+<div><span class="big">2,236</span><b>lines of forked or overridden Bootstrap SCSS already live in Paragon.</b> The Bootstrap files it still imports come to about 3,800 lines, and 2,400 of those are mostly variables, resets and grid.</div>
+<div><span class="big">556 of 2,603</span><b>shipped utility class names are used by any repo I checked.</b> Those account for 5.9 KB of the 16.6 KB of utility CSS (gzipped).</div></div>
+</div></section>
+
+<section class="band tint" id="css"><div class="in">
+<h2>CSS options</h2><div id="opts"></div>
+<p class="small soft" style="margin-top:18px">Set aside: UnoCSS works like Tailwind but has a smaller community. Panda, vanilla-extract and StyleX style components but don't give apps shared class names to write. Open Props duplicates the token pipeline. Bulma and Pico have had no npm release since spring 2025.</p>
+
+<h3 style="margin-top:36px">The Tailwind trap: names that stay valid but change meaning</h3>
+<p>One in five class uses falls here. Nothing errors if one is missed, so the layout just shifts. The codemod has to convert each app in one pass, or Tailwind has to run with its <code>tw:</code> prefix.</p>
+<table class="stack"><thead><tr><th>Class</th><th>Today</th><th>Default Tailwind</th><th>Correct rename</th><th>Uses</th></tr></thead><tbody id="traps"></tbody></table>
+<p style="margin-top:18px">The mapping itself is clean. Every step of Paragon's spacing scale has an exact match on Tailwind's default scale. I mapped 473 class names and compared computed styles in Chromium at six widths: 462 rendered the same. The other 11 (including <code>text-muted</code>, <code>rounded-circle</code> and <code>sr-only-focusable</code>) need an extra token or a manual rule.</p>
+</div></section>
+
+<section class="band" id="layers"><div class="in">
+<h2>Every option needs a place for utilities in the cascade</h2>
+<div class="two"><div>
+<p><code>frontend-base</code> already orders its CSS as <code>paragon, shell, app, site, brand</code>. Paragon's utilities sit in the lowest layer and win only because they are <code>!important</code>, which also stops brands overriding them. <a href="https://github.com/openedx/public-engineering/issues/559">public-engineering#559</a> wants that gone.</p>
+<p>Just deleting <code>!important</code> breaks them: in a browser test, any app rule then beat the utility. A separate <code>utilities</code> layer between <code>site</code> and <code>brand</code> fixes both problems. Utilities beat app and site CSS, and brands beat utilities.</p></div>
+<div><pre>@layer paragon, shell, app, site, utilities, brand;</pre>
+<ul><li>This is a change to <code>frontend-base</code> and its ADR 0008, so it should be agreed early.</li>
+<li>11 of the 33 repos still build with <code>frontend-build</code>, which has no layers. That includes <code>frontend-app-authoring</code>, the heaviest user with about 3,800 class uses. They need <code>!important</code> until they convert.</li>
+<li>The #4384 prototype gives utilities zero specificity and says this matches Bootstrap. It is the reverse: Bootstrap 4 utilities always win, and these would always lose.</li></ul></div></div>
+</div></section>
+
+<section class="band tint" id="base"><div class="in">
+<h2>Component base: React Aria leads, with one awkward spot</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>What matters</th><th>React Aria</th><th>Base UI</th><th>Radix</th></tr></thead><tbody id="baseT"></tbody></table></div>
+<div class="cols" style="margin-top:34px" id="baseP"></div>
+<h3 style="margin-top:26px">The tooltip test</h3>
+<div class="two"><p>Apps use <code>OverlayTrigger</code> 83 times across 16 projects, often around a <code>div</code>, <code>span</code> or <code>Icon</code>. I rendered each library's tooltip around the same children. React Aria showed nothing around a plain <code>&lt;button&gt;</code> or <code>&lt;span&gt;</code> until I wrapped it in its <code>Focusable</code> helper. Then both worked, with console warnings on the plain <code>span</code>.</p>
+<p>Those warnings are fair, because keyboard users can't reach a plain <code>span</code>. They still matter: <code>frontend-app-learning</code> fails tests on console output (<a href="https://github.com/openedx/paragon/issues/4523">#4523</a>). Base UI and Radix accepted every child, but Base UI didn't link the tooltip to its trigger with <code>aria-describedby</code>, which Paragon does today.</p></div>
+</div></section>
+
+<section class="band" id="path"><div class="in">
+<h2>Migration path for the recommended option</h2>
+<ol class="steps">
+<li><b>Prepare in v23</b>Generate the utilities from tokens and compare computed styles with today's output. Agree the <code>utilities</code> layer. Mark unused classes and react-bootstrap-only exports as deprecated.</li>
+<li><b>Swap underneath</b>Move components off react-bootstrap one at a time. Start with the class-only ones, then tabs, dropdown and overlays. Props stay the same where possible.</li>
+<li><b>Break once in v24</b>Remove Bootstrap. Ship one codemod and one guide covering removed classes, renames and the new colour names together.</li>
+<li><b>Clean up after</b>Drop <code>!important</code> for layered sites. Retire it fully when the last <code>frontend-build</code> app converts.</li></ol>
+<div class="two" style="margin-top:22px"><div><h3>What the guide must contain</h3><ul>
+<li>A table of every removed or renamed class and its replacement, generated from the codemod's own map.</li>
+<li>Replacements for Bootstrap Sass. Apps have 49 <code>media-breakpoint</code> includes; Paragon's <code>@custom-media</code> breakpoints cover them.</li>
+<li>Selector changes. App stylesheets target Paragon or Bootstrap component classes such as <code>.btn</code> and <code>.nav-link</code> about 760 times, and no codemod can safely fix those.</li>
+<li>A check that reports unknown class names. Apps already use some that Paragon doesn't define, such as <code>text-black</code> (21) and <code>font-weight-500</code> (19).</li></ul></div>
+<div><h3>Why not rename everything while we're at it</h3>
+<p>The colour rework in <a href="https://github.com/openedx/paragon/issues/4288">#4288</a> may already change the meaning of about 1,400 colour class uses. Keeping spacing and layout names stable makes that migration easier to review.</p>
+<p>If cleaner names are wanted, <code>ml-2</code> to <code>ms-2</code> style renames are the cheap ones: the old name disappears, so misses are easy to find.</p></div></div>
+</div></section>
+
+<section class="band tint" id="decide"><div class="in"><h2>To decide</h2>
+<div class="two"><ol>
+<li><b>Is reducing app SCSS a goal of v24?</b> Apps hold about 17,000 lines of it. If yes, Tailwind deserves a real pilot in one app. If no, own the CSS.</li>
+<li><b>Keep Bootstrap-style utility names, or rename?</b> I'd keep them for v24 and prune the unused ones.</li>
+<li><b>Will <code>frontend-base</code> take a <code>utilities</code> layer?</b> Everything about removing <code>!important</code> depends on it.</li>
+<li><b>Is React Aria's stricter tooltip trigger acceptable?</b> Build <code>OverlayTrigger</code> and <code>Dropdown</code> on it, run them in one real app, then close #4589.</li></ol>
+<div><h3>What would change my mind</h3><ul>
+<li><b>On CSS:</b> a pilot showing Tailwind removes most of an app's SCSS, with plugin and operator code scanned reliably.</li>
+<li><b>On the base:</b> if the <code>OverlayTrigger</code> prototype needs many app changes, Radix is the closest match to today's behaviour. Base UI is the pick if a stable toast and arbitrary triggers matter more than tables and dates.</li></ul></div></div>
+</div></section>
+
+<section class="band" id="method"><div class="in"><h2>Method and limits</h2>
+<div class="two"><ul class="small">
+<li>Class counts come from a script reading string literals in <code>className</code> and <code>classNames()</code>. They are close, not exact. Only about 15 class names are built by interpolation.</li>
+<li>Not measured: third-party plugins, brand packages outside the org, XBlocks, and HTML written by course authors. A pruned class could still be in use there.</li>
+<li>Bootstrap 5 and 6 counts check that a name exists, not that it looks the same. Bootstrap 6 is an alpha and will change. Some of its missing classes, such as buttons, Paragon would supply itself.</li></ul>
+<ul class="small"><li>In the Tailwind bar, 81 uses of <code>text-muted</code> count as unchanged but need one token added.</li>
+<li>Library sizes are my own esbuild bundles of roughly equivalent sets (dialog, menu, popover, tooltip, tabs, collapse, toast and form controls), minified and gzipped, without React.</li>
+<li>I did not test screen readers, right-to-left rendering or React 19.</li>
+<li>Sources: <a href="https://blog.getbootstrap.com/2026/10/08/bootstrap-6-alpha/">Bootstrap 6 alpha 1</a>, <a href="https://blog.getbootstrap.com/2026/11/23/bootstrap-6-alpha-2/">alpha 2</a>, <a href="https://tailwindcss.com/docs/compatibility">Tailwind compatibility</a>, <a href="https://tailwindcss.com/docs/detecting-classes-in-source-files">Tailwind class detection</a>, <a href="https://react-aria.adobe.com/quality">React Aria quality</a>, <a href="https://base-ui.com/react/overview/releases">Base UI releases</a>, <a href="https://www.radix-ui.com/primitives/docs/overview/releases">Radix releases</a>, <a href="https://github.com/openedx/frontend-base/blob/main/docs/decisions/0008-stylesheet-import-in-site-config.md">frontend-base ADR 0008</a>, and the npm packages themselves.</li></ul></div>
+</div></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),f=n=>n.toLocaleString('en-US');
+const K=[['Unchanged','--c1'],['Renamed, old name stops working','--c2'],['Same name, different result','--c3'],['No equivalent, Paragon supplies it','--c4']];
+$('key').innerHTML=K.map(k=>`<span><i style="background:var(${k[1]})"></i>${k[0]}</span>`).join('');
+const R=[['Own the CSS, keep the names',[13797,0,0,0]],['Bootstrap 5.3',[12045,1673,0,79]],['Bootstrap 6 (alpha 2)',[11309,1955,0,533]],['Tailwind v4',[5015,3878,2790,2114]]];
+const W=['unchanged','renamed','change meaning','with no equivalent'];
+$('bars').innerHTML=R.map(([n,v])=>`<div class="row"><b>${n}</b><div class="bar" aria-hidden="true">${v.map((x,i)=>x?`<span title="${K[i][0]}: ${f(x)}" style="flex:${x} 0 3px;background:var(${K[i][1]})"></span>`:'').join('')}</div><small>${v.map((x,i)=>x?f(x)+' '+W[i]:'').filter(Boolean).join(', ')}</small></div>`).join('');
+const O=[
+['Own the CSS','Recommended','Plain CSS on <code>--pgn-*</code> tokens, with utilities generated from the same tokens. This continues what Paragon already does.',
+['No class has to change on day one. Renames and removals happen when Paragon chooses.','Apps need no new build step. The same static file works from a CDN, in plugins and in plain HTML.','Brand theming keeps working, because the token variables don’t change.','Removes Sass from Paragon’s own build over time.'],
+['Paragon owns the bugs, docs and browser quirks of its grid, reset and utilities.','New contributors get less outside documentation, and AI tools know it less well.','No built-in hover, focus or one-off values, so apps keep writing SCSS.']],
+['Tailwind v4','Real alternative','Apps write Tailwind classes mapped to Paragon tokens. Paragon’s own components should still ship plain CSS, so brands keep stable selectors.',
+['Excellent docs, editor support and general familiarity.','State, responsive and one-off utilities could replace much of the apps’ SCSS.','Utilities aren’t <code>!important</code> by default, and they can read <code>--pgn-*</code> variables at runtime.','Its browser floor (Safari 16.4, Chrome 111) is well inside what Open edX supports.'],
+['63% of class uses need a rename or a replacement.','Only classes found at build time exist. Apps in <code>node_modules</code>, plugins and operator code must all be scanned.','Its docs say it is “not designed to be used with CSS preprocessors like Sass”. The repos have 397 stylesheets, mostly SCSS.','Its own layers land above <code>brand</code> in <code>frontend-base</code> unless they are placed explicitly.']],
+['Bootstrap 5.3','Not recommended','Stay with Bootstrap’s CSS and move up a major version, without react-bootstrap.',
+['Cheapest framework move: 87% of uses unchanged and good upgrade docs.','Mature, and most contributors know it.','One Sass flag turns off <code>!important</code> on its utilities.'],
+['Another migration follows soon. The Bootstrap team plans v5.4 “before we share an end of life date for Bootstrap 5”.','Keeps Sass and the bridge between Bootstrap variables and Paragon tokens.','Paragon has already replaced or forked much of what Bootstrap offers.']],
+['Bootstrap 6','Too early','Skip version 5 and wait for 6.',
+['Built on CSS variables and cascade layers, with no <code>!important</code> in its utilities layer.','Names stay recognisable. Responsive ones flip from <code>d-md-none</code> to <code>md:d-none</code>.'],
+['Alpha only, with no stable date given.','Alpha 2 requires Safari 26. Open edX’s browser list still includes iOS 18.','Brings its own token system, which would compete with Paragon’s.']]];
+$('opts').innerHTML=O.map(([n,t,d,p,c],i)=>`<article class="opt"><div><span class="tag${i?' n':''}">${t}</span><h3>${n}</h3><p>${d}</p></div><div><h4>Pros</h4><ul>${p.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>Cons</h4><ul>${c.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+$('traps').innerHTML=[['mb-4','1.5rem','1rem','mb-6',280],['w-100','100%','25rem','w-full',249],['mb-3','1rem','0.75rem','mb-4',226],['mt-3','1rem','0.75rem','mt-4',191],['mb-5','3rem','1.25rem','mb-12',93]].map(r=>`<tr>${r.map((x,i)=>`<td class="num">${i%3?x:`<code>${x}</code>`}</td>`).join('')}</tr>`).join('');
+$('baseT').innerHTML=[
+['Covers what Paragon ships','Widest: also table, date picker, file drop, tags, breadcrumbs and a wizard','37 components, including combobox. No table or dates','No combobox, table or dates'],
+['Toast','Exported as <code>UNSTABLE_</code>','Stable','Stable'],
+['Translated built-in text','34 locales. Of Open edX’s languages, Farsi, Catalan, Indonesian, Thai and Vietnamese are missing','No translations found in the package','No translations found in the package'],
+['Wraps any trigger element','Only with a helper','Yes','Yes'],
+['Click handlers','Prefers <code>onPress</code>. <code>onClick</code> works but is “not recommended”','Standard <code>onClick</code>','Standard <code>onClick</code>'],
+['Size of a comparable set','70 KB','95 KB','50 KB'],
+['Maintenance','Adobe. 13 releases in 12 months','MUI team. 1.0 in December 2025, 10 releases since','Active again, but one person wrote 61 of the commits since mid-September'],
+['Licence','Apache 2.0','MIT','MIT']].map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+$('baseP').innerHTML=[['React Aria','Best fit for an accessible, translated library. It is also the only one Paragon has tried: #4384 rebuilt Button, Tabs and Collapsible on it. The cost is adapting to its event model and stricter triggers.'],['Base UI','Pleasant API, stable toast and full control of markup. It is a year old at 1.0 and was the largest of the three in my bundle test. Paragon would supply translations, tables and dates.'],['Radix','Smallest, and closest to how react-bootstrap behaves today. <code>Form.Autosuggest</code> would stay custom, and relying on mostly one maintainer is a risk for a base meant to last years.']].map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('');
+}</script></body></html>
