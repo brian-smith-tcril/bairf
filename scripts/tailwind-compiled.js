@@ -1,0 +1,13 @@
+process.env.PLAYWRIGHT_BROWSERS_PATH=__dirname+'/../browsers';const {chromium}=require('playwright'),fs=require('fs');const P=__dirname+'/../../ref/paragon/styles/css/';const r=f=>fs.readFileSync(f,'utf8');
+const vars=['core/variables.css','core/abstraction-variables.css','themes/light/variables.css','themes/light/abstraction-variables.css'].map(f=>r(P+f)).join('');
+(async()=>{const b=await chromium.launch();const t=async(extra,cls='pgn__demo-badge')=>{const p=await b.newPage({viewport:{width:1000,height:500}});await p.setContent(`<style>@layer paragon, shell, app, site, brand;</style><style>${vars}</style>${extra.map(c=>`<style>${c}</style>`).join('')}<span id=x class="${cls}">hi</span>`);const o=await p.evaluate(()=>{const s=getComputedStyle(document.getElementById('x'));return [s.display,s.backgroundColor,s.paddingLeft,s.borderTopLeftRadius].join(' | ')});await p.close();return o};
+const A=r(__dirname+'/out-a.css'),B=r(__dirname+'/out-b.css'),T=r(__dirname+'/out-theme.css');
+console.log('component compiled, no Tailwind in page :',await t([A]));
+console.log('+ runtime token change                  :',await t([A,':root{--pgn-color-primary-500:rgb(1,2,3);--pgn-spacing-spacer-base:2rem}']));
+console.log('+ theme compiled with Tailwind          :',await t([A,T]));
+const cls='tw:inline-flex tw:items-center tw:px-2 tw:py-1 tw:rounded tw:text-white tw:bg-primary-500 tw:md:px-4';
+console.log('utilities in component markup           :',await t([B],cls));
+console.log('  + app passes className with own rule   :',await t([B,'@layer app{.mine{padding-left:99px}}'],cls+' mine'));
+const N='@layer paragon{'+B.replace(/^@layer theme, components, utilities;$/m,'')+'}';console.log('utilities in markup, nested in paragon   :',await t([N],cls),'| app rule:',await t([N,'@layer app{.mine{padding-left:99px}}'],cls+' mine'),'| theme sets only this badge bg:',await t([N,'.pgn__demo-badge{background:red}'],cls));
+const wrap='@layer paragon{'+A.replace('@layer theme, components, utilities;','')+'}';console.log('compiled class nested in paragon layer   :',await t([wrap,'@layer app{.mine{padding-left:99px}}'],'pgn__demo-badge mine'));
+await b.close()})();

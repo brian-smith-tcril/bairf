@@ -1,0 +1,5 @@
+@layer theme, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) theme(reference) prefix(tw);
+@import "./preset.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none) prefix(tw);
+@source "./Badge.jsx";

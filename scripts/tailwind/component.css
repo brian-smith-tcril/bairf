@@ -1,0 +1,6 @@
+@layer theme, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) theme(reference);
+@import "./preset.css";
+@layer components {
+  .pgn__demo-badge { @apply inline-flex items-center px-2 py-1 rounded text-white bg-primary-500 hover:bg-primary-700 focus-visible:outline-2 md:px-4; }
+}

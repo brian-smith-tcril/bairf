@@ -4,20 +4,31 @@ Working docs for this sidequest. Nothing here is linked from a project repo.
 
 Opened 2026-12-16. Brian wants to think through the options for openedx/paragon#4591 (move off react-bootstrap and Bootstrap 4): which component base (openedx/paragon#4589), and whether to use a CSS framework at all.
 
-## Constraint from Brian
+## What Brian has said (2026-12-16)
 
-2026-12-16: making consumers migrate off Bootstrap is fine, with or without backwards-compatible utility classes, as long as the migration path is documented.
+- **Migration:** making consumers migrate off Bootstrap is fine, with or without backwards-compatible utility classes, as long as the migration path is documented.
+- **Too much custom CSS in apps:** apps use "*way too much* custom css imo (to the point of feeling like we don't even *have* a design system)". Custom CSS in apps and a hard life for theme authors feel tightly coupled to Brian, who is "not sure how true that is".
+- **Components:** agrees we should make components so apps use those and don't make custom things.
+- **Tailwind:** "not 100% on it but want to make sure we weigh that". Apps would need access to it so that plugin authors have it. Paragon components should ideally still be the easiest way for plugin authors too. Using it to make Paragon components might also be beneficial.
+- **DataTable:** gets its own repo, published and imported by the apps that use it, versioned separately, so its breaking changes are not breaking Paragon changes.
+- **Which utilities to keep:** needs a dive before deciding.
 
 ## State
 
-Nothing is decided. `options.html` is the write-up with pros, cons and a recommendation. It leans towards owning the CSS and using React Aria, with Tailwind v4 as the real alternative. The recommendation is Claude's, not a decision.
+Nothing is decided. `options.html` is the write-up; its recommendations are Claude's leans:
 
-Open, for Brian:
+- Paragon's own CSS: plain CSS on tokens, no framework.
+- Tailwind: available to apps and plugins through a Paragon preset and the `frontend-base` site build, prefixed `tw:`, beside the existing utilities. Depends on an untested prototype.
+- Component base: React Aria, less certain.
 
-1. Is reducing app SCSS a goal of v24? A yes is the case for piloting Tailwind.
-2. Keep the Bootstrap-style utility names, or rename them?
-3. Will `frontend-base` take a `utilities` cascade layer between `site` and `brand`?
-4. Is React Aria's stricter tooltip trigger acceptable? Prototype `OverlayTrigger` and `Dropdown` first.
+How the Tailwind lean moved: first "the real alternative", then weaker after the theme findings, then "no" after the review threads, then back to the lean above once Brian raised plugin authors. The "no" had only considered app developers.
+
+## Next, not started
+
+1. Prototype the site-level Tailwind scan: one plugin from npm, one written in the site config.
+2. Dive into which utilities v24 keeps.
+3. Sort the custom CSS in a few apps into the four causes in `findings.md`.
+4. Prototype `OverlayTrigger` and `Dropdown` on React Aria.
 
 ## Files
 
