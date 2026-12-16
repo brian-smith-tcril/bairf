@@ -76,7 +76,7 @@ Anchors in this section refer to head `073349a0b78167facf7df4cdb398cebe44157f66`
 File: `src/pathways/pathway-tabs/PathwayTabsNavigation.tsx`
 Lines: 31 to 48 (`<nav` to `</nav>`), side RIGHT
 Ledger: entry 10
-Status: posted https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4948561277 (written and submitted by Brian on GitHub, 2026-12-16 15:36 UTC, the one comment of his comment review 6374567645 at 073349a0b7, which has no body; lines 31 to 48, not outdated). Answered by ChrisChV, 2026-12-16 17:32 UTC, "Updated 4806839d9df9aa5760da229feabf75fdab29b9d4" (https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4950306647); thread unresolved, outdated since that push; 4806839 read by Claude after a sync (entries 10 and 15 of the record)
+Status: posted https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4948561277 (written and submitted by Brian on GitHub, 2026-12-16 15:36 UTC, the one comment of his comment review 6374567645 at 073349a0b7, which has no body; lines 31 to 48, not outdated). Answered by ChrisChV, 2026-12-16 17:32 UTC, "Updated 4806839d9df9aa5760da229feabf75fdab29b9d4" (https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4950306647); thread unresolved, outdated since that push; 4806839 read by Claude after a sync (entries 10 and 15 of the record); thread resolved by Brian 2026-12-16, seen at 20:12 UTC
 
 Diff context (`>` marks the anchor lines), from the `bin/review hunk` awk run in the hub on `git diff 2d2058fca1 073349a0b7` (no sync; the code worktree is at 17925ae6bb):
 
