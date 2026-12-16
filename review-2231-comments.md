@@ -76,7 +76,7 @@ Anchors in this section refer to head `073349a0b78167facf7df4cdb398cebe44157f66`
 File: `src/pathways/pathway-tabs/PathwayTabsNavigation.tsx`
 Lines: 31 to 48 (`<nav` to `</nav>`), side RIGHT
 Ledger: entry 10
-Status: draft (Brian's own words, given in chat 2026-12-16; not on GitHub as far as read here)
+Status: posted https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4948561277 (written and submitted by Brian on GitHub, 2026-12-16 15:36 UTC, the one comment of his comment review 6374567645 at 073349a0b7, which has no body; lines 31 to 48, not outdated)
 
 Diff context (`>` marks the anchor lines), from the `bin/review hunk` awk run in the hub on `git diff 2d2058fca1 073349a0b7` (no sync; the code worktree is at 17925ae6bb):
 
@@ -108,10 +108,15 @@ Diff context (`>` marks the anchor lines), from the `bin/review hunk` awk run in
 ```
 
 > This is supposed to be the same as the course tab bar right? Could we follow the pattern used there (https://github.com/openedx/frontend-base/blob/main/shell/header/course-bar/navigation/CourseTabsNavigation.tsx) and use `NavBar`/`Nav`/etc. instead?
+>
+> Also since we're using `org.openedx.frontend.slot.header.courseNavigationBar.v1` we should probably include `<Slot id="org.openedx.frontend.slot.header.courseNavigationBar.extraContent.v1" />` from there for consistency.
 
-Checked against the draft, 2026-12-16, and told to Brian; the text above is as he gave it:
+The text above is the comment as posted, read back from GitHub on 2026-12-16. Its first paragraph is the draft Brian gave in chat, unchanged (`NavBar` and the link to `main` as he typed them; the checks below reached him after it was up). The second paragraph is his, added on GitHub.
+
+Checked against the draft, 2026-12-16, and told to Brian:
 
 - Paragon's export is `Navbar`, not `NavBar`. The course bar imports `Container, Nav, Navbar, Skeleton` from `@openedx/paragon` and renders `Navbar expand="sm"`, `Nav variant="tabs"`, `Navbar.Toggle`, `Navbar.Collapse`, `Nav.Item` and `Nav.Link` (with `as: Link` for a client route), lines 58 to 85.
 - The link is to the `main` branch. The file's blob is the same on `main` (87e9e4c5f5) and at `v2.0.0-alpha.23` (16284581f8), the version the PR's lock has; a link on a SHA is https://github.com/openedx/frontend-base/blob/16284581f8119febf1968db96e87978b046c41aa/shell/header/course-bar/navigation/CourseTabsNavigation.tsx#L58-L85.
 - The course bar's bottom line is not Paragon's: the file imports `./course-tabs-navigation.scss`, which gives the `Navbar`'s `course-tabs-navigation` class `border-bottom: 2px solid var(--pgn-color-nav-tabs-base-border-base)` and takes the border off `.nav-tabs`. The pathway bar has the `border-bottom` utility on its `nav` and `border-bottom-0` on the tabs.
 - `PathwayTabLink` sets `aria-current="page"` on the active link (rpenido's 2026-11-16 point) and `PathwayTabsNavigation.test.tsx` asserts it; the course bar passes `active` to `Nav.Link` and sets no `aria-current` itself. What `Nav.Link` renders for `active` is not read.
+- The second paragraph's slot (read after it was posted): in openedx/frontend-base the one place that names `org.openedx.frontend.slot.header.courseNavigationBar.extraContent.v1` is `CourseTabsNavigation.tsx` line 82, which renders it inside the `Nav`, after the `Navbar.Collapse`; frontend-base puts nothing in it. In Learning at 073349a0b7 the one widget that targets it is `src/widgets/CoursewareSearch/app.tsx`, with `condition: { active: [learningCourseRole] }`, so on a pathway route the slot would be empty unless a site's own widget goes there without a role condition. The pathway bar and the course bar are never on the same page, so the slot id is rendered once per page either way.
