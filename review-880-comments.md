@@ -68,7 +68,7 @@ Left out on purpose:
 File: `src/components/InfoStrip/InfoStrip.tsx`
 Lines: 33 to 37 (the strip's root `div`, the lead-in `div`, and the container `div`), side RIGHT
 Ledger: entry 4
-Status: posted https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4935387389 (added by Claude on Brian's word, 2026-12-15 19:22 UTC, creating his pending review 6358500496 at 4c05df2de5; body verbatim; submitted by Brian 2026-12-15 19:30 UTC)
+Status: posted https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4935387389 (added by Claude on Brian's word, 2026-12-15 19:22 UTC, creating his pending review 6358500496 at 4c05df2de5; body verbatim; submitted by Brian 2026-12-15 19:30 UTC). Answered by ChrisChV, 2026-12-16, "Updated" (68236e7); thread resolved by Brian 2026-12-16.
 
 Diff context (`>` marks the anchor lines):
 
@@ -106,7 +106,7 @@ Diff context (`>` marks the anchor lines):
 File: `src/components/InfoStrip/InfoStrip.scss`
 Lines: 2 to 11 (`min-height: 3.5rem` down to `padding-block: 0.5rem`), side RIGHT
 Ledger: entry 4
-Status: posted https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4935388975 (added by Claude on Brian's word, 2026-12-15 19:22 UTC, to his pending review 6358500496 at 4c05df2de5; body verbatim; submitted by Brian 2026-12-15 19:30 UTC)
+Status: posted https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4935388975 (added by Claude on Brian's word, 2026-12-15 19:22 UTC, to his pending review 6358500496 at 4c05df2de5; body verbatim; submitted by Brian 2026-12-15 19:30 UTC). Answered by ChrisChV, 2026-12-16, "Updated" (68236e7); thread resolved by Brian 2026-12-16.
 
 Diff context (`>` marks the anchor lines):
 
@@ -147,7 +147,7 @@ Diff context (`>` marks the anchor lines):
 File: `src/components/InfoStrip/InfoStrip.scss`
 Lines: 36 to 37 (`padding: 0.125rem 0.5rem;` and the blank line under it), side RIGHT
 Ledger: entry 4
-Status: posted https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4935390118 (added by Claude on Brian's word, 2026-12-15 19:22 UTC, to his pending review 6358500496 at 4c05df2de5; body verbatim; submitted by Brian 2026-12-15 19:30 UTC)
+Status: posted https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4935390118 (added by Claude on Brian's word, 2026-12-15 19:22 UTC, to his pending review 6358500496 at 4c05df2de5; body verbatim; submitted by Brian 2026-12-15 19:30 UTC). Answered by ChrisChV, 2026-12-16, "Updated" (68236e7); thread resolved by Brian 2026-12-16.
 
 Diff context (`>` marks the anchor lines):
 
@@ -175,7 +175,7 @@ Diff context (`>` marks the anchor lines):
 File: `src/components/InfoStrip/MoreItemsPopover.tsx`
 Lines: 29 (the `Button`'s `className`), side RIGHT
 Ledger: entry 4
-Status: posted https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4935391220 (added by Claude on Brian's word, 2026-12-15 19:22 UTC, to his pending review 6358500496 at 4c05df2de5; body verbatim; submitted by Brian 2026-12-15 19:30 UTC)
+Status: posted https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4935391220 (added by Claude on Brian's word, 2026-12-15 19:22 UTC, to his pending review 6358500496 at 4c05df2de5; body verbatim; submitted by Brian 2026-12-15 19:30 UTC). Answered by ChrisChV, 2026-12-16, "Updated" (68236e7); thread resolved by Brian 2026-12-16.
 
 Diff context (`>` marks the anchor line):
 
@@ -203,7 +203,7 @@ Diff context (`>` marks the anchor line):
 File: `src/components/InfoStrip/MoreItemsPopover.tsx`
 Lines: 45 (the `div` inside `ModalPopup`), side RIGHT
 Ledger: entry 4
-Status: posted https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4935392816 (added by Claude on Brian's word, 2026-12-15 19:22 UTC, to his pending review 6358500496 at 4c05df2de5; body verbatim; submitted by Brian 2026-12-15 19:30 UTC)
+Status: posted https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4935392816 (added by Claude on Brian's word, 2026-12-15 19:22 UTC, to his pending review 6358500496 at 4c05df2de5; body verbatim; submitted by Brian 2026-12-15 19:30 UTC). Answered by ChrisChV, 2026-12-16, "Updated" (68236e7); thread resolved by Brian 2026-12-16.
 
 Diff context (`>` marks the anchor line):
 
@@ -231,7 +231,7 @@ Diff context (`>` marks the anchor line):
 File: `src/containers/CourseCard/components/CourseCardPathways/index.tsx`
 Lines: 29 (the `Icon` in the strip's label), side RIGHT
 Ledger: entry 4
-Status: posted https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4935394023 (added by Claude on Brian's word, 2026-12-15 19:22 UTC, to his pending review 6358500496 at 4c05df2de5; body verbatim; submitted by Brian 2026-12-15 19:30 UTC)
+Status: posted https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4935394023 (added by Claude on Brian's word, 2026-12-15 19:22 UTC, to his pending review 6358500496 at 4c05df2de5; body verbatim; submitted by Brian 2026-12-15 19:30 UTC). Answered by ChrisChV, 2026-12-16, "Updated" (68236e7); thread resolved by Brian 2026-12-16.
 
 Diff context (`>` marks the anchor line):
 
