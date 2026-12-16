@@ -130,7 +130,7 @@ Anchors in this section refer to head `4806839d9df9aa5760da229feabf75fdab29b9d4`
 File: `src/setupTest.js`
 Lines: 24 to 26 (the openedx/paragon#3043 pattern and the comment and pattern the commit adds under it), side RIGHT
 Ledger: entry 15
-Status: pending https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4952456423 (written by Brian on GitHub, 2026-12-16 20:08 UTC, the one comment of his pending review 6379397484 at 4806839d9d, which has no body; not submitted as of 20:10 UTC, read through GraphQL, the REST comment endpoint answers 404)
+Status: posted https://github.com/openedx/frontend-app-learning/pull/2231#discussion_r4952456423 (written by Brian on GitHub, 2026-12-16 20:08 UTC, the one comment of his review 6379397484 at 4806839d9d; submitted by him 2026-12-16 20:24 UTC as an approval with a two-line body of his own; read back equal to the copy below)
 
 Diff context (`>` marks the anchor lines), from `bin/review hunk frontend-app-learning-2231 src/setupTest.js 24 26`:
 
