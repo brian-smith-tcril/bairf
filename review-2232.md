@@ -18,6 +18,8 @@ GitHub at 01:31 UTC: mergeable, merge state blocked, review decision review requ
 
 Not read: the diff, any file of it. Nothing run; `npm ci` has not been run in the code worktree yet. Nothing rendered. Not started: any pass. Carried from #2231's record, decided there by Brian on 2026-12-16 for that PR: the compare link and "Depends on" in the description are not raised ("i'm not going to nit about the compare link being in the PR description"); whether that holds here is his to say.
 
+2026-12-17, later: Brian's first read of the PR: `CertificateCard` is not a Paragon `Card`, and he asked for it rebuilt on `Card` at several levels of custom styling, rendered, with the Figma frame he pasted as the target (`images/figma-certificate-cards.png`; exact Figma values offered, not yet asked for). Entry 1 has what was built and what the renders show. `npm ci` is run in the code worktree. The code worktree carries a throwaway harness, uncommitted: `src/pathways/pathways-achievements/harness/` (untracked) and one route added to `site.config.dev.tsx`; copies are in `screenshot-tooling/harness/`. Running from this session: `npm run dev` on port 2000 and a headless Chrome on port 9222. The harness page, `http://apps.local.openedx.io:2000/achievements-harness`, needs no sign-in and no backend. Read by Claude for this: `CertificateCard.tsx`, `PathwayAchievements.tsx`, `messages.ts`, `PathwayAchievementsPage.tsx`, `CertificateCard.test.tsx` and the data-layer diff; no pass over the rest. Nothing drafted, nothing on GitHub.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
@@ -29,3 +31,25 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 ## Ledger
 
 One entry per question, newest last: `### N. <question>`, a `Status:` line, a `Rests on:` line, then what was found, why no comment was needed, or what was posted. Status is one of: open; resolved, no comment; posted <thread url>; parked; stale. "Rests on" names the files and the head SHA the answer was reached at; a pass marks an entry stale when those files changed since.
+
+### 1. Can `CertificateCard` be a Paragon `Card`, and how close to the Figma does it get with how little custom styling?
+
+Status: open (Brian's question, 2026-12-17; five renders made, nothing drafted)
+
+Rests on: `src/pathways/pathways-achievements/CertificateCard.tsx` and `PathwayAchievements.tsx` at 8ee1beb19e; `node_modules/@openedx/paragon/dist/Card/` (`index.js`, `BaseCard.js`, `CardHeader.js`, `CardSection.js`, `CardFooter.js`, `index.scss`) at Paragon 23.24.0; openedx/frontend-app-catalog `src/generic/pathway-card/index.tsx`, `course-card/index.tsx` and `catalog-card-title/index.tsx` at `master` cf1158c17f; scripted renders (`screenshot-tooling/README.md`), not looked at by hand in a browser
+
+What it is at this head: a `section` with `w-100 rounded p-4`, plus `bg-primary-100 border border-primary-300` for the pathway's own certificate or `bg-light-200 raised-card` for an item's, around four Paragon `Stack`s, an `Icon`, an `h3.h4` and a `Button` with `w-75`. `raised-card` is a rule in `src/style.scss` (`border: 0` and a `box-shadow`, both `!important`). The PR adds no stylesheet. On `master`, `src/course-home/progress-tab/certificate-status/CertificateStatus.jsx` line 238 is already `<Card className="bg-light-200 raised-card">`.
+
+What `Card` gives without a class: `variant="muted"` is `--pgn-color-card-bg-muted`, which is `light-200`, the item card's background; there is no variant for the highlighted card. `Card.Header` renders `title` then `subtitle` (at `size="sm"` the title is h4 size, bold, black); `Card.Section` is a padded box that grows; `Card.Footer`'s `textElement` is gray-700 at 13.5px, pinned to the bottom of the card, and with `isStacked` its children come under the text at full width.
+
+The five versions, rendered at a card width of 379px (`images/2232-certificate-card-variants.png`, the first two cards of each under the Figma frame; computed values in `screenshot-tooling/shots/round4.json`, not committed):
+
+- `pr`: the PR's component. 315px tall; button 247px wide (`w-75`); label gray-700; credential ID gray-500 at 15.75px.
+- `slots`: `Card` with `Header` (`title`, `subtitle`), `Section` and a stacked `Footer`, no `className` anywhere. 332px tall. Off the design in four places: the label is under the name, the provider and date are 18px, the button is full width and under the credential ID, and the highlighted card is only the white `light` variant against the `muted` ones.
+- `slots-utilities`: the same slots, with the label row placed above the name inside `title` (what the catalog's `CatalogCardTitle` does with the org), the provider, date and button in one `Section` and the credential ID as the `Footer`'s `textElement`. Classes: `bg-primary-100 border border-primary-300` on the highlighted card; `small font-weight-normal` on the label row (inside the title it is otherwise 18px bold); `text-info-800` on the icon; `h4 mb-0` on the `h3` (kept for rpenido's heading thread; without the `h3` both go); `small` on the `Section`; `text-gray-500` on the provider. 320px tall; button 155px wide, its natural width, as in the Figma; label black, as in the Figma.
+- `slots-closer`: the same plus `shadow-none` on the highlighted card (the PR's has no shadow, `Card` adds one under the border) and `text-gray-500` on the credential ID.
+- `container`: `Card` and one `Card.Section` around the PR's inner markup unchanged; only `w-100 rounded p-4` and `bg-light-200 raised-card` are gone. 307px tall.
+
+What still differs from the Figma frame in the slots versions, by eye against the scaled screenshot (no Figma values read): the frame is tighter vertically (its card is about 300px tall at this width); its credential ID is the provider's size, where `Footer` text is 13.5px against the provider's 15.75px; its item card looks to have a thin border and no shadow; its date is `8/11/2026` where the PR renders `Aug 11, 2026` (the `FormattedDate` rpenido's thread asked for, not a matter of the card). No version needed a custom stylesheet; whether closing those gaps would is not known before the Figma values are.
+
+Seen on the way, not chased: in the first render, at a card width of 304px, the fixture's 32-character credential ID runs past the PR card's padding, and inside a `Card` (`word-wrap: break-word`) it wraps with one character on the second line. The page's own grid (`xs: 12, sm: 6, lg: 4, xl: 3`) is not rendered, so how wide a card is on the real page is not checked.
