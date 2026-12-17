@@ -50,7 +50,7 @@ export const SemanticCard = ({
           </>
         )}
       />
-      <Card.Section className="micro py-1">
+      <Card.Section className="micro pt-1">
         <Stack gap={3}>
           <div>
             <div>{providerName}</div>
@@ -100,7 +100,7 @@ export const VisualCard = ({
           </>
         )}
       />
-      <Card.Section className="micro py-1">
+      <Card.Section className="micro pt-1">
         <Stack gap={3}>
           <div>
             <div>{providerName}</div>
