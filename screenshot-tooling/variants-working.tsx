@@ -21,7 +21,7 @@ const CompletedOn = ({ completedOn }: { completedOn: string }) => (
 );
 
 // Two versions of the same card, for choosing between them element by element.
-// They differ only where a "differs" comment says so.
+// They differ only in the label row, where a "differs" comment says so.
 
 // Semantic: every text uses the Paragon class named after its Figma style.
 export const SemanticCard = ({
@@ -32,7 +32,10 @@ export const SemanticCard = ({
   return (
     <Card
       variant="muted"
-      className={classNames({ 'bg-primary-100 border border-primary-300': isOverarching })}
+      className={classNames('border shadow-none', {
+        'bg-primary-100 border-primary-300': isOverarching,
+        'border-light-400': !isOverarching,
+      })}
     >
       <Card.Header
         size="sm"
@@ -40,18 +43,18 @@ export const SemanticCard = ({
           <>
             {/* differs: Body/Extra Small is the x-small class, 13.5px here */}
             <Stack direction="horizontal" gap={1} className="x-small font-weight-normal">
-              <Icon src={Article} className="text-info-800" />
+              <Icon src={Article} size="sm" className="text-info-800" />
               <FormattedMessage {...subtitle} values={{ categoryLabel }} />
             </Stack>
             <h3 className="h5">{displayName}</h3>
           </>
         )}
       />
-      <Card.Section className="micro pt-0">
-        <Stack gap={3.5}>
+      <Card.Section className="micro py-1">
+        <Stack gap={3}>
           <div>
-            <div className="text-gray-500">{providerName}</div>
-            <div><CompletedOn completedOn={completedOn} /></div>
+            <div>{providerName}</div>
+            <div className="text-gray-900"><CompletedOn completedOn={completedOn} /></div>
           </div>
           <div>
             <Button size="sm"><FormattedMessage {...messages.viewCertificateButton} /></Button>
@@ -60,11 +63,10 @@ export const SemanticCard = ({
       </Card.Section>
       <Card.Footer
         textElement={(
-          // differs: the footer's own text size, the x-small token, 13.5px
-          <>
+          <div className="micro">
             <div><FormattedMessage {...messages.credentialId} /></div>
             <div>{credentialId}</div>
-          </>
+          </div>
         )}
       />
     </Card>
@@ -80,7 +82,10 @@ export const VisualCard = ({
   return (
     <Card
       variant="muted"
-      className={classNames({ 'bg-primary-100 border border-primary-300': isOverarching })}
+      className={classNames('border shadow-none', {
+        'bg-primary-100 border-primary-300': isOverarching,
+        'border-light-400': !isOverarching,
+      })}
     >
       <Card.Header
         size="sm"
@@ -88,18 +93,18 @@ export const VisualCard = ({
           <>
             {/* differs: the Figma's 12px, which no body text class gives */}
             <Stack direction="horizontal" gap={1} className="font-weight-normal" style={{ fontSize: '0.75rem' }}>
-              <Icon src={Article} className="text-info-800" />
+              <Icon src={Article} size="sm" className="text-info-800" />
               <FormattedMessage {...subtitle} values={{ categoryLabel }} />
             </Stack>
             <h3 className="h5">{displayName}</h3>
           </>
         )}
       />
-      <Card.Section className="micro pt-0">
-        <Stack gap={3.5}>
+      <Card.Section className="micro py-1">
+        <Stack gap={3}>
           <div>
-            <div className="text-gray-500">{providerName}</div>
-            <div><CompletedOn completedOn={completedOn} /></div>
+            <div>{providerName}</div>
+            <div className="text-gray-900"><CompletedOn completedOn={completedOn} /></div>
           </div>
           <div>
             <Button size="sm"><FormattedMessage {...messages.viewCertificateButton} /></Button>
@@ -108,8 +113,7 @@ export const VisualCard = ({
       </Card.Section>
       <Card.Footer
         textElement={(
-          // differs: 12px, estimated from the screenshot, not read from Figma
-          <div style={{ fontSize: '0.75rem' }}>
+          <div className="micro">
             <div><FormattedMessage {...messages.credentialId} /></div>
             <div>{credentialId}</div>
           </div>
