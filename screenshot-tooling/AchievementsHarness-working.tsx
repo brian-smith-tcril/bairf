@@ -3,7 +3,7 @@ import type { ComponentType } from 'react';
 import { CardGrid } from '@openedx/paragon';
 
 import type { CertificateCardProps } from '../CertificateCard';
-import { SemanticCard, VisualCard } from './variants';
+import { SemanticCard } from './variants';
 
 import '@src/style.scss';
 
@@ -36,7 +36,6 @@ const cards = [
 
 const variants: [string, string, ComponentType<CertificateCardProps>][] = [
   ['semantic', 'Every text uses the Paragon class named after its Figma style', SemanticCard],
-  ['visual', 'The Figma pixel sizes, with a custom size where no Paragon class gives it', VisualCard],
 ];
 
 const AchievementsHarness = () => (
