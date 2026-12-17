@@ -50,6 +50,8 @@ Waiting on: #879 and #880 landing, then ChrisChV's rebase of this branch (entry 
 
 2026-12-17 19:02 UTC, from GitHub only (no fetch): no push, comment or review since. At 08:34 UTC itsjeyd removed the label "waiting on author"; the labels are now "product review" and "open-source-contribution". Head e5237a9a9e, conflicting with `master`, all six checks pass, review decision approved. Waiting on ChrisChV: the rebase of this branch onto `master`.
 
+2026-12-17 20:03 UTC, from GitHub only (no fetch, no sync; the code worktree is still at 8241af6b58): ChrisChV force-pushed at 19:55 UTC, e5237a9a9e → b3e4bff24b, with no comment. GitHub: mergeable, merge state clean, review decision approved (Brian's approval of 2026-12-02 still the latest review), kdmccormick's review still requested, labels "product review" and "open-source-contribution". Not read: whether the new head is the own commit alone on `master`, and whether the own commit came through unchanged (`src/data/services/lms/__mocks__/pathways.ts` was the one file at risk, 01:27 UTC paragraph). Now Brian's: `bin/review sync`, the range-diff of the own commit across the rebase, and landing it.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
