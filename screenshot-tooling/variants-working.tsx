@@ -48,7 +48,7 @@ export const SemanticCard = ({
         )}
       />
       <Card.Section className="micro pt-0">
-        <Stack gap={4}>
+        <Stack gap={3.5}>
           <div>
             <div className="text-gray-500">{providerName}</div>
             <div><CompletedOn completedOn={completedOn} /></div>
@@ -96,7 +96,7 @@ export const VisualCard = ({
         )}
       />
       <Card.Section className="micro pt-0">
-        <Stack gap={4}>
+        <Stack gap={3.5}>
           <div>
             <div className="text-gray-500">{providerName}</div>
             <div><CompletedOn completedOn={completedOn} /></div>
