@@ -44,14 +44,8 @@ const AchievementsHarness = () => (
     {variants.map(([name, label, Component]) => (
       <section key={name} data-harness={name} className="mb-4">
         <p className="mb-2"><code>{name}</code> {label}</p>
-        {/* The two cards of the Figma frame in one row; the long title in a row of its own, so it does not stretch them */}
         <CardGrid columnSizes={{ xs: 4 }}>
-          {cards.slice(0, 2).map((card) => (
-            <Component key={card.certificateUrl} categoryLabel="Bootcamp" {...card} />
-          ))}
-        </CardGrid>
-        <CardGrid columnSizes={{ xs: 4 }}>
-          {cards.slice(2).map((card) => (
+          {cards.map((card) => (
             <Component key={card.certificateUrl} categoryLabel="Bootcamp" {...card} />
           ))}
         </CardGrid>
