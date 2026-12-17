@@ -29,10 +29,7 @@ export const SemanticCard = ({
   return (
     <Card
       variant="muted"
-      className={classNames('border shadow-none', {
-        'bg-primary-100 border-primary-300': isOverarching,
-        'border-light-400': !isOverarching,
-      })}
+      className={classNames({ 'bg-primary-100 border border-primary-300': isOverarching })}
     >
       <Card.Header
         // TODO: Temporary use of `mt-n3` to take up the extra top margin of the header. Remove once the related
