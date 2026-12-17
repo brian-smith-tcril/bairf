@@ -54,7 +54,7 @@ export const SemanticCard = ({
             <div><CompletedOn completedOn={completedOn} /></div>
           </div>
           <div>
-            <Button><FormattedMessage {...messages.viewCertificateButton} /></Button>
+            <Button size="sm"><FormattedMessage {...messages.viewCertificateButton} /></Button>
           </div>
         </Stack>
       </Card.Section>
@@ -102,7 +102,7 @@ export const VisualCard = ({
             <div><CompletedOn completedOn={completedOn} /></div>
           </div>
           <div>
-            <Button><FormattedMessage {...messages.viewCertificateButton} /></Button>
+            <Button size="sm"><FormattedMessage {...messages.viewCertificateButton} /></Button>
           </div>
         </Stack>
       </Card.Section>
