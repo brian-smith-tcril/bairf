@@ -50,7 +50,13 @@ export const SemanticCard = ({
         <Stack gap={3}>
           <div>
             <div>{providerName}</div>
-            <div className="text-gray-900"><CompletedOn completedOn={completedOn} /></div>
+            <div
+              // TODO: Temporary use of inline styles for the theme's black. Remove once the related Paragon issue
+              // (https://github.com/openedx/paragon/issues/4623) is resolved.
+              style={{ color: 'var(--pgn-color-black)' }}
+            >
+              <CompletedOn completedOn={completedOn} />
+            </div>
           </div>
           <div>
             <Button size="sm"><FormattedMessage {...messages.viewCertificateButton} /></Button>
