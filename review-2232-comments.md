@@ -4,14 +4,14 @@ Anchors refer to head 8ee1beb19e.
 
 ## Review summary
 
-Brian's own, not drafted here. He is doing a review with this one comment. The pending review is https://github.com/openedx/frontend-app-learning/pull/2232#pullrequestreview-6385357528, created without a body; its summary is his to write at submit.
+Brian's own, not drafted here. He is doing a review with this one comment. The review is https://github.com/openedx/frontend-app-learning/pull/2232#pullrequestreview-6385357528, submitted by Brian 2026-12-17 05:18 UTC as a comment review with no summary body.
 
 ## 1. `CertificateCard` on Paragon's `Card`
 
 File: `src/pathways/pathways-achievements/CertificateCard.tsx`
 Lines: 22 to 79 (the component's body, from `const subtitle` to the closing `);` of its `return`), side RIGHT
 Ledger: entry 1
-Status: pending https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4957454737
+Status: posted https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4957454737
 
 The first paragraph is Brian's own words, as he drafted them on GitHub. Everything from the note block down is Claude's draft for his two placeholders, "CLAUDE DISCLAIMER" and "CLAUDE DESCRIPTION OF DEVIATIONS WITH LINKS TO RELEVANT ISSUES". The suggestion is his draft's with one change: his had `<CompletedOn completedOn={completedOn} />`, a helper that exists only in the review's harness, and here it is the PR's own `FormattedMessage` and `FormattedDate` block.
 
