@@ -38,6 +38,9 @@ export const SemanticCard = ({
       })}
     >
       <Card.Header
+        // TODO: Temporary use of `mt-n3` to take up the extra top margin of the header. Remove once the related
+        // Paragon issue (https://github.com/openedx/paragon/issues/3963) is resolved.
+        className="mt-n3"
         size="sm"
         title={(
           <>
@@ -88,6 +91,9 @@ export const VisualCard = ({
       })}
     >
       <Card.Header
+        // TODO: Temporary use of `mt-n3` to take up the extra top margin of the header. Remove once the related
+        // Paragon issue (https://github.com/openedx/paragon/issues/3963) is resolved.
+        className="mt-n3"
         size="sm"
         title={(
           <>
