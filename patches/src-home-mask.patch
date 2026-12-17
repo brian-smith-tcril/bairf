@@ -1,0 +1,34 @@
+diff --git a/hooks/no-scratch-refs.sh b/hooks/no-scratch-refs.sh
+index df5107b..b364c98 100755
+--- a/hooks/no-scratch-refs.sh
++++ b/hooks/no-scratch-refs.sh
+@@ -34,6 +34,14 @@ case "$stripped" in
+ esac
+ [ -n "$body" ] || exit 0
+ 
++# Repository directories a pattern above misreads. Each literal is masked for the scan only;
++# the rest of its line is still checked.
++#   src/home/   the home page directory of openedx/frontend-app-catalog, read as /home/<user>/
++for allowed in 'src/home/'; do
++  masked=${allowed//\//:}
++  body=${body//"$allowed"/$masked}
++done
++
+ hits=$(printf '%s' "$body" | grep -nE "$patterns" | head -20)
+ [ -z "$hits" ] && exit 0
+ {
+diff --git a/hooks/test-no-scratch-refs.sh b/hooks/test-no-scratch-refs.sh
+index d4cde9b..0df4bde 100755
+--- a/hooks/test-no-scratch-refs.sh
++++ b/hooks/test-no-scratch-refs.sh
+@@ -31,5 +31,10 @@ EOF
+ case_ "jq rawfile PATCH, bad"             2 "jq -n --rawfile body $tmp/bad.md '{body:\$body}' | gh api --method PATCH repos/o/r/issues/1 --input -"
+ case_ "jq rawfile PATCH, good"            0 "jq -n --rawfile body $tmp/good.md '{body:\$body}' | gh api --method PATCH repos/o/r/issues/1 --input -"
+ case_ "sub-issue POST, no body"           0 "gh api --method POST repos/o/r/issues/1/sub_issues -F sub_issue_id=123"
++printf 'https://github.com/openedx/frontend-app-catalog/blob/73d4028294/src/home/components/catalog-list/messages.ts#L19-L23\n' > "$tmp/src-home.md"
++case_ "body-file, permalink into src/home"  0 "gh issue create --title t --body-file $tmp/src-home.md"
++case_ "inline body, src/home in prose"      0 "gh issue comment 1 --body 'see \`src/home/components/home-banner/messages.ts\` line 16'"
++case_ "inline body, local path to src/home" 2 "gh issue comment 1 --body 'file at /var/home/bsmith/code/frontend-app-catalog/src/home/components/x.ts'"
++case_ "inline body, home path beside src/home" 2 "gh issue comment 1 --body 'src/home/components/x.ts, copied to /home/bsmith/x.ts'"
+ rm -rf "$tmp"
+ exit $fail
