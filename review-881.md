@@ -44,6 +44,8 @@ Waiting on: #879 and #880 landing, then ChrisChV's rebase of this branch (entry 
 
 2026-12-16 21:20 UTC, from GitHub only: #880 under it is approved by Brian at 084cccd597 (21:19 UTC, its record next door) and lands once ChrisChV rebases it onto `master` and CI passes. Nothing on this PR; head e5237a9a9e. Waiting on: the same, #880 landing and then this branch rebased.
 
+2026-12-17 01:24 UTC, from GitHub and the hub: #880 under it was rebased onto `master` on 2026-12-16 at 22:39 UTC, 084cccd597 → 56e890a264, its five commits unchanged by `git range-diff`, all six checks passing, approved and mergeable (its record next door). Nothing on this PR; head e5237a9a9e, conflicting with `master` (57caf19521), review decision approved. 56e890a264 is not an ancestor of this head, so this branch still carries #880's old commits (entry 2). Waiting on: #880 landing, then ChrisChV's rebase of this branch.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
