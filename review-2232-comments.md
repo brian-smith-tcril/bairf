@@ -11,7 +11,7 @@ Brian's own, not drafted here. He is doing a review with this one comment. The p
 File: `src/pathways/pathways-achievements/CertificateCard.tsx`
 Lines: 22 to 79 (the component's body, from `const subtitle` to the closing `);` of its `return`), side RIGHT
 Ledger: entry 1
-Status: pending 
+Status: pending https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4957454737
 
 The first paragraph is Brian's own words, as he drafted them on GitHub. Everything from the note block down is Claude's draft for his two placeholders, "CLAUDE DISCLAIMER" and "CLAUDE DESCRIPTION OF DEVIATIONS WITH LINKS TO RELEVANT ISSUES". The suggestion is his draft's with one change: his had `<CompletedOn completedOn={completedOn} />`, a helper that exists only in the review's harness, and here it is the PR's own `FormattedMessage` and `FormattedDate` block.
 
