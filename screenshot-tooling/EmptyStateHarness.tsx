@@ -12,13 +12,24 @@ import '@src/style.scss';
 
 const Heading = () => <h1 className="h2 mb-4">Your achievements</h1>;
 
-const CardEmpty = ({ sectionClassName, iconClassName }: { sectionClassName: string; iconClassName: string }) => (
+// The PR's NoAchievements at 6e408903bb, copied, since the real one now carries the suggestion
+const PrEmpty = () => (
+  <>
+    <Heading />
+    <div className="d-flex flex-column align-items-center justify-content-center text-center bg-light-200 py-5 px-3">
+      <Icon src={CardMembership} size="lg" className="text-info-800 mb-3" />
+      <p className="h4 mb-0">No achievements earned yet.</p>
+    </div>
+  </>
+);
+
+const CardEmpty = ({ sectionClassName, iconClassName, textClassName = 'h4' }: { sectionClassName: string; iconClassName: string; textClassName?: string }) => (
   <>
     <Heading />
     <Card variant="muted">
       <Card.Section className={sectionClassName}>
         <Icon src={CardMembership} size="lg" className={iconClassName} />
-        <h2 className="h4">No achievements earned yet.</h2>
+        <h2 className={textClassName}>No achievements earned yet.</h2>
       </Card.Section>
     </Card>
   </>
@@ -40,7 +51,9 @@ const Icons = () => (
 );
 
 const variants: [string, string, ReactNode][] = [
-  ['pr', 'PathwayAchievements with no achievements, as in the PR', <PathwayAchievements achievements={[]} categoryLabel="Bootcamp" />],
+  ['pr', 'NoAchievements as in the PR at 6e408903bb (a copy)', <PrEmpty />],
+  ['suggestion', 'The real PathwayAchievements with no achievements, with the suggestion applied: card-tall with h2.h3', <PathwayAchievements achievements={[]} categoryLabel="Bootcamp" />],
+  ['figma-padding', 'The suggestion with py-5.5 in place of py-5', <CardEmpty sectionClassName="text-center py-5.5" iconClassName="text-info-800 mx-auto mb-3" textClassName="h3" />],
   ['card', 'Card variant="muted" > Card.Section.text-center > Icon lg .text-info-800.mx-auto + h2.h4', <CardEmpty sectionClassName="text-center" iconClassName="text-info-800 mx-auto" />],
   ['card-gap', 'The same with mb-3 on the Icon', <CardEmpty sectionClassName="text-center" iconClassName="text-info-800 mx-auto mb-3" />],
   ['card-tall', 'The same with py-5 on the Card.Section', <CardEmpty sectionClassName="text-center py-5" iconClassName="text-info-800 mx-auto mb-3" />],

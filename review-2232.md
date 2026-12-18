@@ -153,7 +153,7 @@ Rests on: `src/pathways/pathways-achievements/CertificateCard.tsx` lines 58 to 6
 
 ### 6. `NoAchievements` is a `div` with eight utility classes and a `p.h4`
 
-Status: open: built and rendered in a harness on Brian's word (2026-12-18), waiting on his pick of the steps and on what to ask about the icon; nothing drafted. Before that: open, his to weigh
+Status: drafted as comment 5 in `review-2232-comments.md` (2026-12-18); not on GitHub. Decided (Brian, 2026-12-18, after looking at the harness page in his own browser): "card-tall looks right". Before that: built and rendered in a harness on his word; before that: open, his to weigh
 Rests on: `src/pathways/pathways-achievements/PathwayAchievements.tsx` lines 14 to 21 at 6e408903bb; the body's second screenshot; `ls node_modules/@openedx/paragon/dist`
 
 - Line 15: `d-flex flex-column align-items-center justify-content-center text-center bg-light-200 py-5 px-3`. The first two are what Paragon's `Stack` is; `justify-content-center` does nothing here, since the column is as tall as its content. The icon carries `mb-3` and the text `mb-0`, which a `Stack` `gap` would replace.
@@ -184,7 +184,7 @@ Rests on: the diff against `master` at 6e408903bb; `src/pathways/data/apiHooks.t
 
 **Brian's direction (2026-12-18), with the Figma frame of the empty state (`images/figma-no-achievements.png`):** "my guess is we can use a paragon card and then just have 2 things in it (the big icon and an h2) and make stuff centered"; and on the icon: "not clear that design approved the choice there as it doesn't match the figma (no idea where the icon in the figma is coming from)".
 
-**The Figma frame, measured from his screenshot (2264 by 612 pixels, read as device pixel ratio 2):** the box is 1108 by 208, filled rgb(248, 247, 246), with rounded corners and a shadow under it. The icon is 48 by 45, 59.5 below the box's top; the text's glyphs start 19 under the icon and end 66.5 above the box's bottom. The icon has two tones: a fill of rgb(190, 218, 233) and lines of rgb(0, 77, 118). The text's glyphs are 18.5 tall from the top of "N" to the tail of "y", which puts its size near 20px; that is an estimate from one line of glyphs.
+**The Figma frame, measured from his screenshot (2264 by 612 pixels, read as device pixel ratio 2; that reading was wrong, the screenshot is about 1.77 pixels to a Figma pixel, and the inspect values further down replace every number in this paragraph):** the box is 1108 by 208, filled rgb(248, 247, 246), with rounded corners and a shadow under it. The icon is 48 by 45, 59.5 below the box's top; the text's glyphs start 19 under the icon and end 66.5 above the box's bottom. The icon has two tones: a fill of rgb(190, 218, 233) and lines of rgb(0, 77, 118). The text's glyphs are 18.5 tall from the top of "N" to the tail of "y", which puts its size near 20px; that is an estimate from one line of glyphs.
 
 **What the PR renders (scripted, `screenshot-tooling/shots/empty2.json`; not looked at by hand in a browser):** a `div` 1104 by 163, the same fill (`bg-light-200`), square corners, no shadow; the icon 28px (`size="lg"`), 48 below the top (`py-5`); the text a `p.h4` at 18px.
 
@@ -206,4 +206,22 @@ Whether `py-5` is wanted is Brian's: on the certificate card he kept `Card`'s ow
 - Nothing on the PR says design chose `CardMembership`: the icon exchange in the conversation (2026-11-24 to 2026-12-03) is about `Article` on the certificate cards.
 
 Left running from this session: `npm run dev` on port 2000 in the code worktree and a headless Chrome on port 9222. The code worktree now also has `harness/EmptyStateHarness.tsx` (untracked) and a second route in `site.config.dev.tsx`, uncommitted.
+
+**The Figma's own values (Brian's four inspect screenshots, 2026-12-18: `images/figma-no-achievements-icon-inspect.png`, `-text-inspect.png`, `-icon-distances.png`, `-text-distances.png`).** The box is 1249 by 230 (595 + 58 + 596 across the icon; 64 + 54 + 112 down it). The icon layer, `Layer_1`, is 58 by 54, 64 below the box's top. The text is the style Heading/H3: Inter, weight 700, 22px, line height 28px, a 313 by 28 box that starts 132 below the box's top and ends 70 above its bottom, so 14 under the icon. Export is disabled on the file, so the icon cannot be taken from it.
+
+**The suggestion, applied to the real `PathwayAchievements.tsx` in the code worktree (`patches/no-achievements-suggestion.patch`), scripted measurements from `screenshot-tooling/shots/empty3.json`:** `card-tall` with the text's class `h3` in place of `h4`, since the Figma's text is Heading/H3 and Paragon's `h3` is 22px with a 27.5px line. That one class is not in the `card-tall` Brian looked at; the harness page's `suggestion` row shows it.
+
+| | Figma | at 6e408903bb | with the suggestion | with `py-5.5` in place of `py-5` |
+|---|---|---|---|---|
+| box height | 230 | 163 | 176 | 208 |
+| corners, shadow | rounded, shadow | square, none | 5px, `Card`'s shadow | the same |
+| text | 22px / 28px, 700 | `p.h4` 18px / 22.5px, 700 | `h2.h3` 22px / 27.5px, 700 | the same |
+| above the icon | 64 | 48 | 48 | 64 |
+| icon to text | 14 | 16 | 16 | 16 |
+| below the text | 70 | 48 | 56 | 72 |
+| icon | 58 by 54, two tones | 28, one tone | 28, one tone | the same |
+
+`py-5.5` is Paragon's 4rem spacer (`--pgn-spacing-spacer-5-5`), the Figma's 64px; `py-5` is 3rem. With it every value but the icon is within 2px of the Figma, and the 22px left in the box's height is the icon's (54 against 28, less the 2px each of the gap and the bottom). The draft has `py-5`, the one Brian looked at; which of the two goes in the comment is his.
+
+With the suggestion applied: `npm run test -- src/pathways src/pages/PathwayAchievementsPage` passes (10 suites, 44 tests); the dev server's type check is clean; `npm run lint` reports nothing in `PathwayAchievements.tsx` (its 8 errors are all in the two throwaway harness files, and its 6 warnings are outside `src/pathways`, as on 2026-12-17). The code worktree now carries, uncommitted: the suggestion in `PathwayAchievements.tsx`, the two harness files and the two routes in `site.config.dev.tsx`. The harness's `pr` row is a copy of the PR's markup, since the real component has the suggestion.
 

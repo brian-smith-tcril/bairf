@@ -1,0 +1,32 @@
+diff --git a/src/pathways/pathways-achievements/PathwayAchievements.tsx b/src/pathways/pathways-achievements/PathwayAchievements.tsx
+index 44b034a..b35bdcf 100644
+--- a/src/pathways/pathways-achievements/PathwayAchievements.tsx
++++ b/src/pathways/pathways-achievements/PathwayAchievements.tsx
+@@ -1,5 +1,5 @@
+ import { FormattedMessage } from '@openedx/frontend-base';
+-import { CardGrid, Icon } from '@openedx/paragon';
++import { Card, CardGrid, Icon } from '@openedx/paragon';
+ import { CardMembership } from '@openedx/paragon/icons';
+ 
+ import type { PathwayAchievementData } from '../data/types';
+@@ -12,12 +12,14 @@ export interface PathwayAchievementsProps {
+ }
+ 
+ const NoAchievements = () => (
+-  <div className="d-flex flex-column align-items-center justify-content-center text-center bg-light-200 py-5 px-3">
+-    <Icon src={CardMembership} size="lg" className="text-info-800 mb-3" />
+-    <p className="h4 mb-0">
+-      <FormattedMessage {...messages.noAchievements} />
+-    </p>
+-  </div>
++  <Card variant="muted">
++    <Card.Section className="text-center py-5">
++      <Icon src={CardMembership} size="lg" className="text-info-800 mx-auto mb-3" />
++      <h2 className="h3">
++        <FormattedMessage {...messages.noAchievements} />
++      </h2>
++    </Card.Section>
++  </Card>
+ );
+ 
+ export const PathwayAchievements = ({ achievements, categoryLabel }: PathwayAchievementsProps) => (
