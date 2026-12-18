@@ -11,9 +11,9 @@ Brian's own, not drafted here.
 ## 1. One generic ring for both sizes, and a Paragon issue
 
 File: `src/pathways/pathway-progress/progress-ring/PathwayProgressRing.tsx`
-Lines: 15 (`export const PathwayProgressRing = ({`), side RIGHT. The same line rpenido's unresolved thread sits on (https://github.com/openedx/frontend-app-learning/pull/2233#discussion_r4875829862, with Brian's reply of 2026-12-10); whether this goes up as a new thread or as a reply there is Brian's.
+Lines: none. Drafted for line 15 (`export const PathwayProgressRing = ({`), the line rpenido's unresolved thread sits on; posted instead as a comment on the PR's conversation, on Brian's word ("post it as a comment on the PR itself not on any existing thread"), so the diff context below is where it was drafted, not where it is.
 Ledger: entry 2 (and entry 1)
-Status: draft
+Status: posted https://github.com/openedx/frontend-app-learning/pull/2233#issuecomment-7832974187 (by Claude on Brian's word, 2026-12-18 UTC, one `gh pr comment` call, not part of a review; body read back equal to this draft, "multiple segments" being his edit)
 
 Diff context (`>` marks the anchor lines):
 
