@@ -125,7 +125,7 @@ Rests on: `src/pages/PathwayAchievementsPage.tsx`, `src/pages/ProgressPage.tsx` 
 
 ### 3. "View certificate" has no link or handler, and `certificateUrl` is in `PathwayAchievementData` and never read
 
-Status: open: Brian's to weigh; nothing drafted
+Status: drafted as comment 2 in `review-2232-comments.md` (2026-12-18), on Brian's word ("3, 4, and 5, make sense to just add as inline comments as you have them"); not on GitHub. Before that: open
 Rests on: `src/pathways/pathways-achievements/CertificateCard.tsx` lines 16 to 23 and 72, `src/pathways/data/types.ts` line 27 and `src/pathways/data/__fixtures__/pathways.ts` at 6e408903bb; the PR body
 
 - From this PR, and in the original card as well as in the suggestion of entry 1, which kept the button as it was. Line 72 is `<Button size="sm">` with a label and nothing else. `certificateUrl` is in the type and in each of the five fixtures; `CertificateCard` does not destructure it, and `git grep certificateUrl` finds only the type, the fixtures and this review's harness.
@@ -135,7 +135,7 @@ Rests on: `src/pathways/pathways-achievements/CertificateCard.tsx` lines 16 to 2
 
 ### 4. The page's headings go from `h1` to `h3`
 
-Status: open: Brian's to weigh; nothing drafted
+Status: drafted as comment 3 in `review-2232-comments.md` (2026-12-18), on Brian's word; not on GitHub. Before that: open
 Rests on: `src/pathways/pathways-achievements/PathwayAchievements.tsx` line 25 and `CertificateCard.tsx` line 42 at 6e408903bb; `git grep '<h[1-6]'` over `src/pathways`, `src/widgets/LearningHeader` and `src/widgets/PathwayNavigationBar`; rpenido's thread https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4588318447
 
 - "Your achievements" is `<h1 className="h2 mb-4">` and each card's title is `<h3 className="h5">`. Those are the only two heading elements in the pathway page's own code, so there is no `h2` between them.
@@ -144,7 +144,7 @@ Rests on: `src/pathways/pathways-achievements/PathwayAchievements.tsx` line 25 a
 
 ### 5. `timeZone="UTC"` on the completion date: right for a date, a day off for some learners if `completedOn` is a date and time
 
-Status: open: Brian's to weigh; nothing drafted
+Status: drafted as comment 4 in `review-2232-comments.md` (2026-12-18), on Brian's word; not on GitHub. Before that: open
 Rests on: `src/pathways/pathways-achievements/CertificateCard.tsx` lines 58 to 66 and `src/pathways/data/types.ts` line 26 at 6e408903bb; the fixtures; rpenido's thread https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4588202182
 
 - `completedOn` is typed `string` with nothing saying what it holds. The five fixtures are dates with no time (`'2026-08-11'`), and for those UTC is the right zone: the learner's own zone would show the day before anywhere west of Greenwich.
