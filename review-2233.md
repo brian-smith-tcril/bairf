@@ -14,7 +14,9 @@ The 26 files: sixteen new under `src/pathways/pathway-progress/` (`PathwayProgre
 
 GitHub: review decision review required; reviews requested of kdmccormick and Brian (by ChrisChV, 2026-11-24); rpenido approved on 2026-11-24 after his review of 2026-11-16, whose nine threads ChrisChV answered with 2f4bc22 on 2026-11-17, all resolved; all six checks pass on b62059bb52; labels "open-source-contribution", "product review" and "waiting for eng review". Eleven threads, two unresolved, both rpenido's of 2026-12-10 asking Brian whether a component belongs in Paragon, both answered by Brian the same day (entry 1). None of the threads is Brian's.
 
-Read so far: the PR body, the last 25 timeline items, the two unresolved threads whole and the first lines of each comment in the nine resolved ones, the own commit list and the file stat of 36011a7418..b62059bb52. The diff is not read, nothing is run, and `npm ci` has not been run in the code worktree yet. Open and Brian's: whether a pass happens at this head on 36011a7418..b62059bb52, or waits for ChrisChV to bring the branch onto #2232's head or `master`.
+2026-12-18 06:40 UTC, a scoped read on Brian's word, for one question: are `PathwayProgressRing` and `PathwayProgressDonut` coupled to data or logic of this PR or this app (entry 2). Brian's decision before it: neither moves to Paragon before this PR lands (entry 1). The ring is not coupled to anything but its names; the donut is, through its two messages and what it draws in its center (entry 2). Nothing drafted, nothing on GitHub.
+
+Read so far: the PR body, the last 25 timeline items, the two unresolved threads whole and the first lines of each comment in the nine resolved ones, the own commit list and the file stat of 36011a7418..b62059bb52; for entry 2, the ring's and the donut's source, stylesheets and tests, their two callers and `pathway-completion/messages.ts`. The rest of the diff is not read, nothing is run or rendered, and `npm ci` has not been run in the code worktree yet. Open and Brian's: what of entry 2 is raised and how; and whether a pass over the rest happens at this head on 36011a7418..b62059bb52, or waits for ChrisChV to bring the branch onto #2232's head or `master`.
 
 ## Passes
 
@@ -23,6 +25,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
 | 2026-12-18 | 9b69394f04 | b62059bb52 | effort opened: the PR body, the last 25 timeline items, the eleven threads (the two unresolved whole), the own commit list and the file stat of 36011a7418..b62059bb52, `git merge-tree` against `master` and against #2232's head 6e408903bb, checks and review state from GitHub. The diff not read, not run, suite not run | none |
+| 2026-12-18 | 9b69394f04 | b62059bb52 | no sync (row added by hand; head unchanged). Scoped, on Brian's word: `progress-ring/PathwayProgressRing.{tsx,scss,test.tsx}`, `pathway-completion/PathwayProgressDonut.{tsx,scss,test.tsx}`, `pathway-completion/{PathwayCompletion.tsx,messages.ts}`, `PathwayGrades.tsx` and the `src/style.scss` hunk, whole; beside them `src/course-home/progress-tab/course-completion/{CompletionDonutChart.jsx,CompletionDonutChart.scss,CompleteDonutSegment.jsx}` at `master` 9d08ebf571, and the same two components at #2268's head b06c4bd218. Nothing else of the diff read, not run, not rendered | none; entry 2 open |
 
 ## Ledger
 
@@ -40,4 +43,47 @@ Brian on the ring, 18:12 UTC: "I think that'd be a good idea! We have https://pa
 
 Brian on the donut, 17:00 UTC: "I think so! We already have [`CompletionDonutChart` in `frontend-app-learning`](https://github.com/openedx/frontend-app-learning/blob/master/src/course-home/progress-tab/course-completion/CompletionDonutChart.jsx), so building out a shared component that can be used by both would be great from a consistency perspective!"
 
-No reply from ChrisChV or rpenido on either thread since. Not asked or answered there: whether moving either to Paragon is wanted before this PR lands, and whether a Paragon issue exists for it (not searched).
+No reply from ChrisChV or rpenido on either thread since.
+
+Decided (Brian, 2026-12-18): the move to Paragon will not happen before this PR lands. What this PR is held to is what the info strip was held to on #2159 and openedx/frontend-app-learner-dashboard#880: "we should make sure the architecture of those components is not coupled to data/logic specific to this PR or even this frontend-app" (entry 2).
+
+A search of openedx/paragon's open issues and PRs for "progress ring", "donut", "circular progress", "ProgressBar ring" and "radial" (2026-12-18) returns nothing: there is no Paragon issue for either component.
+
+### 2. Are `PathwayProgressRing` and `PathwayProgressDonut` coupled to data or logic of this PR or of this app?
+
+Status: open: Brian's, what is raised and how; nothing drafted
+
+Rests on: `src/pathways/pathway-progress/progress-ring/PathwayProgressRing.{tsx,scss,test.tsx}`, `src/pathways/pathway-progress/pathway-completion/{PathwayProgressDonut.tsx,PathwayProgressDonut.scss,PathwayProgressDonut.test.tsx,PathwayCompletion.tsx,messages.ts}`, `src/pathways/pathway-progress/PathwayGrades.tsx` and the `src/style.scss` hunk at b62059bb52; `src/course-home/progress-tab/course-completion/{CompletionDonutChart.jsx,CompletionDonutChart.scss,CompleteDonutSegment.jsx}` at `master` 9d08ebf571; `src/pathways/progress-donut/` and `src/pathways/progress-ring/` at #2268's head b06c4bd218; entry 2 of openedx/frontend-app-learner-dashboard#880's record for the info strip precedent. Nothing run or rendered. Both components are new in this PR.
+
+How the two are built today. They are already two layers.
+
+`PathwayProgressRing` (43 lines) imports `classnames` and two React types, nothing else: no pathway type, no hook, no i18n, no `@openedx/frontend-base`. Props: `percentage: number`, `children?: ReactNode`, and every other `SVGProps<SVGSVGElement>` spread onto the `svg`. It clamps the percentage to 0..100 and draws a track circle and one segment circle in a `0 0 42 42` viewBox. Its two callers: `ProgressCell` in `PathwayGrades.tsx` (`className="learning-pathway-progress-ring-sm mr-2"`, `aria-hidden`, beside the formatted percent) and `PathwayProgressDonut`.
+
+`PathwayProgressDonut` (28 lines) takes `completed: number` and `total: number`, computes the percentage, and renders the ring with `role="img"`, an `aria-label` and two `text` children. It imports `useIntl` from `@openedx/frontend-base` and `./messages`. One caller here, `PathwayCompletion.tsx`.
+
+What is pathway-specific in the ring: its name, its class `learning-pathway-progress-ring` (and the modifier `learning-pathway-progress-ring-sm`), and where it lives, `src/pathways/pathway-progress/progress-ring/`. Nothing in its logic or props.
+
+What is pathway-specific in the donut:
+
+- Its two messages, `learning.pathways.progress.donut.completed` ("completed") and `learning.pathways.progress.donut.completedItems` ("{completed} of {total} items completed"). "items" is the pathway's word for what is counted, and both descriptions say "pathway progress donut chart". They sit in `pathway-completion/messages.ts` with the two messages of the `PathwayCompletion` card.
+- What it draws in the center, `{completed}/{total}` over the "completed" label, is fixed inside it; a caller cannot give it other text.
+- Its name, its class `learning-pathway-progress-donut`, and its directory, `pathway-completion/`, the card's.
+
+Nothing in either reads `PathwayData`, `GradeData`, a query hook or the route. The numbers come in as props.
+
+What a caller of the ring has to know that is the ring's own business (the contract, not coupling to pathways): `children` are placed "in the 42x42 coordinates of its viewBox", so the donut's `text` elements carry `x="21" y="22"` and its stylesheet `font-size: 8px` and `3.2px` in viewBox units; the small size is a class name passed through `className`, defined in the ring's stylesheet; the colors (`--pgn-color-light-400` track, `--pgn-color-primary-500` segment) and the stroke width are fixed in the stylesheet; and the ring has no accessible name of its own, each caller passes `aria-hidden` or `role` and `aria-label`.
+
+Against `CompletionDonutChart` on `master`, the component Brian's reply names: it calls `useProgressData()` itself, draws three segments (complete, incomplete, locked) with a popover on each and dividers between them, puts a percent in the center in the monospace family, and gives its text to assistive technology in an `sr-only` `div` after an `aria-hidden` `svg`. The two share the viewBox, the radius (15.91549430918954, a circumference of 100), the 6px stroke and `max-width: 178px`. The ring here has one segment, so a component serving both needs more than this one's props; that is for the Paragon proposal, not this PR.
+
+#2268 (head b06c4bd218) already moves both: `src/pathways/progress-ring/` and `src/pathways/progress-donut/`, the four source and style files byte for byte these, the donut's two messages in their own `progress-donut/messages.ts`, and a second caller of the donut, `src/pathways/pathway-outline/PathwayOverview.tsx`. So the author's stack already treats both as shared across the pathway pages, one PR up.
+
+Against the info strip precedent. What Brian asked for on #2159 and #880 was three things: a generic component (generic name, generic class prefix, a generic place: `src/generic/info-strip/` in this repo), a thin pathways caller holding the pathway reads and messages, and a note in the code pointing at the Paragon issue (openedx/paragon#4607). Here the layering exists and the generic layer's logic is clean; what is missing against the precedent is the generic name, class and place for the ring, the donut's pathway text living in the donut rather than in its caller, and the note, for which there is no Paragon issue to point at (entry 1).
+
+Solution space, independent choices:
+
+1. The ring's name and place. (a) As it is. (b) Generic, as `src/generic/info-strip/` was: `ProgressRing` under `src/generic/progress-ring/`, classes `progress-ring*`. Size: three files moved, the two imports, the two class strings in the callers, the `src/style.scss` line; #2268 moves the same files again and would follow.
+2. The donut. (a) As it is: it is the pathways caller of the ring, with the pathway's text, and only its name and place say so loosely. (b) A generic donut that takes its center text and its accessible name from the caller (props or children), with the two messages moving to `PathwayCompletion` (and, in #2268, `PathwayOverview`, which then repeats them, or a small pathways wrapper keeps them in one place). (c) No donut component: the pathways caller renders the ring with its own children, as the donut does today, under a pathways name.
+3. The ring's contract: the size as a class against a prop; children in viewBox coordinates. Raise here, or leave to the Paragon proposal.
+4. The note and the issue. A doc comment on the ring pointing at a Paragon issue, as `InfoStrip`'s does; the issue does not exist. Who writes it, and whether the comment waits for it.
+
+Claude's read: the ring passes the bar Brian set, in everything but its name, class and directory; 1(b) is the continuation of the info strip pattern and is small. The donut is where the pathway text is, and 2(a) and 2(c) are the same thing under two names: what it is today is already the "thin pathways caller", 28 lines. 2(b) is a second generic component, more than the precedent asked for. 3 is the Paragon proposal's. Nothing decided.
