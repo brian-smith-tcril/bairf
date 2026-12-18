@@ -337,4 +337,4 @@ Status: draft, not on GitHub
 >
 > **Empty state**
 >
-> - **The icon.** The Figma's icon is 58 by 54px, in two tones, and is not one of Paragon's icons. Here it is `CardMembership` at 28px in one tone; 28px (`lg`) is the largest size Paragon's `Icon` has. That makes the box 208px tall where the Figma's is 230px; the spacing around the icon and the text is within 2px of the Figma.
+> - **The icon.** The Figma's icon is 58 by 54px, in two tones, and is not one of Paragon's icons. Here it is `CardMembership`, which cassiezamparini +1'd as the certificate icon in [this comment](https://github.com/openedx/frontend-app-learning/pull/2232#issuecomment-7375865789), at 28px in one tone; 28px (`lg`) is the largest size Paragon's `Icon` has. That makes the box 208px tall where the Figma's is 230px; the spacing around the icon and the text is within 2px of the Figma.
