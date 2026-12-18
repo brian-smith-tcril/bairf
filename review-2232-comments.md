@@ -175,7 +175,7 @@ Anchors refer to head `6e408903bb`. Drafted by Claude on 2026-12-18 on Brian's w
 
 Brian's own words, verbatim (2026-12-18), no Claude part and so no note block. The same text with no quote prefix, for pasting at submit, is `review-2232-body-2.md` beside this file.
 
-Status: pending, the body of https://github.com/openedx/frontend-app-learning/pull/2232#pullrequestreview-6405263025, set in the creating call on 2026-12-18 UTC and read back equal. Brian submits it himself; the submit dialog does not prefill it, so it is pasted from `review-2232-body-2.md`.
+Status: submitted on 2026-12-18 05:47 UTC as a comment review at 6e408903bb, https://github.com/openedx/frontend-app-learning/pull/2232#pullrequestreview-6405263025, by Claude through the API on Brian's word ("i can't see the draft body on gh but we can go ahead and submit the review as a comment review (not approve or change request)"), the body sent again with the submit. Read back: the body is the text below, and the four inline comments equal their drafts (comment 2 in its last wording).
 
 > Glad the `CertificateCard` suggestion worked! I had Claude do another pass. It found a couple things and I did some digging into the `NoAchievements` component with it.
 
@@ -184,7 +184,7 @@ Status: pending, the body of https://github.com/openedx/frontend-app-learning/pu
 File: `src/pathways/pathways-achievements/CertificateCard.tsx`
 Lines: 72 (the `Button`), side RIGHT
 Ledger: entry 3
-Status: pending https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4973351328 (added by Claude on Brian's word, 2026-12-18 UTC, in the call that created his pending review 6405263025 at 6e408903bb; body and anchor read back equal to this draft; reworded in place on 2026-12-18 on Brian's word, who found the first wording "very strange" ("This button has no link or handler ... is there a reason it waits when the URL is already in the shape?"), and read back equal again. Reworded in place a second time the same day, ending on the question: Brian, "why say 'add a todo' - we can just leave it as an open question about if there's a reason it can't link yet"; read back equal)
+Status: posted https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4973351328 (added by Claude on Brian's word, 2026-12-18 UTC, in the call that created his pending review 6405263025 at 6e408903bb; body and anchor read back equal to this draft; reworded in place on 2026-12-18 on Brian's word, who found the first wording "very strange" ("This button has no link or handler ... is there a reason it waits when the URL is already in the shape?"), and read back equal again. Reworded in place a second time the same day, ending on the question: Brian, "why say 'add a todo' - we can just leave it as an open question about if there's a reason it can't link yet"; read back equal)
 
 Diff context (`>` marks the anchor lines):
 
@@ -208,7 +208,7 @@ Diff context (`>` marks the anchor lines):
 File: `src/pathways/pathways-achievements/CertificateCard.tsx`
 Lines: 42 (the `h3` with the certificate's name), side RIGHT
 Ledger: entry 4
-Status: pending https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4973351332 (added by Claude on Brian's word, 2026-12-18 UTC, in the call that created his pending review 6405263025 at 6e408903bb; body and anchor read back equal to this draft)
+Status: posted https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4973351332 (added by Claude on Brian's word, 2026-12-18 UTC, in the call that created his pending review 6405263025 at 6e408903bb; body and anchor read back equal to this draft)
 
 Diff context (`>` marks the anchor lines):
 
@@ -236,7 +236,7 @@ Diff context (`>` marks the anchor lines):
 File: `src/pathways/pathways-achievements/CertificateCard.tsx`
 Lines: 64 (`timeZone="UTC"` on the `FormattedDate`), side RIGHT
 Ledger: entry 5
-Status: pending https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4973351346 (added by Claude on Brian's word, 2026-12-18 UTC, in the call that created his pending review 6405263025 at 6e408903bb; body and anchor read back equal to this draft)
+Status: posted https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4973351346 (added by Claude on Brian's word, 2026-12-18 UTC, in the call that created his pending review 6405263025 at 6e408903bb; body and anchor read back equal to this draft)
 
 Diff context (`>` marks the anchor lines):
 
@@ -260,7 +260,7 @@ Diff context (`>` marks the anchor lines):
 File: `src/pathways/pathways-achievements/PathwayAchievements.tsx`
 Lines: 14 to 21 (the whole `NoAchievements` component), side RIGHT
 Ledger: entry 6
-Status: pending https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4973351363 (added by Claude on Brian's word, 2026-12-18 UTC, in the call that created his pending review 6405263025 at 6e408903bb; body and anchor read back equal to this draft)
+Status: posted https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4973351363 (added by Claude on Brian's word, 2026-12-18 UTC, in the call that created his pending review 6405263025 at 6e408903bb; body and anchor read back equal to this draft)
 
 The suggestion is `patches/no-achievements-suggestion.patch` without its import lines: `Card` and `Stack` join the Paragon import on line 2, outside the anchor, and the comment says so. The Figma column is from Brian's inspect screenshots (`images/figma-no-achievements-*.png`); the other two are scripted measurements (`screenshot-tooling/shots/empty5.json`). Before and after renders, if he wants them in the comment: `images/2232-empty-state-before.png` and `images/2232-empty-state-after.png`. Brian's picks of 2026-12-18 are in it: "stack is good, size of lg works (we can note it as a known difference), 5.5 for py makes sense too to match figma".
 
