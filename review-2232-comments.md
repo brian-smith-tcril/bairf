@@ -316,7 +316,7 @@ Diff context (`>` marks the anchor lines):
 
 ## Review summary (approval)
 
-Ledger: entry 9. Head 32d61323b2. Claude's draft of the list Brian wants in his approval, for design to read through. His own words go above the note block; none are drafted. No @handles: whom to loop in is his call.
+Ledger: entry 9. Head 32d61323b2. Claude's draft of the list Brian wants in his approval, for design to read through. His own words go above the note block; none are drafted. The same text with no quote prefix, for pasting, is `review-2232-body-3.md` beside this file. No @handles: whom to loop in is his call.
 
 Status: draft, not on GitHub
 
