@@ -6,7 +6,17 @@ The record of this review. The state is rewritten, never appended; the passes ta
 
 ## State
 
-(current read of the PR)
+First of a four-PR stack by navinkarkera (open-craft fork), all against `master`: #179 (this, the sharing refactor) → #180 `refactor(course-about): extract embeddable course content` → #181 `feat(pathways): add pathway detail page` → #182 `feat(pathways): open course details in a modal`. Neither the title nor the body has "FC-0137"; the stack's branches are `navin/fal-4380/...`. What the body says it does: share generation and rendering move into one reusable module, "used by Course About and ready for other pages"; a share target can be the current page, an explicit URL, or hidden; the old `SocialLink` and `SocialLinks` are replaced by shared `ShareLink` and `ShareLinks` and "The old names are removed". Testing instructions are four bullets on a Course About page (icon order, tooltip, the tweet, Facebook and email contents, a narrow viewport); no patch, no screenshots. The body discloses "Co-authored by GPT 6.1 Sol". It says "Base: upstream `master` (includes #178)" and to use the Files changed tab.
+
+2026-12-18, effort opened on Brian's word ("let's open a review effort for catalog 179, there's a comment on there saying it's ready for me"). Head a7459724d7, merge base with `master` cf1158c17f, which is `master`'s tip (the squash of #178, landed 2026-12-15 at 19:53 UTC), so the PR's diff against `master` is its own change: 19 files, +796/-511, ten commits. Oldest first: 427c76a `refactor(sharing): centralize social link generation` (authored 2026-10-30), 3645b18 `test(sharing): cover compatibility wrapper and invalid base URLs`, cbd25aa `refactor(sharing): remove unused compatibility aliases`, ca86b6b `refactor(sharing): drop unused target from getShareLinks result`, 3302038 `fix(sharing): reject relative share targets that leave the site`, cc664aa `refactor(sharing): share one current-page target default`, 9a114bf `docs(sharing): expose ShareLink and point imports at the package`, abcf172 `fix(sharing): drop tab stripping before absolute URL detection` (these eight authored by 2026-11-05), then b847fc1 `docs(sharing): trim redundant sidebar share comment` and a745972 `refactor(sharing): return share links directly`, both of 2026-12-16. The branch was force-pushed on 2026-12-16 at 10:52 UTC (the rebase onto `master` after #178) and the last two commits pushed after it.
+
+The 19 files: new under `src/generic/share-links/` (`utils.ts` +118, `types.ts` +34, `index.ts` +3, `__tests__/shareLinks.test.tsx` +266, and `ShareLinks.tsx`, a rename with 9 lines changed); removed from `src/course-about/course-sidebar/sidebar-social/`: `utils.ts` -82, `types.ts` -8, `__tests__/utils.test.ts` -258; changed there: `SidebarSocial.tsx` (45 lines), `__tests__/SidebarSocial.test.tsx` (142), `../CourseSidebar.tsx` (11); `src/course-about/CourseAboutPage.test.tsx` (78); `src/index.ts` +1; and the two slots: `src/slots/CourseAboutSidebarSlot/` (`index.tsx` 11 lines, `README.md` +1, a new `index.test.tsx` +121) and `src/slots/CourseAboutSidebarSocialSlot/` (`index.tsx` 17 lines, `README.md` 15, a new `index.test.tsx` +87). So it touches the public surface: an export added to `src/index.ts` and the props or docs of two slots.
+
+On the PR, read whole: the body, the conversation, the reviews and the threads. ChrisChV (open-craft, the internal review) requested changes on 2026-11-04 at a3ec39c051 with five inline comments, and approved on 2026-11-05 at 28154eee82 after navinkarkera's fixes; that approval predates the rebase and the two commits of 2026-12-16. The five threads, each answered "Fixed" or the like by navinkarkera on 2026-11-05, all unresolved and outdated, none Brian's: the relative-target check in `utils.ts` could be bypassed (`new URL('/\\evil.com/x', base)`, a tab before the slashes; "Low impact since it's only a share link"); `@src/...` imports in the social slot's README, twice ("plugin authors can't import from it"), now `@openedx/frontend-app-catalog`; `ShareLink` not exported from `src/index.ts`, now added; a default repeated in `CourseAboutSidebarSlot/index.tsx`, now shared. The conversation: 2026-12-15, rpenido: "#178 was just merged. Can you rebase this and ping Brian when it is ready for upstream review?"; 2026-12-16 at 17:32 UTC, navinkarkera: "@brian-smith-tcril This is ready for your review." Nothing on the PR from Brian. His review is not requested through GitHub; nobody's is.
+
+GitHub at opening: mergeable, merge state clean, review decision empty, no reviews requested, labels "open-source-contribution" and "core contributor", all six checks pass on a7459724d7 (`test`, `commitlint / commitlint`, `version-check / version-check`, `codecov/patch`, `codecov/project`, `openedx/cla`). #180 above it is at f385673dc1 (whether it holds a7459724d7 is not checked).
+
+Not read: the diff, any file of it. Nothing run; `npm ci` has not been run in the code worktree yet. Nothing rendered. Not started: any pass.
 
 ## Passes
 
@@ -14,7 +24,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 
 | date | base | head | scope | outcome |
 |------|------|------|-------|---------|
-| 2026-12-18 | cf1158c17f | a7459724d7 | | |
+| 2026-12-18 | cf1158c17f | a7459724d7 | effort opened: the PR body, the conversation, the three reviews and the five threads, the own commit list and the file stat against `master`, checks and merge state from GitHub. The diff not read, not run, suite not run | none |
 
 ## Ledger
 
