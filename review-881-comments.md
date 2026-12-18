@@ -8,7 +8,7 @@ The three suggestions go together: with comment 1's `.filter(Boolean)` gone, the
 
 Brian's own words, verbatim, no Claude part and so no note block. The same text with no quote prefix, for pasting at submit, is `review-881-body.md` beside this file.
 
-Status: draft
+Status: pending, the body of https://github.com/openedx/frontend-app-learner-dashboard/pull/881#pullrequestreview-6404716944, set in the creating call on 2026-12-18 UTC and read back equal. Brian submits it himself; the submit dialog does not prefill it, so it is pasted from `review-881-body.md`.
 
 > I had claude take a look at this to make sure it still makes sense as written with the changes that landed earlier in the stack. It found one small set of things so I had it leave inline comments.
 
@@ -17,7 +17,7 @@ Status: draft
 File: `src/containers/UnenrollConfirmModal/components/ConfirmPane.jsx`
 Lines: 24 (the `pathways.map(...)` line inside `categoryLabels`), side RIGHT
 Ledger: entry 5
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/881#discussion_r4972904671 (added by Claude on Brian's word, 2026-12-18 UTC, in the call that created his pending review 6404716944 at b3e4bff24b; body and anchor read back equal to this draft)
 
 Diff context (`>` marks the anchor lines):
 
@@ -45,7 +45,7 @@ Diff context (`>` marks the anchor lines):
 File: `src/containers/UnenrollConfirmModal/components/ConfirmPane.test.jsx`
 Lines: 65 to 70 (the whole test "renders the default text when the pathways of the course have no category"), side RIGHT
 Ledger: entry 5
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/881#discussion_r4972904692 (added by Claude on Brian's word, 2026-12-18 UTC, in the call that created his pending review 6404716944 at b3e4bff24b; body and anchor read back equal to this draft)
 
 Diff context (`>` marks the anchor lines):
 
@@ -77,7 +77,7 @@ Diff context (`>` marks the anchor lines):
 File: `src/containers/UnenrollConfirmModal/components/ConfirmPane.test.jsx`
 Lines: 76 (`createPathway('pathway-4'),`), side RIGHT
 Ledger: entry 5
-Status: draft
+Status: pending https://github.com/openedx/frontend-app-learner-dashboard/pull/881#discussion_r4972904705 (added by Claude on Brian's word, 2026-12-18 UTC, in the call that created his pending review 6404716944 at b3e4bff24b; body and anchor read back equal to this draft)
 
 Diff context (`>` marks the anchor lines):
 
