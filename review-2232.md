@@ -40,6 +40,8 @@ Not read: the diff, any file of it. Nothing run; `npm ci` has not been run in th
 
 2026-12-18 18:21 UTC: Brian submitted review 6415894781 as an approval at 32d61323b2 (https://github.com/openedx/frontend-app-learning/pull/2232#pullrequestreview-6415894781). Read back: state approved; the body is `review-2232-body-3.md` plus one trailing empty line; the date comment unchanged. GitHub after it: review decision approved, merge state clean, labels "open-source-contribution", "product review" and "waiting on author", kdmccormick's review still requested. One unresolved thread, the date's (entry 10); entry 6's thread now reads resolved (by whom not read). Waiting on ChrisChV: the date suggestion, non-blocking. Still open and Brian's, not raised: entry 2 (a slot).
 
+Brian's plan (2026-12-18): give ChrisChV a little time on the date suggestion; if it is not applied, Brian lands the PR the afternoon of 2026-12-18 and the date's format becomes a follow-up (entry 10).
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
