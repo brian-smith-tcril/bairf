@@ -68,7 +68,7 @@ const Icons = () => (
 
 const variants: [string, string, ReactNode][] = [
   ['pr', 'NoAchievements as in the PR at 6e408903bb (a copy)', <PrEmpty />],
-  ['suggestion', 'The real PathwayAchievements with no achievements, with the suggestion applied: card-tall with h2.h3', <PathwayAchievements achievements={[]} categoryLabel="Bootcamp" />],
+  ['suggestion', 'The real PathwayAchievements with no achievements, with the suggestion applied: Card.Section.py-5.5.text-center > Stack gap={3} .align-items-center > Icon lg + h2.h3', <PathwayAchievements achievements={[]} categoryLabel="Bootcamp" />],
   ['figma-padding', 'stack-text-center with py-5.5 in place of py-5', <><Heading /><StackEmpty sectionClassName="py-5.5 text-center" /></>],
   ['stack', 'Card.Section.py-5 > Stack gap={3} .align-items-center > Icon lg .text-info-800 + h2.h3', <><Heading /><StackEmpty /></>],
   ['stack-text-center', 'The same with text-center on the Card.Section', <><Heading /><StackEmpty sectionClassName="py-5 text-center" /></>],

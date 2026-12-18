@@ -1,15 +1,17 @@
 diff --git a/src/pathways/pathways-achievements/PathwayAchievements.tsx b/src/pathways/pathways-achievements/PathwayAchievements.tsx
-index 44b034a..b35bdcf 100644
+index 44b034a..23ff076 100644
 --- a/src/pathways/pathways-achievements/PathwayAchievements.tsx
 +++ b/src/pathways/pathways-achievements/PathwayAchievements.tsx
-@@ -1,5 +1,5 @@
+@@ -1,5 +1,7 @@
  import { FormattedMessage } from '@openedx/frontend-base';
 -import { CardGrid, Icon } from '@openedx/paragon';
-+import { Card, CardGrid, Icon } from '@openedx/paragon';
++import {
++  Card, CardGrid, Icon, Stack,
++} from '@openedx/paragon';
  import { CardMembership } from '@openedx/paragon/icons';
  
  import type { PathwayAchievementData } from '../data/types';
-@@ -12,12 +12,14 @@ export interface PathwayAchievementsProps {
+@@ -12,12 +14,16 @@ export interface PathwayAchievementsProps {
  }
  
  const NoAchievements = () => (
@@ -20,11 +22,13 @@ index 44b034a..b35bdcf 100644
 -    </p>
 -  </div>
 +  <Card variant="muted">
-+    <Card.Section className="text-center py-5">
-+      <Icon src={CardMembership} size="lg" className="text-info-800 mx-auto mb-3" />
-+      <h2 className="h3">
-+        <FormattedMessage {...messages.noAchievements} />
-+      </h2>
++    <Card.Section className="py-5.5 text-center">
++      <Stack gap={3} className="align-items-center">
++        <Icon src={CardMembership} size="lg" className="text-info-800" />
++        <h2 className="h3">
++          <FormattedMessage {...messages.noAchievements} />
++        </h2>
++      </Stack>
 +    </Card.Section>
 +  </Card>
  );
