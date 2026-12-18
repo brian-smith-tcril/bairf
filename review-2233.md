@@ -20,6 +20,8 @@ Read so far: the PR body, the last 25 timeline items, the two unresolved threads
 
 Decided (Brian, 2026-12-18): "the ball's out of my court on this one. we replied on the threads, we left a comment, we've reviewed the pr before it in the stack." No pass over the rest of the diff at this head: "i don't want to go deep into issues with current stuff that might change out from under us either by moving stuff to generic components or rebasing after changes in other places land". The full pass happens once this PR is next in the stack to land and is rebased, together with a read of how the comment (entry 2) was addressed. Waiting on ChrisChV: #2232 landing under it, the rebase, the generic component and the Paragon issue. Then `bin/review sync` on Brian's word.
 
+2026-12-18 17:19 UTC, from GitHub only (no fetch): nothing on this PR since the comment of 07:00 UTC (entry 2), which is its last update: no push, reply, review or label event. Head b62059bb52, conflicting with `master`, review decision review required. #2232 under it is open at 6e408903bb, with Brian's four comments of 05:47 UTC unanswered (its record next door); #2268 above is at b06c4bd218. Waiting on: the same.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
