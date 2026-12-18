@@ -318,7 +318,7 @@ Diff context (`>` marks the anchor lines):
 
 Ledger: entry 9. Head 32d61323b2. Claude's draft of the list Brian wants in his approval, for design to read through. His own words, verbatim (2026-12-18), are above the note block; the @mention of cassiezamparini is his. The same text with no quote prefix, for pasting, is `review-2232-body-3.md` beside this file.
 
-Status: pending https://github.com/openedx/frontend-app-learning/pull/2232#pullrequestreview-6415894781 (created by Claude on Brian's word, "go ahead and put it up as a pending review", 2026-12-18, at 32d61323b2, with this body in the creating call; read back equal to `review-2232-body-3.md`)
+Status: pending https://github.com/openedx/frontend-app-learning/pull/2232#pullrequestreview-6415894781 (created by Claude on Brian's word, "go ahead and put it up as a pending review", 2026-12-18, at 32d61323b2, with this body in the creating call; read back equal to `review-2232-body-3.md`). Submitted by Brian as an approval at 18:21 UTC; the submitted body is the file's text plus one trailing empty line
 
 > Thanks for working through this with me! 
 >
@@ -350,7 +350,7 @@ Status: pending https://github.com/openedx/frontend-app-learning/pull/2232#pullr
 File: `src/pathways/pathways-achievements/CertificateCard.tsx`
 Lines: 63 (`month="short"` on the `FormattedDate`), side RIGHT
 Ledger: entry 10
-Status: pending https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4981546939 (in review 6415894781, created in the same call; read back equal to this draft, anchored at line 63, not outdated)
+Status: pending https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4981546939 (in review 6415894781, created in the same call; read back equal to this draft, anchored at line 63, not outdated). Posted with the approval at 18:21 UTC
 
 The suggestion is `patches/date-format-suggestion.patch` without its test line, which is outside the anchor and named in the comment. With the patch applied at 32d61323b2: `npm run test -- src/pathways src/pages`, 15 suites, 102 tests, all pass.
 
