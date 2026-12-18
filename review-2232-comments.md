@@ -333,7 +333,6 @@ Status: draft, not on GitHub
 > - **The border and shadow.** The Figma's cards have a 1px border and no shadow. Here the cards have `Card`'s default shadow, and only the pathway's own certificate has a border.
 > - **The date's format.** The Figma has `8/11/2026`; the card shows `Aug 11, 2026`.
 > - **The button's width.** The Figma's button is a fixed 132px wide; here it is as wide as its label.
-> - **The icon.** The Figma's `NewsMode` icon is not in Paragon, so the card uses `Article`, as discussed earlier in this PR's conversation.
 >
 > **Empty state**
 >
