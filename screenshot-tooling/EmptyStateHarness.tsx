@@ -1,6 +1,6 @@
 // Throwaway: renders the empty state of the achievements tab as the PR has it and as a Paragon Card, at the
 // width of the Figma frame, and a row of the certificate-like icons Paragon ships.
-import { Card, Icon } from '@openedx/paragon';
+import { Card, Icon, Stack } from '@openedx/paragon';
 import {
   Award, BadgeIcon, CardMembership, Grade, MilitaryTech, School, Verified, VerifiedBadge, WorkspacePremium,
 } from '@openedx/paragon/icons';
@@ -23,17 +23,33 @@ const PrEmpty = () => (
   </>
 );
 
-const CardEmpty = ({ sectionClassName, iconClassName, textClassName = 'h4' }: { sectionClassName: string; iconClassName: string; textClassName?: string }) => (
-  <>
-    <Heading />
-    <Card variant="muted">
-      <Card.Section className={sectionClassName}>
-        <Icon src={CardMembership} size="lg" className={iconClassName} />
-        <h2 className={textClassName}>No achievements earned yet.</h2>
-      </Card.Section>
-    </Card>
-  </>
+const text = 'No achievements earned yet.';
+
+// The suggestion as drafted: classes on the section and the icon
+const ClassesEmpty = () => (
+  <Card variant="muted">
+    <Card.Section className="text-center py-5">
+      <Icon src={CardMembership} size="lg" className="text-info-800 mx-auto mb-3" />
+      <h2 className="h3">{text}</h2>
+    </Card.Section>
+  </Card>
 );
+
+// A Stack carries the gap as a prop and the centering as one class; the icon keeps only its color
+const StackEmpty = ({ sectionClassName = 'py-5', iconSize = 'lg', iconClassName = 'text-info-800' }: {
+  sectionClassName?: string; iconSize?: 'lg' | 'inline'; iconClassName?: string;
+}) => (
+  <Card variant="muted">
+    <Card.Section className={sectionClassName}>
+      <Stack gap={3} className="align-items-center">
+        <Icon src={CardMembership} size={iconSize} className={iconClassName} />
+        <h2 className="h3">{text}</h2>
+      </Stack>
+    </Card.Section>
+  </Card>
+);
+
+const Narrow = ({ children }: { children: ReactNode }) => <div style={{ width: 300 }}>{children}</div>;
 
 const icons = {
   CardMembership, WorkspacePremium, MilitaryTech, Award, VerifiedBadge, Verified, Grade, School, BadgeIcon,
@@ -53,10 +69,14 @@ const Icons = () => (
 const variants: [string, string, ReactNode][] = [
   ['pr', 'NoAchievements as in the PR at 6e408903bb (a copy)', <PrEmpty />],
   ['suggestion', 'The real PathwayAchievements with no achievements, with the suggestion applied: card-tall with h2.h3', <PathwayAchievements achievements={[]} categoryLabel="Bootcamp" />],
-  ['figma-padding', 'The suggestion with py-5.5 in place of py-5', <CardEmpty sectionClassName="text-center py-5.5" iconClassName="text-info-800 mx-auto mb-3" textClassName="h3" />],
-  ['card', 'Card variant="muted" > Card.Section.text-center > Icon lg .text-info-800.mx-auto + h2.h4', <CardEmpty sectionClassName="text-center" iconClassName="text-info-800 mx-auto" />],
-  ['card-gap', 'The same with mb-3 on the Icon', <CardEmpty sectionClassName="text-center" iconClassName="text-info-800 mx-auto mb-3" />],
-  ['card-tall', 'The same with py-5 on the Card.Section', <CardEmpty sectionClassName="text-center py-5" iconClassName="text-info-800 mx-auto mb-3" />],
+  ['figma-padding', 'stack-text-center with py-5.5 in place of py-5', <><Heading /><StackEmpty sectionClassName="py-5.5 text-center" /></>],
+  ['stack', 'Card.Section.py-5 > Stack gap={3} .align-items-center > Icon lg .text-info-800 + h2.h3', <><Heading /><StackEmpty /></>],
+  ['stack-text-center', 'The same with text-center on the Card.Section', <><Heading /><StackEmpty sectionClassName="py-5 text-center" /></>],
+  ['inline-display-1', 'stack-text-center with Icon size="inline" .display-1 (0.8em of 60px)', <><Heading /><StackEmpty sectionClassName="py-5 text-center" iconSize="inline" iconClassName="display-1 text-info-800" /></>],
+  ['inline-display-2', 'stack-text-center with Icon size="inline" .display-2 (0.8em of 78px)', <><Heading /><StackEmpty sectionClassName="py-5 text-center" iconSize="inline" iconClassName="display-2 text-info-800" /></>],
+  ['narrow-classes', 'The drafted suggestion in a 300px column', <Narrow><ClassesEmpty /></Narrow>],
+  ['narrow-stack', 'stack in a 300px column', <Narrow><StackEmpty /></Narrow>],
+  ['narrow-stack-text-center', 'stack-text-center in a 300px column', <Narrow><StackEmpty sectionClassName="py-5 text-center" /></Narrow>],
   ['icons', 'Paragon icons at size="lg" with text-info-800', <Icons />],
 ];
 
