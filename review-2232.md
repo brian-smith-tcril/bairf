@@ -262,5 +262,16 @@ Decided (Brian, 2026-12-18), on the date's format: it stays as a bullet for desi
 
 Decided (Brian, 2026-12-18): the draft is split in two. Every other bullet is a deliberate deviation, "to either better match out-of-the-box paragon or reduce technical complexity (like dynamic padding if the card has a 1 line vs 2 line title)"; the date is "didn't catch it until now, don't want to block on it". The date's bullet is under its own heading, "Noticed late", and says it was not a deliberate choice.
 
+Replaced (Brian, 2026-12-18): no wording of the date's bullet worked ("noticed late feels bad. all of it feels bad"); the list is for design to weigh deliberate choices, and the date is not one. So the date is out of the list and is an inline comment with a suggestion in the approval (entry 10), and the list has one category again. Brian's own lead-in for the summary (verbatim in `review-2232-body-3.md`) names the non-blocking suggestion, the intentional deviations, and the list for cassiezamparini (his @mention), with follow-up PRs for any change; the Claude part's own "none of these block merging" sentence is dropped as repeated.
+
+### 10. The date's format against the Figma
+
+Status: open: drafted as comment 6 in `review-2232-comments.md`, a non-blocking suggestion in the approval; not on GitHub
+Rests on: `src/pathways/pathways-achievements/CertificateCard.tsx` line 63 and `CertificateCard.test.tsx` line 22 at 32d61323b2; `images/figma-certificate-cards.png`; entry 9
+
+- From this PR: `month="short"` came with rpenido's suggestion of 2026-11-16, taken in f0c62d7. The Figma has `8/11/2026`.
+- `month="numeric"` renders `7/2/2026` for the fixture under `IntlProvider locale="en"`; with that and the assertion changed, `npm run test -- src/pathways src/pages` passes, 15 suites and 102 tests (`patches/date-format-suggestion.patch`; reverted in the code worktree after the run).
+- Decided (Brian, 2026-12-18): non-blocking; noticed only after the earlier reviews.
+
 Decided (Brian, 2026-12-18), on the left-outs: what is done to match the design is not for design to read ("things done to *match* design aren't things design needs to know about here"), so `mt-n3` and the inline black stay out. The `h3` line height (27.5px against 28px) is not worth mentioning. Open, his call: the `h5` line height (17.5px against the Pathways file's Heading/H5, 14px on 20px; that H5 value was read in the Pathways file, not in the library), which if listed has to name exactly which lines it changes, so design is not confused. What it changes: the distance between the two lines of a name that wraps, 17.5px against 19.75px in Brian's Figma two-line card (`images/figma-two-line-card.png`, measured from the screenshot). Decided (Brian, 2026-12-18): it goes in, as the bullet after the label's size.
 

@@ -1,0 +1,26 @@
+diff --git a/src/pathways/pathways-achievements/CertificateCard.test.tsx b/src/pathways/pathways-achievements/CertificateCard.test.tsx
+index 06cd700..36e7c72 100644
+--- a/src/pathways/pathways-achievements/CertificateCard.test.tsx
++++ b/src/pathways/pathways-achievements/CertificateCard.test.tsx
+@@ -19,7 +19,7 @@ describe('CertificateCard', () => {
+ 
+     expect(screen.getByRole('heading', { level: 2, name: itemCertificate.displayName })).toBeInTheDocument();
+     expect(screen.getByText(itemCertificate.providerName)).toBeInTheDocument();
+-    expect(screen.getByText('Completed on Jul 2, 2026')).toBeInTheDocument();
++    expect(screen.getByText('Completed on 7/2/2026')).toBeInTheDocument();
+     expect(screen.getByText(itemCertificate.credentialId)).toBeInTheDocument();
+     expect(screen.getByRole('link', { name: 'View certificate' })).toBeInTheDocument();
+   });
+diff --git a/src/pathways/pathways-achievements/CertificateCard.tsx b/src/pathways/pathways-achievements/CertificateCard.tsx
+index 83a362c..c82c0fe 100644
+--- a/src/pathways/pathways-achievements/CertificateCard.tsx
++++ b/src/pathways/pathways-achievements/CertificateCard.tsx
+@@ -60,7 +60,7 @@ export const CertificateCard = ({
+                     <FormattedDate
+                       value={completedOn}
+                       day="numeric"
+-                      month="short"
++                      month="numeric"
+                       year="numeric"
+                       // `completedOn` is a date without a time, which is read as midnight UTC. In the learner's
+                       // own time zone it would show the day before anywhere west of UTC.
