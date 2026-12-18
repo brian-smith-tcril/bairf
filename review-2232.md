@@ -42,6 +42,8 @@ Not read: the diff, any file of it. Nothing run; `npm ci` has not been run in th
 
 Brian's plan (2026-12-18): give ChrisChV a little time on the date suggestion; if it is not applied, Brian lands the PR the afternoon of 2026-12-18 and the date's format becomes a follow-up (entry 10).
 
+2026-12-18 22:18 UTC, from GitHub only (no fetch, no sync; the code worktree is still at 32d61323b2 with the untracked harness files): ChrisChV took the date suggestion (entry 10). 21:17 UTC, one commit on 32d61323b2: 3d8a66c20c `fix: show the certificate completion date with a numeric month`, two files, +2/-2, read whole from the API: its two hunks are those of `patches/date-format-suggestion.patch` (`month="numeric"` in `CertificateCard.tsx`, `'Completed on 7/2/2026'` in `CertificateCard.test.tsx`). 21:18 UTC, his reply on the thread (https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4983411914): "Updated 3d8a66c20ca74e93ea7be3787f5f046de50075bb Thanks!". GitHub: head 3d8a66c20c, mergeable, merge state clean, review decision approved (Brian's approval is at 32d61323b2; branch protection does not dismiss stale reviews), all six checks pass on 3d8a66c20c, kdmccormick's review still requested, labels "open-source-contribution", "product review" and "waiting on author", 14 files, +440/-10; `master` still 9d08ebf571. One unresolved thread, the date's, Brian's own and now outdated; entry 6's thread reads resolved by Brian. openedx/paragon#4622 and openedx/paragon#4623 are open, with no comments, labels or assignees. The plan's "if it is not applied" does not come up: the date is applied and there is no follow-up for it. Now Brian's: the date thread, and landing the PR. Still open and his, not raised: entry 2 (a slot).
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
@@ -272,7 +274,7 @@ Replaced (Brian, 2026-12-18): no wording of the date's bullet worked ("noticed l
 
 ### 10. The date's format against the Figma
 
-Status: posted https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4981546939 (comment 6, in Brian's review 6415894781 at 32d61323b2; submitted as an approval 2026-12-18 18:21 UTC). Before that: drafted
+Status: posted https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4981546939 (comment 6, in Brian's review 6415894781 at 32d61323b2; submitted as an approval 2026-12-18 18:21 UTC). Applied by ChrisChV in 3d8a66c20c (2026-12-18 21:17 UTC, the suggestion's two hunks), his reply https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4983411914; the thread is unresolved and Brian's. Before that: drafted
 Rests on: `src/pathways/pathways-achievements/CertificateCard.tsx` line 63 and `CertificateCard.test.tsx` line 22 at 32d61323b2; `images/figma-certificate-cards.png`; entry 9
 
 - From this PR: `month="short"` came with rpenido's suggestion of 2026-11-16, taken in f0c62d7. The Figma has `8/11/2026`.
