@@ -34,6 +34,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 |------|------|------|-------|---------|
 | 2026-12-16 | 9d08ebf571 | 8ee1beb19e | effort opened: the PR body, the conversation, the reviews and the seven threads, the own commit list and the file stat against `master`. The diff not read, not run, suite not run | none |
 | 2026-12-17 | 9d08ebf571 | 8ee1beb19e | no sync (row added by hand; head unchanged). Brian leading, on `CertificateCard` only: `CertificateCard.tsx`, `PathwayAchievements.tsx`, `messages.ts`, `PathwayAchievementsPage.tsx`, `CertificateCard.test.tsx` and the data-layer diff read by Claude; the card rebuilt on Paragon's `Card` against the Figma in a harness, scripted renders, Brian looking in his own browser (entry 1). With the suggestion applied: `npm run lint` (exit 0, 6 warnings outside `src/pathways`), `npm run test -- src/pathways` (9 suites, 41 tests, all pass), the dev server's type check clean. The rest of the diff not read | comment review by Brian, 05:18 UTC, https://github.com/openedx/frontend-app-learning/pull/2232#pullrequestreview-6385357528: one inline comment with a suggestion (entry 1), https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4957454737 |
+| 2026-12-17 | 9d08ebf571 | 6e408903bb | | |
 
 ## Ledger
 
