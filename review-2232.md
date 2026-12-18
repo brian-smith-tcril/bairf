@@ -133,6 +133,7 @@ Rests on: `src/pathways/pathways-achievements/CertificateCard.tsx` lines 16 to 2
 - From this PR, and in the original card as well as in the suggestion of entry 1, which kept the button as it was. Line 72 is `<Button size="sm">` with a label and nothing else. `certificateUrl` is in the type and in each of the five fixtures; `CertificateCard` does not destructure it, and `git grep certificateUrl` finds only the type, the fixtures and this review's harness.
 - The body declares it: "TODO: The \"View certificate\" button does not link to the certificate yet." There is no TODO at the button, where the three functions in `api.ts` each have one.
 - No learner can reach the button today: `getPathway` and `getPathwayAchievements` both throw until the backend exists, so the page shows "There was an error loading this pathway."
+- Decided (Brian, 2026-12-18, while rewording comment 2): the comment asks only whether there is a reason the button cannot link yet; a TODO at the button is not asked for ("why say 'add a todo' - we can just leave it as an open question").
 - Not known: why the link waits when the URL is already in the shape (whether the value will be absolute, or a path on `openedx-platform`, is one thing the backend decides).
 
 ### 4. The page's headings go from `h1` to `h3`
