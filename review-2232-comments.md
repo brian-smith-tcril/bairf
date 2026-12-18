@@ -325,15 +325,20 @@ Status: draft, not on GitHub
 >
 > Where this PR still differs from the Figma, for design to read through. None of these block merging; pushback on any of them can be a follow-up.
 >
-> **Certificate cards**
+> **Deliberate: closer to Paragon's defaults, or simpler code**
+>
+> *Certificate cards*
 >
 > - **The label's size.** The Figma has the label above the name at 12px (Body/Extra Small); Paragon's `x-small` renders it at 13.5px. That difference is between the Figma library's text styles and Paragon's CSS: openedx/paragon#4622.
 > - **The space between the lines of a long name.** When a certificate's name wraps to two lines, the lines are 17.5px apart here and 20px apart in the Figma: Paragon's `h5` is 14px on a 17.5px line, and the Figma's Heading/H5 is 14px on a 20px line.
 > - **The padding around the content.** In the Figma the cards are 237px tall whether the title has one line or two, with less space around the content in the two-line card. Here every card has the same padding and grows with its title, so a row of one-line titles is about 16px shorter than in the Figma, and in a row with a two-line title the one-line cards have about 16px more space between the button and the credential ID.
 > - **The border and shadow.** The Figma's cards have a 1px border and no shadow. Here the cards have `Card`'s default shadow, and only the pathway's own certificate has a border.
-> - **The date's format.** The Figma has `8/11/2026`; the card shows `Aug 11, 2026`.
 > - **The button's width.** The Figma's button is a fixed 132px wide; here it is as wide as its label.
 >
-> **Empty state**
+> *Empty state*
 >
 > - **The icon.** The Figma's icon is 58 by 54px, in two tones, and is not one of Paragon's icons. Here it is `CardMembership`, which cassiezamparini +1'd as the certificate icon in [this comment](https://github.com/openedx/frontend-app-learning/pull/2232#issuecomment-7375865789), at 28px in one tone; 28px (`lg`) is the largest size Paragon's `Icon` has. That makes the box 208px tall where the Figma's is 230px; the spacing around the icon and the text is within 2px of the Figma.
+>
+> **Noticed late**
+>
+> - **The date's format.** The Figma has `8/11/2026`; the card shows `Aug 11, 2026`. This one is not a deliberate choice: it came up late in the review and is not holding up the merge.
