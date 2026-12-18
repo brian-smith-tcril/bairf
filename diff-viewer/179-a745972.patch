@@ -1,0 +1,2646 @@
+port-diff: whole files
+diff --git a/src/course-about/course-sidebar/sidebar-social/types.ts b/src/generic/share-links/types.ts
+similarity index 12%
+rename from src/course-about/course-sidebar/sidebar-social/types.ts
+rename to src/generic/share-links/types.ts
+index 5ee9a7a..eda5923 100644
+--- a/src/course-about/course-sidebar/sidebar-social/types.ts
++++ b/src/generic/share-links/types.ts
+@@ -1,8 +1,34 @@
+ import type { Icon } from '@openedx/paragon';
+ 
+-export interface SocialLink {
++/**
++ * Where a share control should point for the current render. `current-page`
++ * defers to the live location when the links are built; `hidden` means no
++ * target is available, so sharing is not offered at all.
++ */
++export type ShareTarget =
++  | { kind: 'current-page' }
++  | { kind: 'url'; href: string }
++  | { kind: 'hidden' };
++
++/** One rendered share control. Shape shared with the Course About sidebar social Adapter. */
++export interface ShareLink {
+   id: string;
+   destination: string;
+   icon: typeof Icon;
+   screenReaderText: string;
+ }
++
++/**
++ * Everything a host supplies in its own words. The URL-bearing entries receive
++ * the same resolved target the destinations are built from, so copy and link
++ * cannot disagree. The Module never invents or translates copy.
++ */
++export interface ShareCopy {
++  twitterLabel: string;
++  facebookLabel: string;
++  emailLabel: string;
++  twitterText: (url: string) => string;
++  /** Carries no URL. */
++  emailSubject: string;
++  emailBody: (url: string) => string;
++}
+diff --git a/src/course-about/course-sidebar/sidebar-social/utils.ts b/src/generic/share-links/utils.ts
+similarity index 5%
+rename from src/course-about/course-sidebar/sidebar-social/utils.ts
+rename to src/generic/share-links/utils.ts
+index a090d26..6e6d97f 100644
+--- a/src/course-about/course-sidebar/sidebar-social/utils.ts
++++ b/src/generic/share-links/utils.ts
+@@ -1,82 +1,118 @@
+ import { getSiteConfig } from '@openedx/frontend-base';
+ import {
+   BsFacebook as BsFacebookIcon,
+   BsTwitterX as BsTwitterXIcon,
+   Email as EmailIcon,
+ } from '@openedx/paragon/icons';
+ 
+-import type { IntlShape } from '@src/utils';
+-import { getStringConfig } from '@src/config';
+-import type { CourseAboutData } from '../../types';
+-import messages from './messages';
++import type { ShareCopy, ShareLink, ShareTarget } from './types';
+ 
+-/**
+- * Gets the formatted share text for different social sharing platforms
+- */
+-const getShareText = (intl: IntlShape, courseData: CourseAboutData) => ({
+-  EMAIL_SUBJECT: intl.formatMessage(messages.socialSharingEmailSubject, {
+-    siteName: getSiteConfig().siteName,
+-  }),
+-  EMAIL_BODY: intl.formatMessage(messages.socialSharingEmailBody, {
+-    courseNumber: courseData.displayNumberWithDefault,
+-    courseName: courseData.name,
+-    siteName: getSiteConfig().siteName,
+-    url: window.location.href,
+-  }),
+-  TWEET: intl.formatMessage(messages.socialSharingTwitterText, {
+-    courseNumber: courseData.displayNumberWithDefault,
+-    courseName: courseData.name,
+-    platformTwitter: getStringConfig('COURSE_ABOUT_TWITTER_ACCOUNT'),
+-    url: window.location.href,
+-  }),
+-});
++const twitterDestination = (text: string) => `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
++const facebookDestination = (url: string) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
++const emailDestination = (subject: string, body: string) => `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+ 
+ /**
+- * Generates a Twitter share URL with formatted tweet text
++ * A usable target is a well-formed absolute http(s) URL; anything else (another
++ * scheme, malformed text, or a path that is not absolute on its own) returns
++ * null so the caller hides sharing instead of pointing somewhere wrong.
+  */
+-export const getTwitterShareUrl = (data: CourseAboutData, intl: IntlShape) => {
+-  const tweetText = getShareText(intl, data).TWEET;
+-  return `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
++const toAbsoluteHttpUrl = (value: string): string | null => {
++  try {
++    const resolved = new URL(value);
++    return resolved.protocol === 'http:' || resolved.protocol === 'https:' ? resolved.href : null;
++  } catch {
++    return null;
++  }
+ };
+ 
+-/**
+- * Generates a mailto URL for sharing course via email
+- */
+-export const getEmailShareUrl = (courseData: CourseAboutData, intl: IntlShape) => {
+-  const { EMAIL_SUBJECT, EMAIL_BODY } = getShareText(intl, courseData);
+-  return `mailto:?subject=${encodeURIComponent(EMAIL_SUBJECT)}&body=${encodeURIComponent(EMAIL_BODY)}`;
++/** Default target: share the page the sidebar is rendered on. */
++export const CURRENT_PAGE_SHARE_TARGET: ShareTarget = { kind: 'current-page' };
++
++export const resolveShareTarget = (shareUrl?: string | null): ShareTarget => {
++  if (shareUrl === undefined) {
++    return CURRENT_PAGE_SHARE_TARGET;
++  }
++
++  const candidate = shareUrl?.trim() ?? '';
++  // Rejected before anything else: resolved against the site base URL this
++  // would become an absolute URL on another host.
++  if (candidate.startsWith('//')) {
++    return { kind: 'hidden' };
++  }
++
++  if (/^https?:\/\//i.test(candidate)) {
++    const absolute = toAbsoluteHttpUrl(candidate);
++    return absolute ? { kind: 'url', href: absolute } : { kind: 'hidden' };
++  }
++
++  // Only site-relative shapes resolve; free text is not a route.
++  if (!/^(\/|\.\/|\.\.\/)/.test(candidate)) {
++    return { kind: 'hidden' };
++  }
++
++  try {
++    const base = new URL(getSiteConfig().baseUrl);
++    const resolved = new URL(candidate, base);
++    // Path parsing folds "\" into "/", so a relative-looking candidate such as
++    // "/\evil.com" can name another host. Same origin only here; explicit absolute
++    // http(s) URLs are handled above and stay external.
++    if (resolved.origin !== base.origin) {
++      return { kind: 'hidden' };
++    }
++
++    const relative = toAbsoluteHttpUrl(resolved.href);
++    return relative ? { kind: 'url', href: relative } : { kind: 'hidden' };
++  } catch {
++    return { kind: 'hidden' };
++  }
+ };
+ 
+ /**
+- * Generates a Facebook share URL for the current page
++ * The href to share, read fresh on every call so a hash-syncing host is
++ * reflected, and validated again here so a hand-built target cannot smuggle in
++ * an unusable href. Null hides sharing: a hidden target, no location, a
++ * non-http(s) location and an empty location are all unusable.
+  */
+-export const getFacebookShareUrl = () => {
+-  if (!window.location.href) {
+-    return '#';
++const resolveHref = (target: ShareTarget): string | null => {
++  if (target.kind === 'url') {
++    return toAbsoluteHttpUrl(target.href);
+   }
+-  return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`;
++
++  if (target.kind === 'current-page') {
++    return toAbsoluteHttpUrl(typeof window === 'undefined' ? '' : window.location.href);
++  }
++
++  return null;
+ };
+ 
+ /**
+- * Returns an array of social sharing link configurations
++ * Builds the share controls in the canonical order: X/Twitter, Facebook,
++ * email. Copy callbacks are only invoked when there is something to share.
+  */
+-export const getSocialLinks = (intl: IntlShape) => [
+-  {
+-    id: 'twitter',
+-    destination: (courseAboutData: CourseAboutData) => getTwitterShareUrl(courseAboutData, intl),
+-    icon: BsTwitterXIcon,
+-    screenReaderText: intl.formatMessage(messages.socialSharingTwitter),
+-  },
+-  {
+-    id: 'facebook',
+-    destination: () => getFacebookShareUrl(),
+-    icon: BsFacebookIcon,
+-    screenReaderText: intl.formatMessage(messages.socialSharingFacebook),
+-  },
+-  {
+-    id: 'email',
+-    destination: (courseData: CourseAboutData) => getEmailShareUrl(courseData, intl),
+-    icon: EmailIcon,
+-    screenReaderText: intl.formatMessage(messages.socialSharingEmail),
+-  },
+-];
++export const getShareLinks = (copy: ShareCopy, target: ShareTarget): ShareLink[] => {
++  const href = resolveHref(target);
++  if (!href) {
++    return [];
++  }
++
++  return [
++    {
++      id: 'twitter',
++      destination: twitterDestination(copy.twitterText(href)),
++      icon: BsTwitterXIcon,
++      screenReaderText: copy.twitterLabel,
++    },
++    {
++      id: 'facebook',
++      destination: facebookDestination(href),
++      icon: BsFacebookIcon,
++      screenReaderText: copy.facebookLabel,
++    },
++    {
++      id: 'email',
++      destination: emailDestination(copy.emailSubject, copy.emailBody(href)),
++      icon: EmailIcon,
++      screenReaderText: copy.emailLabel,
++    },
++  ];
++};
+diff --git a/src/generic/share-links/index.ts b/src/generic/share-links/index.ts
+new file mode 100644
+index 0000000..87d5f7f
+--- /dev/null
++++ b/src/generic/share-links/index.ts
+@@ -0,0 +1,3 @@
++export { default as ShareLinks } from './ShareLinks';
++export { CURRENT_PAGE_SHARE_TARGET, getShareLinks, resolveShareTarget } from './utils';
++export type { ShareCopy, ShareLink, ShareTarget } from './types';
+diff --git a/src/course-about/course-sidebar/sidebar-social/SocialLinks.tsx b/src/generic/share-links/ShareLinks.tsx
+similarity index 56%
+rename from src/course-about/course-sidebar/sidebar-social/SocialLinks.tsx
+rename to src/generic/share-links/ShareLinks.tsx
+index 4b830b6..68cf94d 100644
+--- a/src/course-about/course-sidebar/sidebar-social/SocialLinks.tsx
++++ b/src/generic/share-links/ShareLinks.tsx
+@@ -1,19 +1,20 @@
+ import { Icon, Hyperlink } from '@openedx/paragon';
+ 
+-import type { SocialLink } from './types';
++import type { ShareLink } from './types';
+ 
+-const SocialLinks = ({ socialLinks }: { socialLinks: SocialLink[] }) => (
++/** Renders share controls in the Module's canonical order. */
++const ShareLinks = ({ links }: { links: ShareLink[] }) => (
+   <>
+-    {socialLinks.map((link) => (
++    {links.map((link) => (
+       <Hyperlink key={link.id} destination={link.destination}>
+         <Icon
+           src={link.icon}
+           screenReaderText={link.screenReaderText}
+           size="lg"
+         />
+       </Hyperlink>
+     ))}
+   </>
+ );
+ 
+-export default SocialLinks;
++export default ShareLinks;
+diff --git a/src/course-about/course-sidebar/sidebar-social/SidebarSocial.tsx b/src/course-about/course-sidebar/sidebar-social/SidebarSocial.tsx
+index 9653b3a..2b635c9 100644
+--- a/src/course-about/course-sidebar/sidebar-social/SidebarSocial.tsx
++++ b/src/course-about/course-sidebar/sidebar-social/SidebarSocial.tsx
+@@ -1,40 +1,61 @@
+-import { useMemo } from 'react';
+ import {
+   Tooltip, OverlayTrigger, Card,
+ } from '@openedx/paragon';
+-import { useIntl } from '@openedx/frontend-base';
++import { getSiteConfig, useIntl } from '@openedx/frontend-base';
+ 
++import { getStringConfig } from '@src/config';
+ import type { CourseAboutData } from '@src/course-about/types';
++import { CURRENT_PAGE_SHARE_TARGET, getShareLinks, type ShareTarget } from '@src/generic/share-links';
+ import CourseAboutSidebarSocialSlot from '@src/slots/CourseAboutSidebarSocialSlot';
+-import { getSocialLinks } from './utils';
++
+ import messages from './messages';
+ 
+-const SidebarSocial = ({ courseAboutData }: { courseAboutData: CourseAboutData }) => {
++const SidebarSocial = ({
++  courseAboutData,
++  shareTarget = CURRENT_PAGE_SHARE_TARGET,
++}: {
++  courseAboutData: CourseAboutData;
++  shareTarget?: ShareTarget;
++}) => {
+   const intl = useIntl();
+ 
+-  const socialLinks = useMemo(
+-    () => getSocialLinks(intl).map((link) => ({
+-      ...link,
+-      destination: link.destination(courseAboutData),
+-    })),
+-    [courseAboutData, intl],
+-  );
++  // Re-read the current page URL on each render to pick up changes to its #fragment.
++  const links = getShareLinks({
++    twitterLabel: intl.formatMessage(messages.socialSharingTwitter),
++    facebookLabel: intl.formatMessage(messages.socialSharingFacebook),
++    emailLabel: intl.formatMessage(messages.socialSharingEmail),
++    twitterText: url => intl.formatMessage(messages.socialSharingTwitterText, {
++      courseNumber: courseAboutData.displayNumberWithDefault,
++      courseName: courseAboutData.name,
++      platformTwitter: getStringConfig('COURSE_ABOUT_TWITTER_ACCOUNT'),
++      url,
++    }),
++    emailSubject: intl.formatMessage(messages.socialSharingEmailSubject, {
++      siteName: getSiteConfig().siteName,
++    }),
++    emailBody: url => intl.formatMessage(messages.socialSharingEmailBody, {
++      courseNumber: courseAboutData.displayNumberWithDefault,
++      courseName: courseAboutData.name,
++      siteName: getSiteConfig().siteName,
++      url,
++    }),
++  }, shareTarget);
+ 
+   return (
+     <OverlayTrigger
+       placement="top"
+       overlay={(
+         <Tooltip id="tooltip-top">
+           {intl.formatMessage(messages.socialSharingTooltip)}
+         </Tooltip>
+       )}
+     >
+       <header>
+-        <CourseAboutSidebarSocialSlot socialLinks={socialLinks} />
++        <CourseAboutSidebarSocialSlot socialLinks={links} shareTarget={shareTarget} />
+         <Card.Divider />
+       </header>
+     </OverlayTrigger>
+   );
+ };
+ 
+ export default SidebarSocial;
+diff --git a/src/slots/CourseAboutSidebarSlot/index.tsx b/src/slots/CourseAboutSidebarSlot/index.tsx
+index ddd052a..0c4a9f0 100644
+--- a/src/slots/CourseAboutSidebarSlot/index.tsx
++++ b/src/slots/CourseAboutSidebarSlot/index.tsx
+@@ -1,21 +1,28 @@
+ import { Slot } from '@openedx/frontend-base';
+ 
+ import CourseSidebar from '@src/course-about/course-sidebar/CourseSidebar';
+ import type { CourseAboutData } from '@src/course-about/types';
++import { CURRENT_PAGE_SHARE_TARGET, type ShareTarget } from '@src/generic/share-links';
+ 
+ export interface CourseAboutSidebarSlotProps {
+   courseAboutData: CourseAboutData;
++  /** Share policy for this render, forwarded so customizers can honour it. */
++  shareTarget?: ShareTarget;
+ }
+ 
+-const CourseAboutSidebarSlot = ({ courseAboutData }: CourseAboutSidebarSlotProps) => (
++const CourseAboutSidebarSlot = ({
++  courseAboutData,
++  shareTarget = CURRENT_PAGE_SHARE_TARGET,
++}: CourseAboutSidebarSlotProps) => (
+   <Slot
+     id="org.openedx.frontend.slot.catalog.courseAboutSidebar.v1"
+     courseAboutData={courseAboutData}
++    shareTarget={shareTarget}
+   >
+     <aside>
+-      <CourseSidebar courseAboutData={courseAboutData} />
++      <CourseSidebar courseAboutData={courseAboutData} shareTarget={shareTarget} />
+     </aside>
+   </Slot>
+ );
+ 
+ export default CourseAboutSidebarSlot;
+diff --git a/src/course-about/course-sidebar/CourseSidebar.tsx b/src/course-about/course-sidebar/CourseSidebar.tsx
+index 1d447de..714ea7e 100644
+--- a/src/course-about/course-sidebar/CourseSidebar.tsx
++++ b/src/course-about/course-sidebar/CourseSidebar.tsx
+@@ -1,16 +1,23 @@
+ import { Card } from '@openedx/paragon';
+ 
++import type { ShareTarget } from '@src/generic/share-links';
++
+ import SidebarSocial from './sidebar-social/SidebarSocial';
+ import SidebarDetails from './sidebar-details/SidebarDetails';
+ import type { CourseAboutData } from '../types';
+ 
+-const CourseSidebar = ({ courseAboutData }: { courseAboutData: CourseAboutData }) => (
++const CourseSidebar = ({ courseAboutData, shareTarget }: {
++  courseAboutData: CourseAboutData;
++  shareTarget?: ShareTarget;
++}) => (
+   <Card>
+     <Card.Section className="p-0">
+-      <SidebarSocial courseAboutData={courseAboutData} />
++      {shareTarget?.kind !== 'hidden' && (
++        <SidebarSocial courseAboutData={courseAboutData} shareTarget={shareTarget} />
++      )}
+       <SidebarDetails courseAboutData={courseAboutData} />
+     </Card.Section>
+   </Card>
+ );
+ 
+ export default CourseSidebar;
+diff --git a/src/slots/CourseAboutSidebarSocialSlot/index.tsx b/src/slots/CourseAboutSidebarSocialSlot/index.tsx
+index 59fc15a..47747ac 100644
+--- a/src/slots/CourseAboutSidebarSocialSlot/index.tsx
++++ b/src/slots/CourseAboutSidebarSocialSlot/index.tsx
+@@ -1,54 +1,59 @@
+ import { Stack } from '@openedx/paragon';
+ import {
+   Slot,
+   useIntl,
+   useSlotContext,
+   useWidgets,
+   useWidgetOptions,
+ } from '@openedx/frontend-base';
+ 
+-import SocialLinks from '@src/course-about/course-sidebar/sidebar-social/SocialLinks';
+ import messages from '@src/course-about/course-sidebar/sidebar-social/messages';
+-import type { SocialLink } from '@src/course-about/course-sidebar/sidebar-social/types';
++import { ShareLinks, type ShareLink, type ShareTarget } from '@src/generic/share-links';
+ 
+ export interface CourseAboutSidebarSocialSlotProps {
+-  socialLinks: SocialLink[];
++  socialLinks: ShareLink[];
++  /** Share policy for this render, forwarded so customizers can honour it. */
++  shareTarget?: ShareTarget;
+ }
+ 
+ const SocialStackLayout = () => {
+   const intl = useIntl();
+   const widgets = useWidgets();
+   return (
+     <Stack
+       className="justify-content-center my-3"
+       direction="horizontal"
+       gap={4}
+       aria-label={intl.formatMessage(messages.socialSharingOptionsAriaLabel)}
+     >
+       {widgets}
+     </Stack>
+   );
+ };
+ 
+ const DefaultSocialLinksWidget = () => {
+   const { socialLinks } = useSlotContext() as unknown as CourseAboutSidebarSocialSlotProps;
+   const options = useWidgetOptions() as {
+-    socialLinks?: SocialLink[] | ((current: SocialLink[]) => SocialLink[]);
++    socialLinks?: ShareLink[] | ((current: ShareLink[]) => ShareLink[]);
+   };
+   const resolved = typeof options.socialLinks === 'function'
+     ? options.socialLinks(socialLinks)
+     : options.socialLinks ?? socialLinks;
+-  return <SocialLinks socialLinks={resolved} />;
++  return <ShareLinks links={resolved} />;
+ };
+ 
+-const CourseAboutSidebarSocialSlot = ({ socialLinks }: CourseAboutSidebarSocialSlotProps) => (
++const CourseAboutSidebarSocialSlot = ({
++  socialLinks,
++  shareTarget,
++}: CourseAboutSidebarSocialSlotProps) => (
+   <Slot
+     id="org.openedx.frontend.slot.catalog.courseAboutSidebarSocial.v1"
+     layout={SocialStackLayout}
+     socialLinks={socialLinks}
++    shareTarget={shareTarget}
+   >
+     <DefaultSocialLinksWidget />
+   </Slot>
+ );
+ 
+ export default CourseAboutSidebarSocialSlot;
+diff --git a/src/index.ts b/src/index.ts
+index f571da1..7d689a5 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -1,50 +1,51 @@
+ export { default as catalogApp } from './app';
+ export { default as catalogRoutes } from './routes';
+ 
+ export type { HomePromoVideoButtonSlotProps } from './slots/HomePromoVideoSlots/HomePromoVideoButtonSlot';
+ export type { HomePromoVideoModalSlotProps } from './slots/HomePromoVideoSlots/HomePromoVideoModalSlot';
+ export type { HomePromoVideoModalContentSlotProps } from './slots/HomePromoVideoSlots/HomePromoVideoModalContentSlot';
+ export type { HomeCourseCardSlotProps } from './slots/HomeCourseCardSlot';
+ export type { HomePathwayCardSlotProps } from './slots/HomePathwayCardSlot';
++export type { ShareLink, ShareTarget } from './generic/share-links';
+ export type { CourseAboutIntroSlotProps } from './slots/CourseAboutIntroSlot';
+ export type { CourseAboutCourseMediaSlotProps } from './slots/CourseAboutCourseMediaSlot';
+ export type { CourseAboutOverviewSlotProps } from './slots/CourseAboutOverviewSlot';
+ export type { CourseAboutSidebarSlotProps } from './slots/CourseAboutSidebarSlot';
+ export type { CourseAboutIntroVideoButtonSlotProps } from './slots/CourseAboutIntroVideoSlots/CourseAboutIntroVideoButtonSlot';
+ export type { CourseAboutIntroVideoModalSlotProps } from './slots/CourseAboutIntroVideoSlots/CourseAboutIntroVideoModalSlot';
+ export type { CourseAboutIntroVideoModalContentSlotProps } from './slots/CourseAboutIntroVideoSlots/CourseAboutIntroVideoModalContentSlot';
+ export type { CourseAboutSidebarSocialSlotProps } from './slots/CourseAboutSidebarSocialSlot';
+ export type { CourseAboutSidebarCoursePriceSlotProps } from './slots/CourseAboutSidebarCoursePriceSlot';
+ export type { CourseAboutCourseImageSlotProps } from './slots/CourseAboutCourseImageSlot';
+ export type { CourseAboutEnrollmentButtonSlotProps } from './slots/CourseAboutEnrollmentButtonSlot';
+ export type {
+   CatalogIntroSlotProps, CourseCatalogIntroSlotProps,
+ } from './slots/CatalogIntroSlot';
+ export type {
+   CatalogSearchFieldSlotProps, CourseCatalogSearchFieldSlotProps,
+ } from './slots/CatalogSearchFieldSlot';
+ export type {
+   CatalogDataTableSlotProps, CourseCatalogDataTableSlotProps,
+ } from './slots/CourseCatalogDataTableSlots/CatalogDataTableSlot';
+ export type {
+   CatalogDataTableControlBarSlotProps, CourseCatalogDataTableControlBarSlotProps,
+ } from './slots/CourseCatalogDataTableSlots/CatalogDataTableControlBarSlot';
+ export type {
+   CatalogDataTableCardViewSlotProps, CourseCatalogDataTableCardViewSlotProps,
+ } from './slots/CourseCatalogDataTableSlots/CatalogDataTableCardViewSlot';
+ export type {
+   CatalogDataTableCourseCardSlotProps, CourseCatalogDataTableCourseCardSlotProps,
+ } from './slots/CourseCatalogDataTableSlots/CatalogDataTableCardViewSlot/CatalogDataTableCourseCardSlot';
+ export type { CatalogDataTablePathwayCardSlotProps } from './slots/CourseCatalogDataTableSlots/CatalogDataTableCardViewSlot/CatalogDataTablePathwayCardSlot';
+ 
+ export type {
+   CatalogSearchParams,
+   CatalogSearchResponse,
+   CourseListSearchParams,
+   CourseListSearchResponse,
+   DataTableParams,
+ } from './data/catalog-search/types';
+ export type {
+   TableColumn,
+   TableColumnFilterChoice,
+ } from './slots/CourseCatalogDataTableSlots/CatalogDataTableSlot';
+diff --git a/src/slots/CourseAboutSidebarSlot/README.md b/src/slots/CourseAboutSidebarSlot/README.md
+index 9aea244..e7c045e 100644
+--- a/src/slots/CourseAboutSidebarSlot/README.md
++++ b/src/slots/CourseAboutSidebarSlot/README.md
+@@ -1,167 +1,168 @@
+ # Course About Sidebar Slot
+ 
+ ### Slot ID: `org.openedx.frontend.slot.catalog.courseAboutSidebar.v1`
+ 
+ ### Slot Props
+ 
+ * `courseAboutData: CourseAboutData` — the full course-about data object (id, name, start/end dates, enrollment details, media, pricing, prerequisites, and other course metadata).
++* `shareTarget?: ShareTarget` — where sharing points for this render: `{ kind: 'current-page' }` shares the current URL, `{ kind: 'url', href }` shares an explicit page, and `{ kind: 'hidden' }` means no target is available so sharing is not offered.
+ 
+ ## Description
+ 
+ This slot is used to replace/modify/hide the entire Course about page sidebar.
+ 
+ ## Examples
+ 
+ ### Default content
+ 
+ ![Course about page sidebar slot with default content](./images/screenshot_default.png)
+ 
+ ### Wrapped with a red border (custom layout)
+ 
+ ![Course about sidebar wrapped in a dashed red border](./images/screenshot_custom_wrap.png)
+ 
+ To keep the default content but wrap it in extra markup, replace the slot's **layout** (not its widget). The layout receives the widget list — which includes the synthetic `defaultContent` — and can render it inside anything.
+ 
+ ```diff
+ -import { EnvironmentTypes, SiteConfig, ... } from '@openedx/frontend-base';
+ +import { EnvironmentTypes, LayoutOperationTypes, SiteConfig, useWidgets, ... } from '@openedx/frontend-base';
+ 
+  import { catalogApp } from './src';
+ 
+  import '@openedx/frontend-base/shell/style';
+ 
+ +const BorderedLayout = () => {
+ +  const widgets = useWidgets();
+ +  return <div style={{ border: 'thick dashed red' }}>{widgets}</div>;
+ +};
+ +
+  const siteConfig: SiteConfig = {
+    // ...
+    apps: [
+      // ...
+      {
+        ...catalogApp,
+ +      slots: [
+ +        {
+ +          slotId: 'org.openedx.frontend.slot.catalog.courseAboutSidebar.v1',
+ +          op: LayoutOperationTypes.REPLACE,
+ +          component: BorderedLayout,
+ +        },
+ +      ],
+      },
+    ],
+  };
+ ```
+ 
+ ### Replaced with a simple custom component
+ 
+ ![🪧 in Course about page sidebar slot](./images/screenshot_custom_simple.png)
+ 
+ Add the following to your site config to replace the Course about page sidebar entirely (in this case with a centered "🪧" `h1` tag). The diff below is against this app's `site.config.dev.tsx`.
+ 
+ ```diff
+ -import { EnvironmentTypes, SiteConfig, ... } from '@openedx/frontend-base';
+ +import { EnvironmentTypes, WidgetOperationTypes, SiteConfig, ... } from '@openedx/frontend-base';
+ 
+  const siteConfig: SiteConfig = {
+    // ...
+    apps: [
+      // ...
+      {
+        ...catalogApp,
+ +      slots: [
+ +        {
+ +          slotId: 'org.openedx.frontend.slot.catalog.courseAboutSidebar.v1',
+ +          id: 'customCourseAboutSidebar',
+ +          op: WidgetOperationTypes.REPLACE,
+ +          relatedId: 'defaultContent',
+ +          element: <h1 style={{ textAlign: 'center' }}>🪧</h1>,
+ +        },
+ +      ],
+      },
+    ],
+  };
+ ```
+ 
+ ### Replaced with a custom component using the slot's `courseAboutData` prop
+ 
+ ![Simplified sidebar with course info in Course about page sidebar slot](./images/screenshot_custom_with_props.png)
+ 
+ Add the following to your site config to replace the Course about page sidebar with a custom component that displays key course info in a simplified format with badges and highlights. The diff below is against this app's `site.config.dev.tsx`.
+ 
+ ```diff
+ -import { EnvironmentTypes, SiteConfig, ... } from '@openedx/frontend-base';
+ +import { EnvironmentTypes, WidgetOperationTypes, SiteConfig, ... } from '@openedx/frontend-base';
+ 
+ -import { catalogApp } from './src';
+ +import { catalogApp, type CourseAboutSidebarSlotProps } from './src';
+ 
+ +import { Card, Badge, Stack, Chip } from '@openedx/paragon';
+ +
+  import '@openedx/frontend-base/shell/style';
+ 
+ +const customSidebar = ({ courseAboutData }: CourseAboutSidebarSlotProps) => {
+ +  if (!courseAboutData) { return null; }
+ +  return (
+ +    <Card>
+ +      <Card.Section>
+ +        <Stack gap={3}>
+ +          <div>
+ +            <h4>{courseAboutData.name}</h4>
+ +            <p className="text-muted small">
+ +              {courseAboutData.displayOrgWithDefault}/{courseAboutData.displayNumberWithDefault}
+ +            </p>
+ +          </div>
+ +          {courseAboutData.effort && (
+ +            <Stack direction="horizontal" gap={2}>
+ +              <strong>Effort:</strong> {courseAboutData.effort}
+ +            </Stack>
+ +          )}
+ +          {courseAboutData.pacing && (
+ +            <Stack direction="horizontal" gap={2}>
+ +              <strong>Pacing:</strong> <Badge>{courseAboutData.pacing}</Badge>
+ +            </Stack>
+ +          )}
+ +          {courseAboutData.language && (
+ +            <Stack direction="horizontal" gap={2}>
+ +              <strong>Language:</strong> <Chip>{courseAboutData.language}</Chip>
+ +            </Stack>
+ +          )}
+ +          {courseAboutData.start && (
+ +            <Stack direction="horizontal" gap={2}>
+ +              <strong>Start Date:</strong> {courseAboutData.startDisplay || courseAboutData.start}
+ +            </Stack>
+ +          )}
+ +          {courseAboutData.coursePrice && (
+ +            <Stack direction="horizontal" gap={2}>
+ +              <strong>Price:</strong> <Badge variant="success">{courseAboutData.coursePrice}</Badge>
+ +            </Stack>
+ +          )}
+ +          {courseAboutData.canEnroll && (
+ +            <Badge>Enrollment Available</Badge>
+ +          )}
+ +        </Stack>
+ +      </Card.Section>
+ +    </Card>
+ +  );
+ +};
+ +
+  const siteConfig: SiteConfig = {
+    // ...
+    apps: [
+      // ...
+      {
+        ...catalogApp,
+ +      slots: [
+ +        {
+ +          slotId: 'org.openedx.frontend.slot.catalog.courseAboutSidebar.v1',
+ +          id: 'customCourseAboutSidebar',
+ +          op: WidgetOperationTypes.REPLACE,
+ +          relatedId: 'defaultContent',
+ +          component: customSidebar,
+ +        },
+ +      ],
+      },
+    ],
+  };
+ ```
+diff --git a/src/slots/CourseAboutSidebarSocialSlot/README.md b/src/slots/CourseAboutSidebarSocialSlot/README.md
+index 2cbd85d..8e4a0ed 100644
+--- a/src/slots/CourseAboutSidebarSocialSlot/README.md
++++ b/src/slots/CourseAboutSidebarSocialSlot/README.md
+@@ -1,319 +1,322 @@
+ # Course About Sidebar Social Slot
+ 
+ ### Slot ID: `org.openedx.frontend.slot.catalog.courseAboutSidebarSocial.v1`
+ 
+ ### Slot Props
+ 
+-* `socialLinks: SocialLink[]` — the default set of social sharing links to render.
++* `socialLinks: ShareLink[]` — the default set of social sharing links to render.
++* `shareTarget?: ShareTarget` — where sharing points for this render: `{ kind: 'current-page' }` shares the current URL, `{ kind: 'url', href }` shares an explicit page, and `{ kind: 'hidden' }` means no target is available so sharing is not offered.
+ 
+ ### Widget Options
+ 
+ The slot's default widget (id `defaultContent`) reads `useWidgetOptions()` so customizers can override the rendered list without replacing the widget itself:
+ 
+-* `socialLinks?: SocialLink[] | ((current: SocialLink[]) => SocialLink[])` — either a full replacement array, or a function that receives the current list and returns a new one (mirrors the legacy `PLUGIN_OPERATIONS.Modify` shape).
++* `socialLinks?: ShareLink[] | ((current: ShareLink[]) => ShareLink[])` — either a full replacement array, or a function that receives the current list and returns a new one (mirrors the legacy `PLUGIN_OPERATIONS.Modify` shape).
+ 
+-Where `SocialLink` is:
++Where `ShareLink` is (importable from `@openedx/frontend-app-catalog`):
+ 
+ ```ts
+-interface SocialLink {
++interface ShareLink {
+   id: string;
+   destination: string;
+   icon: typeof Icon;         // paragon Icon component
+   screenReaderText: string;
+ }
+ ```
+ 
++`shareTarget` is the `ShareTarget` union exported from `@openedx/frontend-app-catalog` as well.
++
+ ## Description
+ 
+ This slot is used to replace/modify/hide the entire Course about page sidebar social links.
+ 
+ ## Examples
+ 
+ ### Default content
+ 
+ ![Course about page sidebar social slot with default content](./images/screenshot_default.png)
+ 
+ ### Wrapped with a red border (custom layout)
+ 
+ ![Sidebar social wrapped in a dashed red border](./images/screenshot_custom_wrap.png)
+ 
+ To keep the default content but wrap it in extra markup, replace the slot's **layout**. Because this slot's default layout is a horizontal `Stack` (not just `<>{widgets}</>`), the custom layout has to reproduce the Stack to preserve the horizontal arrangement of the icons.
+ 
+ ```diff
+ -import { EnvironmentTypes, SiteConfig, ... } from '@openedx/frontend-base';
+ +import { EnvironmentTypes, LayoutOperationTypes, SiteConfig, useWidgets, ... } from '@openedx/frontend-base';
+ 
+  import { catalogApp } from './src';
+ 
+ +import { Stack } from '@openedx/paragon';
+ +
+  import '@openedx/frontend-base/shell/style';
+ 
+ +const BorderedSocialLayout = () => {
+ +  const widgets = useWidgets();
+ +  return (
+ +    <Stack
+ +      className="justify-content-center my-3"
+ +      direction="horizontal"
+ +      gap={4}
+ +      style={{ border: 'thick dashed red' }}
+ +    >
+ +      {widgets}
+ +    </Stack>
+ +  );
+ +};
+ +
+  const siteConfig: SiteConfig = {
+    // ...
+    apps: [
+      // ...
+      {
+        ...catalogApp,
+ +      slots: [
+ +        {
+ +          slotId: 'org.openedx.frontend.slot.catalog.courseAboutSidebarSocial.v1',
+ +          op: LayoutOperationTypes.REPLACE,
+ +          component: BorderedSocialLayout,
+ +        },
+ +      ],
+      },
+    ],
+  };
+ ```
+ 
+ ### Replaced with a simple custom component
+ 
+ ![🔗 in Course about page sidebar social slot](./images/screenshot_custom_simple.png)
+ 
+ Add the following to your site config to replace the sidebar social links entirely (in this case with a centered "🔗" `h1` tag).
+ 
+ ```diff
+ -import { EnvironmentTypes, SiteConfig, ... } from '@openedx/frontend-base';
+ +import { EnvironmentTypes, WidgetOperationTypes, SiteConfig, ... } from '@openedx/frontend-base';
+ 
+  const siteConfig: SiteConfig = {
+    // ...
+    apps: [
+      // ...
+      {
+        ...catalogApp,
+ +      slots: [
+ +        {
+ +          slotId: 'org.openedx.frontend.slot.catalog.courseAboutSidebarSocial.v1',
+ +          id: 'customCourseAboutSidebarSocial',
+ +          op: WidgetOperationTypes.REPLACE,
+ +          relatedId: 'defaultContent',
+ +          element: <h1 style={{ textAlign: 'center' }}>🔗</h1>,
+ +        },
+ +      ],
+      },
+    ],
+  };
+ ```
+ 
+ ### Add arbitrary widgets before and after the defaults
+ 
+ ![Sidebar social slot with 🌜 before and 🌛 after the defaults](./images/screenshot_custom_before_after.png)
+ 
+-Because the default layout renders every widget inside the same horizontal `Stack`, `PREPEND` and `APPEND` operations land additional **widgets** adjacent to the default `<SocialLinks>`. Use this when you want to add arbitrary components (not `SocialLink`-shaped entries) alongside the defaults.
++Because the default layout renders every widget inside the same horizontal `Stack`, `PREPEND` and `APPEND` operations land additional **widgets** adjacent to the default `<ShareLinks>`. Use this when you want to add arbitrary components (not `ShareLink`-shaped entries) alongside the defaults.
+ 
+ ```diff
+ -import { EnvironmentTypes, SiteConfig, ... } from '@openedx/frontend-base';
+ +import { EnvironmentTypes, WidgetOperationTypes, SiteConfig, ... } from '@openedx/frontend-base';
+ 
+  const siteConfig: SiteConfig = {
+    // ...
+    apps: [
+      // ...
+      {
+        ...catalogApp,
+ +      slots: [
+ +        {
+ +          slotId: 'org.openedx.frontend.slot.catalog.courseAboutSidebarSocial.v1',
+ +          id: 'moonLeft',
+ +          op: WidgetOperationTypes.PREPEND,
+ +          element: <span>🌜</span>,
+ +        },
+ +        {
+ +          slotId: 'org.openedx.frontend.slot.catalog.courseAboutSidebarSocial.v1',
+ +          id: 'moonRight',
+ +          op: WidgetOperationTypes.APPEND,
+ +          element: <span>🌛</span>,
+ +        },
+ +      ],
+      },
+    ],
+  };
+ ```
+ 
+ ### Replace the entire social links list via widget options
+ 
+ ![Sidebar social slot with a replaced socialLinks list](./images/screenshot_custom_options_replace.png)
+ 
+-Use `WidgetOperationTypes.OPTIONS` against `defaultContent` to hand the default widget a new `socialLinks` array. The default `<SocialLinks>` renders your list instead of the caller-provided one.
++Use `WidgetOperationTypes.OPTIONS` against `defaultContent` to hand the default widget a new `socialLinks` array. The default `<ShareLinks>` renders your list instead of the caller-provided one.
+ 
+ ```diff
+ -import { EnvironmentTypes, SiteConfig, ... } from '@openedx/frontend-base';
+ +import { EnvironmentTypes, WidgetOperationTypes, SiteConfig, ... } from '@openedx/frontend-base';
+ 
+  import { catalogApp } from './src';
+ 
+ +import {
+ +  BsGithub,
+ +  BsLinkedin,
+ +  BsPlaystation,
+ +} from '@openedx/paragon/icons';
+ +
+  import '@openedx/frontend-base/shell/style';
+ 
+  const siteConfig: SiteConfig = {
+    // ...
+    apps: [
+      // ...
+      {
+        ...catalogApp,
+ +      slots: [
+ +        {
+ +          slotId: 'org.openedx.frontend.slot.catalog.courseAboutSidebarSocial.v1',
+ +          op: WidgetOperationTypes.OPTIONS,
+ +          relatedId: 'defaultContent',
+ +          options: {
+ +            socialLinks: [
+ +              {
+ +                id: 'linkedin',
+ +                destination: 'https://linkedin.com/share',
+ +                icon: BsLinkedin,
+ +                screenReaderText: 'Share on LinkedIn',
+ +              },
+ +              {
+ +                id: 'playstation',
+ +                destination: 'https://playstation.com',
+ +                icon: BsPlaystation,
+ +                screenReaderText: 'Share on Playstation',
+ +              },
+ +              {
+ +                id: 'github',
+ +                destination: 'https://github.com',
+ +                icon: BsGithub,
+ +                screenReaderText: 'Share on GitHub',
+ +              },
+ +            ],
+ +          },
+ +        },
+ +      ],
+      },
+    ],
+  };
+ ```
+ 
+ ### Modify the social links list via widget options (function form)
+ 
+ The `socialLinks` option can also be a **function** that receives the current list and returns a new one — useful when you want to keep the defaults (which are computed at render time from course data) and just tweak them.
+ 
+ **Remove an item**
+ 
+ ![Sidebar social slot with one default link removed](./images/screenshot_custom_options_remove.png)
+ 
+ ```diff
+ -import { EnvironmentTypes, SiteConfig, ... } from '@openedx/frontend-base';
+ +import { EnvironmentTypes, WidgetOperationTypes, SiteConfig, ... } from '@openedx/frontend-base';
+ 
+  const siteConfig: SiteConfig = {
+    // ...
+    apps: [
+      // ...
+      {
+        ...catalogApp,
+ +      slots: [
+ +        {
+ +          slotId: 'org.openedx.frontend.slot.catalog.courseAboutSidebarSocial.v1',
+ +          op: WidgetOperationTypes.OPTIONS,
+ +          relatedId: 'defaultContent',
+ +          options: {
+ +            socialLinks: (current) => current.filter((link) => link.id !== 'facebook'),
+ +          },
+ +        },
+ +      ],
+      },
+    ],
+  };
+ ```
+ 
+ **Prepend an item**
+ 
+ ![Sidebar social slot with a LinkedIn link prepended to the defaults](./images/screenshot_custom_options_prepend.png)
+ 
+ ```diff
+ -import { EnvironmentTypes, SiteConfig, ... } from '@openedx/frontend-base';
+ +import { EnvironmentTypes, WidgetOperationTypes, SiteConfig, ... } from '@openedx/frontend-base';
+ 
+ +import { BsLinkedin } from '@openedx/paragon/icons';
+ +
+  const siteConfig: SiteConfig = {
+    // ...
+    apps: [
+      // ...
+      {
+        ...catalogApp,
+ +      slots: [
+ +        {
+ +          slotId: 'org.openedx.frontend.slot.catalog.courseAboutSidebarSocial.v1',
+ +          op: WidgetOperationTypes.OPTIONS,
+ +          relatedId: 'defaultContent',
+ +          options: {
+ +            socialLinks: (current) => [
+ +              {
+ +                id: 'linkedin',
+ +                destination: 'https://linkedin.com/share',
+ +                icon: BsLinkedin,
+ +                screenReaderText: 'Share on LinkedIn',
+ +              },
+ +              ...current,
+ +            ],
+ +          },
+ +        },
+ +      ],
+      },
+    ],
+  };
+ ```
+ 
+ **Append an item**
+ 
+ ![Sidebar social slot with a GitHub link appended to the defaults](./images/screenshot_custom_options_append.png)
+ 
+ ```diff
+ -import { EnvironmentTypes, SiteConfig, ... } from '@openedx/frontend-base';
+ +import { EnvironmentTypes, WidgetOperationTypes, SiteConfig, ... } from '@openedx/frontend-base';
+ 
+ +import { BsGithub } from '@openedx/paragon/icons';
+ +
+  const siteConfig: SiteConfig = {
+    // ...
+    apps: [
+      // ...
+      {
+        ...catalogApp,
+ +      slots: [
+ +        {
+ +          slotId: 'org.openedx.frontend.slot.catalog.courseAboutSidebarSocial.v1',
+ +          op: WidgetOperationTypes.OPTIONS,
+ +          relatedId: 'defaultContent',
+ +          options: {
+ +            socialLinks: (current) => [
+ +              ...current,
+ +              {
+ +                id: 'github',
+ +                destination: 'https://github.com',
+ +                icon: BsGithub,
+ +                screenReaderText: 'Share on GitHub',
+ +              },
+ +            ],
+ +          },
+ +        },
+ +      ],
+      },
+    ],
+  };
+ ```
+ 
+diff --git a/src/generic/share-links/__tests__/shareLinks.test.tsx b/src/generic/share-links/__tests__/shareLinks.test.tsx
+new file mode 100644
+index 0000000..f470904
+--- /dev/null
++++ b/src/generic/share-links/__tests__/shareLinks.test.tsx
+@@ -0,0 +1,266 @@
++import { render, screen, within } from '@testing-library/react';
++import { IntlProvider, getSiteConfig, setSiteConfig } from '@openedx/frontend-base';
++import {
++  BsFacebook as BsFacebookIcon,
++  BsTwitterX as BsTwitterXIcon,
++  Email as EmailIcon,
++} from '@openedx/paragon/icons';
++
++import { ShareLinks, getShareLinks, resolveShareTarget } from '..';
++import type { ShareCopy } from '..';
++
++/** Paragon's link and icon read intl; the Module's own functions do not. */
++const renderLinks = (links: Parameters<typeof ShareLinks>[0]['links']) => render(
++  <IntlProvider locale="en"><ShareLinks links={links} /></IntlProvider>,
++);
++
++const realSiteConfig = getSiteConfig();
++
++const makeCopy = (overrides: Partial<ShareCopy> = {}): ShareCopy => ({
++  twitterLabel: 'Tweet that you enrolled',
++  facebookLabel: 'Post a Facebook message',
++  emailLabel: 'Email someone',
++  twitterText: jest.fn((url: string) => `Look at this course ${url} now!`),
++  emailSubject: 'A course for you',
++  emailBody: jest.fn((url: string) => `I enrolled, see ${url}`),
++  ...overrides,
++});
++
++describe('share-links', () => {
++  beforeEach(() => {
++    window.history.replaceState(null, '', '/catalog/courses/course-1/about');
++  });
++
++  afterEach(() => {
++    setSiteConfig(realSiteConfig);
++  });
++
++  describe('getShareLinks', () => {
++    it('builds the three links in canonical order with stable ids and icons', () => {
++      const copy = makeCopy();
++
++      const links = getShareLinks(copy, { kind: 'current-page' });
++
++      expect(links.map((link) => link.id)).toEqual(['twitter', 'facebook', 'email']);
++      expect(links.map((link) => link.icon)).toEqual([BsTwitterXIcon, BsFacebookIcon, EmailIcon]);
++      expect(links.map((link) => link.screenReaderText)).toEqual([
++        copy.twitterLabel, copy.facebookLabel, copy.emailLabel,
++      ]);
++    });
++
++    it('encodes each interpolated value exactly once', () => {
++      const href = 'https://example.com/courses/1/about?a=1&b=2';
++      const copy = makeCopy({ emailSubject: 'Subject & more' });
++
++      const links = getShareLinks(copy, { kind: 'url', href });
++      const [twitter, facebook, email] = links;
++
++      expect(twitter.destination).toBe(
++        `https://twitter.com/intent/tweet?text=${encodeURIComponent(`Look at this course ${href} now!`)}`,
++      );
++      expect(facebook.destination).toBe(
++        `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(href)}`,
++      );
++      expect(email.destination).toBe(
++        `mailto:?subject=${encodeURIComponent('Subject & more')}&body=${encodeURIComponent(`I enrolled, see ${href}`)}`,
++      );
++
++      // Decoding returns the original copy, so nothing was encoded twice.
++      expect(new URL(twitter.destination).searchParams.get('text')).toBe(`Look at this course ${href} now!`);
++      expect(new URL(facebook.destination).searchParams.get('u')).toBe(href);
++      expect(new URL(email.destination).searchParams.get('subject')).toBe('Subject & more');
++      expect(new URL(email.destination).searchParams.get('body')).toBe(`I enrolled, see ${href}`);
++    });
++
++    it('builds every destination from the same resolved url', () => {
++      const href = 'https://example.com/courses/1/about';
++      const copy = makeCopy();
++
++      const links = getShareLinks(copy, { kind: 'url', href });
++      const [twitter, facebook, email] = links;
++
++      expect(copy.twitterText).toHaveBeenCalledWith(href);
++      expect(copy.emailBody).toHaveBeenCalledWith(href);
++      expect(new URL(twitter.destination).searchParams.get('text')).toBe(`Look at this course ${href} now!`);
++      expect(new URL(facebook.destination).searchParams.get('u')).toBe(href);
++      expect(new URL(email.destination).searchParams.get('body')).toBe(`I enrolled, see ${href}`);
++    });
++
++    it('reads the current page fresh on every call, including the hash', () => {
++      const copy = makeCopy();
++      const facebookHref = (links: ReturnType<typeof getShareLinks>) => new URL(links[1].destination)
++        .searchParams.get('u');
++
++      const first = getShareLinks(copy, { kind: 'current-page' });
++      expect(facebookHref(first)).toBe(window.location.href);
++
++      window.history.replaceState(null, '', '/catalog/courses/course-1/about#credentials');
++      const second = getShareLinks(copy, { kind: 'current-page' });
++      const secondHref = facebookHref(second);
++
++      expect(secondHref).toBe(window.location.href);
++      expect(secondHref).toContain('#credentials');
++      expect(secondHref).not.toBe(facebookHref(first));
++      expect(new URL(second[0].destination).searchParams.get('text')).toContain('#credentials');
++    });
++
++    it('hides sharing without invoking any copy callback', () => {
++      const copy = makeCopy();
++
++      expect(getShareLinks(copy, { kind: 'hidden' })).toEqual([]);
++      expect(copy.twitterText).not.toHaveBeenCalled();
++      expect(copy.emailBody).not.toHaveBeenCalled();
++    });
++
++    it('hides a hand-built union href that is not an absolute http(s) URL', () => {
++      const copy = makeCopy();
++      const unusable = [
++        'javascript:alert(1)',
++        'data:text/html,<b>x</b>',
++        'ftp://example.com/x',
++        'http://[bad',
++        '/catalog/courses/1/about',
++      ];
++
++      unusable.forEach((href) => {
++        expect(getShareLinks(copy, { kind: 'url', href })).toEqual([]);
++      });
++
++      // Validation happens before any copy is composed.
++      expect(copy.twitterText).not.toHaveBeenCalled();
++      expect(copy.emailBody).not.toHaveBeenCalled();
++    });
++
++    it('hides sharing when the live location is not http(s)', () => {
++      const copy = makeCopy();
++      const descriptor = Object.getOwnPropertyDescriptor(window, 'location');
++      Object.defineProperty(window, 'location', { value: { href: 'ftp://example.com/x' }, configurable: true });
++
++      try {
++        expect(getShareLinks(copy, { kind: 'current-page' })).toEqual([]);
++      } finally {
++        if (descriptor) {
++          Object.defineProperty(window, 'location', descriptor);
++        }
++      }
++    });
++
++    it('hides sharing when there is no location', () => {
++      const copy = makeCopy();
++      const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'window');
++      Object.defineProperty(globalThis, 'window', { value: undefined, configurable: true });
++
++      try {
++        expect(getShareLinks(copy, { kind: 'current-page' })).toEqual([]);
++      } finally {
++        if (descriptor) {
++          Object.defineProperty(globalThis, 'window', descriptor);
++        }
++      }
++    });
++  });
++
++  describe('resolveShareTarget', () => {
++    it('treats an omitted target as the current page', () => {
++      expect(resolveShareTarget()).toEqual({ kind: 'current-page' });
++      expect(resolveShareTarget(undefined)).toEqual({ kind: 'current-page' });
++    });
++
++    it('accepts an absolute http(s) URL', () => {
++      expect(resolveShareTarget('https://example.com/courses/1/about'))
++        .toEqual({ kind: 'url', href: 'https://example.com/courses/1/about' });
++    });
++
++    it('keeps a fully-qualified external http(s) URL', () => {
++      expect(resolveShareTarget('https://other.example/courses/1'))
++        .toEqual({ kind: 'url', href: 'https://other.example/courses/1' });
++    });
++
++    it('resolves a site-root-relative path against the site base URL', () => {
++      expect(resolveShareTarget('/catalog/courses/1/about')).toEqual({
++        kind: 'url',
++        href: new URL('/catalog/courses/1/about', getSiteConfig().baseUrl).href,
++      });
++    });
++
++    it.each([
++      ['a backslash host', '/\\evil.com/course'],
++      ['a tab-folded host', '/\t/evil.com'],
++      ['a newline-folded host', '/\n/evil.com'],
++    ])('hides a relative path that folds into another host (%s)', (_label, value) => {
++      expect(resolveShareTarget(value)).toEqual({ kind: 'hidden' });
++    });
++
++    it('resolves root, dot and parent relative paths on the site', () => {
++      ['/', './courses/1', '../courses/1'].forEach((value) => {
++        expect(resolveShareTarget(value)).toEqual({
++          kind: 'url',
++          href: new URL(value, getSiteConfig().baseUrl).href,
++        });
++      });
++    });
++
++    it('drops tab and newline characters from a site path without changing the host', () => {
++      expect(resolveShareTarget('/catalog/courses/1\n/about')).toEqual({
++        kind: 'url',
++        href: new URL('/catalog/courses/1/about', getSiteConfig().baseUrl).href,
++      });
++    });
++
++    it('hides a site-relative path whose base URL is not http(s)', () => {
++      setSiteConfig({ ...realSiteConfig, baseUrl: 'ftp://files.example.com' });
++
++      expect(resolveShareTarget('/catalog/courses/1/about')).toEqual({ kind: 'hidden' });
++    });
++
++    it('hides a site-relative path the base URL cannot resolve', () => {
++      setSiteConfig({ ...realSiteConfig, baseUrl: '' });
++
++      expect(resolveShareTarget('/catalog/courses/1/about')).toEqual({ kind: 'hidden' });
++    });
++
++    it.each([
++      ['null', null],
++      ['an empty string', ''],
++      ['blank text', '   '],
++      ['a bare hash', '#'],
++      ['free text', 'garbage'],
++      ['a javascript URL', 'javascript:alert(1)'],
++      ['a data URL', 'data:text/html,<b>x</b>'],
++      ['a non-http scheme', 'ftp://example.com/x'],
++      ['a malformed absolute URL', 'http://[bad'],
++      ['a protocol-relative URL', '//other.example/courses/1'],
++      ['an absolute URL with an embedded tab', 'https:\t//external.example/x'],
++    ])('hides sharing for %s', (_label, value) => {
++      expect(resolveShareTarget(value)).toEqual({ kind: 'hidden' });
++    });
++  });
++
++  describe('ShareLinks', () => {
++    it('renders one labelled link per share control', () => {
++      const copy = makeCopy();
++      const links = getShareLinks(copy, { kind: 'url', href: 'https://example.com/x' });
++
++      renderLinks(links);
++
++      const anchors = screen.getAllByRole('link');
++      expect(anchors).toHaveLength(3);
++      expect(within(anchors[0]).getByText(copy.twitterLabel)).toBeInTheDocument();
++      expect(within(anchors[1]).getByText(copy.facebookLabel)).toBeInTheDocument();
++      expect(within(anchors[2]).getByText(copy.emailLabel)).toBeInTheDocument();
++      expect(anchors[0]).toHaveAttribute('href', links[0].destination);
++      expect(anchors[1]).toHaveAttribute('href', links[1].destination);
++      expect(anchors[2]).toHaveAttribute('href', links[2].destination);
++    });
++
++    it('renders nothing when there is nothing to share', () => {
++      const links = getShareLinks(makeCopy(), { kind: 'hidden' });
++
++      const { container } = render(
++        <IntlProvider locale="en"><ShareLinks links={links} /></IntlProvider>,
++      );
++
++      expect(container).toBeEmptyDOMElement();
++    });
++  });
++});
+diff --git a/src/course-about/course-sidebar/sidebar-social/__tests__/utils.test.ts b/src/course-about/course-sidebar/sidebar-social/__tests__/utils.test.ts
+deleted file mode 100644
+index 540ae67..0000000
+--- a/src/course-about/course-sidebar/sidebar-social/__tests__/utils.test.ts
++++ /dev/null
+@@ -1,258 +0,0 @@
+-import { createElement, type ReactNode } from 'react';
+-import { renderHook } from '@testing-library/react';
+-import {
+-  IntlProvider, getAppConfig, getSiteConfig, useIntl,
+-} from '@openedx/frontend-base';
+-
+-import { appId } from '@src/constants';
+-import { mockCourseAboutResponse } from '@src/__mocks__';
+-import {
+-  getEmailShareUrl,
+-  getFacebookShareUrl,
+-  getSocialLinks,
+-  getTwitterShareUrl,
+-} from '../utils';
+-import messages from '../messages';
+-
+-jest.mock('@openedx/frontend-base', () => ({
+-  ...jest.requireActual('@openedx/frontend-base'),
+-  getSiteConfig: jest.fn(),
+-  getAppConfig: jest.fn(),
+-}));
+-
+-const {
+-  getSiteConfig: actualGetSiteConfig,
+-  getAppConfig: actualGetAppConfig,
+-} = jest.requireActual('@openedx/frontend-base');
+-const mockedGetSiteConfig = getSiteConfig as jest.Mock;
+-const mockedGetAppConfig = getAppConfig as jest.Mock;
+-
+-const mockLocation = {
+-  href: 'https://example.com/course/test-course',
+-};
+-
+-Object.defineProperty(window, 'location', {
+-  value: mockLocation,
+-  writable: true,
+-});
+-
+-describe('Social Sharing Utils', () => {
+-  const wrapper = ({ children }: { children: ReactNode }) => (
+-    createElement(IntlProvider, { locale: 'en', messages: {} }, children)
+-  );
+-  const intl = renderHook(() => useIntl(), { wrapper }).result.current;
+-  let formatMessageSpy: jest.SpyInstance;
+-
+-  const createCourseData = (overrides = {}) => ({
+-    ...mockCourseAboutResponse,
+-    ...overrides,
+-  });
+-
+-  beforeEach(() => {
+-    jest.clearAllMocks();
+-    mockedGetSiteConfig.mockImplementation(actualGetSiteConfig);
+-    mockedGetAppConfig.mockImplementation(actualGetAppConfig);
+-    formatMessageSpy = jest.spyOn(intl, 'formatMessage');
+-    window.location.href = mockLocation.href;
+-  });
+-
+-  describe('getTwitterShareUrl', () => {
+-    it('generates correct Twitter share URL with course data', () => {
+-      const courseData = createCourseData({
+-        displayNumberWithDefault: 'CS101',
+-        name: 'Introduction to Computer Science',
+-      });
+-
+-      const result = getTwitterShareUrl(courseData, intl);
+-
+-      expect(result).toContain('https://twitter.com/intent/tweet?text=');
+-      expect(result).toContain(encodeURIComponent(courseData.displayNumberWithDefault));
+-      expect(result).toContain(encodeURIComponent(courseData.name));
+-      expect(result).toContain(encodeURIComponent(getAppConfig(appId).COURSE_ABOUT_TWITTER_ACCOUNT as string));
+-      expect(result).toContain(encodeURIComponent(mockLocation.href));
+-    });
+-
+-    it('calls formatMessage for Twitter text with course data', () => {
+-      const courseData = createCourseData({
+-        displayNumberWithDefault: 'CS101',
+-        name: 'Test Course',
+-      });
+-      getTwitterShareUrl(courseData, intl);
+-
+-      expect(formatMessageSpy).toHaveBeenCalledWith(
+-        messages.socialSharingTwitterText,
+-        {
+-          courseNumber: courseData.displayNumberWithDefault,
+-          courseName: courseData.name,
+-          platformTwitter: getAppConfig(appId).COURSE_ABOUT_TWITTER_ACCOUNT,
+-          url: window.location.href,
+-        },
+-      );
+-    });
+-  });
+-
+-  describe('getEmailShareUrl', () => {
+-    it('generates correct email share URL with course data', () => {
+-      const courseData = createCourseData({
+-        displayNumberWithDefault: 'MATH201',
+-        name: 'Advanced Mathematics',
+-      });
+-
+-      const result = getEmailShareUrl(courseData, intl);
+-
+-      expect(result).toContain('mailto:?subject=');
+-      expect(result).toContain('&body=');
+-      expect(result).toContain(encodeURIComponent(getSiteConfig().siteName));
+-      expect(result).toContain(encodeURIComponent(courseData.displayNumberWithDefault));
+-      expect(result).toContain(encodeURIComponent(courseData.name));
+-      expect(result).toContain(encodeURIComponent(mockLocation.href));
+-    });
+-
+-    it('calls formatMessage for email subject and body with course data', () => {
+-      const courseData = createCourseData({
+-        displayNumberWithDefault: 'MATH201',
+-        name: 'Advanced Mathematics',
+-      });
+-      getEmailShareUrl(courseData, intl);
+-
+-      expect(formatMessageSpy).toHaveBeenCalledWith(
+-        messages.socialSharingEmailSubject,
+-        { siteName: getSiteConfig().siteName },
+-      );
+-      expect(formatMessageSpy).toHaveBeenCalledWith(
+-        messages.socialSharingEmailBody,
+-        {
+-          courseNumber: courseData.displayNumberWithDefault,
+-          courseName: courseData.name,
+-          siteName: getSiteConfig().siteName,
+-          url: window.location.href,
+-        },
+-      );
+-    });
+-
+-    it('formats messages correctly with provided values', () => {
+-      const courseData = createCourseData({
+-        displayNumberWithDefault: 'CS101',
+-        name: 'Test Course',
+-      });
+-
+-      const twitterUrl = getTwitterShareUrl(courseData, intl);
+-      const emailUrl = getEmailShareUrl(courseData, intl);
+-
+-      expect(twitterUrl).toContain(encodeURIComponent(
+-        messages.socialSharingTwitterText.defaultMessage
+-          .replace('{courseNumber}', courseData.displayNumberWithDefault)
+-          .replace('{courseName}', courseData.name)
+-          .replace('{platformTwitter}', getAppConfig(appId).COURSE_ABOUT_TWITTER_ACCOUNT as string)
+-          .replace('{url}', window.location.href),
+-      ));
+-      expect(emailUrl).toContain(encodeURIComponent(
+-        messages.socialSharingEmailBody.defaultMessage
+-          .replace('{courseNumber}', courseData.displayNumberWithDefault)
+-          .replace('{courseName}', courseData.name)
+-          .replace('{siteName}', getSiteConfig().siteName)
+-          .replace('{url}', window.location.href),
+-      ));
+-    });
+-  });
+-
+-  describe('getFacebookShareUrl', () => {
+-    it('generates correct Facebook share URL', () => {
+-      const result = getFacebookShareUrl();
+-
+-      expect(result).toContain('https://www.facebook.com/sharer/sharer.php?u=');
+-      expect(result).toContain(encodeURIComponent(mockLocation.href));
+-    });
+-
+-    it('handles empty window.location.href', () => {
+-      window.location.href = '';
+-
+-      const result = getFacebookShareUrl();
+-
+-      expect(result).toBe('#');
+-    });
+-  });
+-
+-  describe('getSocialLinks', () => {
+-    it('returns array of social link configurations', () => {
+-      const result = getSocialLinks(intl);
+-
+-      expect(result).toHaveLength(3);
+-      expect(result[0].id).toBe('twitter');
+-      expect(result[1].id).toBe('facebook');
+-      expect(result[2].id).toBe('email');
+-    });
+-
+-    it('includes correct icons for each social platform', () => {
+-      const result = getSocialLinks(intl);
+-
+-      expect(result[0].icon).toBeDefined();
+-      expect(result[1].icon).toBeDefined();
+-      expect(result[2].icon).toBeDefined();
+-    });
+-
+-    it('includes screen reader text for each platform', () => {
+-      getSocialLinks(intl);
+-
+-      expect(formatMessageSpy).toHaveBeenCalledWith(messages.socialSharingTwitter);
+-      expect(formatMessageSpy).toHaveBeenCalledWith(messages.socialSharingFacebook);
+-      expect(formatMessageSpy).toHaveBeenCalledWith(messages.socialSharingEmail);
+-    });
+-  });
+-
+-  describe('Edge cases and error handling', () => {
+-    it('handles undefined course data gracefully', () => {
+-      const courseData = createCourseData({
+-        displayNumberWithDefault: undefined,
+-        name: undefined,
+-      });
+-
+-      expect(() => {
+-        getTwitterShareUrl(courseData, intl);
+-        getEmailShareUrl(courseData, intl);
+-      }).not.toThrow();
+-    });
+-
+-    it('handles empty strings in course data', () => {
+-      const courseData = createCourseData({
+-        displayNumberWithDefault: '',
+-        name: '',
+-      });
+-
+-      const twitterUrl = getTwitterShareUrl(courseData, intl);
+-      const emailUrl = getEmailShareUrl(courseData, intl);
+-
+-      expect(twitterUrl).toContain('https://twitter.com/intent/tweet?text=');
+-      expect(emailUrl).toContain('mailto:?subject=');
+-    });
+-
+-    it('handles missing config values', () => {
+-      mockedGetSiteConfig.mockReturnValue({ siteName: undefined });
+-      mockedGetAppConfig.mockReturnValue({ COURSE_ABOUT_TWITTER_ACCOUNT: undefined });
+-
+-      const courseData = createCourseData();
+-      const twitterUrl = getTwitterShareUrl(courseData, intl);
+-      const emailUrl = getEmailShareUrl(courseData, intl);
+-
+-      expect(twitterUrl).toContain('https://twitter.com/intent/tweet?text=');
+-      expect(emailUrl).toContain('mailto:?subject=');
+-    });
+-  });
+-
+-  describe('URL encoding', () => {
+-    it('properly encodes special characters in URLs', () => {
+-      const courseData = createCourseData({
+-        displayNumberWithDefault: 'CS-101 & 102',
+-        name: 'Programming & Algorithms: "Advanced" Topics',
+-      });
+-
+-      const twitterUrl = getTwitterShareUrl(courseData, intl);
+-      const emailUrl = getEmailShareUrl(courseData, intl);
+-
+-      expect(twitterUrl).toContain(encodeURIComponent(courseData.displayNumberWithDefault));
+-      expect(twitterUrl).toContain(encodeURIComponent(courseData.name));
+-      expect(emailUrl).toContain(encodeURIComponent(courseData.displayNumberWithDefault));
+-      expect(emailUrl).toContain(encodeURIComponent(courseData.name));
+-    });
+-  });
+-});
+diff --git a/src/course-about/course-sidebar/sidebar-social/__tests__/SidebarSocial.test.tsx b/src/course-about/course-sidebar/sidebar-social/__tests__/SidebarSocial.test.tsx
+index 2158d56..936f055 100644
+--- a/src/course-about/course-sidebar/sidebar-social/__tests__/SidebarSocial.test.tsx
++++ b/src/course-about/course-sidebar/sidebar-social/__tests__/SidebarSocial.test.tsx
+@@ -1,155 +1,115 @@
+ import { render, screen, waitFor } from '@testing-library/react';
+ import userEvent from '@testing-library/user-event';
+ import { getAppConfig, getSiteConfig, IntlProvider } from '@openedx/frontend-base';
+ 
+ import { appId } from '@src/constants';
+ import { mockCourseAboutResponse } from '@src/__mocks__';
+ import ActualSidebarSocial from '../SidebarSocial';
+ import messages from '../messages';
+ 
+ const mockLocation = {
+   href: 'https://example.com/course/test-course',
+   origin: 'https://example.com',
+   pathname: '/course/test-course',
+ };
+ 
+ Object.defineProperty(window, 'location', {
+   value: mockLocation,
+   writable: true,
+ });
+ 
+ const SidebarSocial = (props: React.ComponentProps<typeof ActualSidebarSocial>) => (
+   <IntlProvider locale="en"><ActualSidebarSocial {...props} /></IntlProvider>
+ );
+ 
++/** Destination shapes and encoding are the shared Module's concern; these cover Course About copy. */
+ describe('SidebarSocial', () => {
+   const defaultProps = {
+     courseAboutData: mockCourseAboutResponse,
+   };
++  const linkFor = (label: string) => screen.getByText(label).closest('a') as HTMLAnchorElement;
+ 
+   beforeEach(() => {
+     Object.defineProperty(window, 'location', {
+       value: mockLocation,
+       writable: true,
+     });
+   });
+ 
+-  it('should render social sharing options', async () => {
++  it('renders the sharing region with its Course About tooltip', async () => {
+     render(<SidebarSocial {...defaultProps} />);
+ 
+-    await waitFor(() => {
+-      expect(screen.getByLabelText(
+-        messages.socialSharingOptionsAriaLabel.defaultMessage,
+-      )).toBeInTheDocument();
+-    });
+-  });
+-
+-  it('should display tooltip on hover', async () => {
+-    render(<SidebarSocial {...defaultProps} />);
+-
+-    const container = screen.getByLabelText(messages.socialSharingOptionsAriaLabel.defaultMessage);
+-    expect(container).toBeInTheDocument();
++    const region = screen.getByLabelText(messages.socialSharingOptionsAriaLabel.defaultMessage);
++    expect(region).toBeInTheDocument();
+ 
+-    await userEvent.hover(
+-      screen.getByLabelText(messages.socialSharingOptionsAriaLabel.defaultMessage),
+-    );
++    await userEvent.hover(region);
+ 
+     expect(screen.getByText(messages.socialSharingTooltip.defaultMessage)).toBeInTheDocument();
+   });
+ 
+-  it('should render Twitter sharing link', async () => {
+-    render(<SidebarSocial {...defaultProps} />);
+-
+-    await waitFor(() => {
+-      const twitterLink = screen.getByText(messages.socialSharingTwitter.defaultMessage);
+-      expect(twitterLink).toBeInTheDocument();
+-      expect(twitterLink.closest('a'))
+-        .toHaveAttribute('href', expect.stringContaining('twitter.com/intent/tweet'));
+-    });
+-  });
+-
+-  it('should render Facebook sharing link', async () => {
++  it('labels every control with the Course About copy', async () => {
+     render(<SidebarSocial {...defaultProps} />);
+ 
+     await waitFor(() => {
+-      const facebookLink = screen.getByText(messages.socialSharingFacebook.defaultMessage);
+-      expect(facebookLink).toBeInTheDocument();
+-      expect(facebookLink.closest('a'))
+-        .toHaveAttribute('href', expect.stringContaining('facebook.com/sharer/sharer.php'));
+-    });
+-  });
+-
+-  it('should render Email sharing link', async () => {
+-    render(<SidebarSocial {...defaultProps} />);
+-
+-    await waitFor(() => {
+-      const emailLink = screen.getByText(messages.socialSharingEmail.defaultMessage);
+-      expect(emailLink).toBeInTheDocument();
+-      expect(emailLink.closest('a')).toHaveAttribute('href', expect.stringContaining('mailto:'));
++      expect(screen.getByText(messages.socialSharingTwitter.defaultMessage)).toBeInTheDocument();
++      expect(screen.getByText(messages.socialSharingFacebook.defaultMessage)).toBeInTheDocument();
++      expect(screen.getByText(messages.socialSharingEmail.defaultMessage)).toBeInTheDocument();
+     });
+   });
+ 
+-  it('should generate correct Twitter share URL with course data', async () => {
++  it('puts the course, site and share-target values into its copy', async () => {
+     const courseData = {
+       ...mockCourseAboutResponse,
+       displayNumberWithDefault: 'CS101',
+       name: 'Test Course',
+     };
+ 
+-    render(<SidebarSocial courseAboutData={courseData} />);
+-
+-    await waitFor(() => {
+-      const twitterLink = screen.getByText(messages.socialSharingTwitter.defaultMessage);
+-      const href = twitterLink.closest('a')?.getAttribute('href');
+-
+-      expect(href).toContain('twitter.com/intent/tweet');
+-      expect(href).toContain(encodeURIComponent(courseData.displayNumberWithDefault));
+-      expect(href).toContain(encodeURIComponent(courseData.name));
+-      expect(href).toContain(encodeURIComponent(getAppConfig(appId).COURSE_ABOUT_TWITTER_ACCOUNT as string));
+-      expect(href).toContain(encodeURIComponent(window.location.href));
+-    });
+-  });
+-
+-  it('should generate correct Email share URL with course data', async () => {
+-    const courseData = {
+-      ...mockCourseAboutResponse,
+-      displayNumberWithDefault: 'MATH201',
+-      name: 'Advanced Mathematics',
+-    };
++    const twitterAccount = getAppConfig(appId).COURSE_ABOUT_TWITTER_ACCOUNT as string;
++    // Guard the copy assertion below: an empty handle would make it vacuous.
++    expect(twitterAccount).not.toBe('');
+ 
+     render(<SidebarSocial courseAboutData={courseData} />);
+ 
+     await waitFor(() => {
+-      const emailLink = screen.getByText(messages.socialSharingEmail.defaultMessage);
+-      const href = emailLink.closest('a')?.getAttribute('href');
+-
+-      expect(href).toContain('mailto:');
+-      expect(href).toContain(encodeURIComponent(courseData.displayNumberWithDefault));
+-      expect(href).toContain(encodeURIComponent(courseData.name));
+-      expect(href).toContain(encodeURIComponent(getSiteConfig().siteName));
+-      expect(href).toContain(encodeURIComponent(window.location.href));
+-    });
+-  });
+-
+-  it('should generate correct Facebook share URL', async () => {
+-    render(<SidebarSocial {...defaultProps} />);
+-
+-    await waitFor(() => {
+-      const facebookLink = screen.getByText(messages.socialSharingFacebook.defaultMessage);
+-      const href = facebookLink.closest('a')?.getAttribute('href');
+-
+-      expect(href).toContain('facebook.com/sharer/sharer.php');
+-      expect(href).toContain(encodeURIComponent(window.location.href));
++      const tweet = new URL(linkFor(messages.socialSharingTwitter.defaultMessage).href)
++        .searchParams.get('text') as string;
++      expect(tweet).toContain(courseData.displayNumberWithDefault);
++      expect(tweet).toContain(courseData.name);
++      expect(tweet).toContain(twitterAccount);
++      expect(tweet).toContain(window.location.href);
++
++      const email = new URL(linkFor(messages.socialSharingEmail.defaultMessage).href);
++      expect(email.searchParams.get('subject')).toContain(getSiteConfig().siteName);
++      expect(email.searchParams.get('body')).toContain(courseData.name);
++      expect(email.searchParams.get('body')).toContain(window.location.href);
++
++      const facebook = new URL(linkFor(messages.socialSharingFacebook.defaultMessage).href);
++      expect(facebook.searchParams.get('u')).toBe(window.location.href);
+     });
+   });
+ 
+-  it('should render all social sharing icons', async () => {
+-    render(<SidebarSocial {...defaultProps} />);
+-
+-    await waitFor(() => {
+-      expect(screen.getByText(messages.socialSharingTwitter.defaultMessage)).toBeInTheDocument();
+-      expect(screen.getByText(messages.socialSharingFacebook.defaultMessage)).toBeInTheDocument();
+-      expect(screen.getByText(messages.socialSharingEmail.defaultMessage)).toBeInTheDocument();
+-    });
++  it('rebuilds the destinations when the page URL changes between renders', () => {
++    const courseData = { ...mockCourseAboutResponse };
++    const initialHref = mockLocation.href;
++    const { rerender } = render(<SidebarSocial courseAboutData={courseData} />);
++    const facebookDestination = () => new URL(linkFor(messages.socialSharingFacebook.defaultMessage).href)
++      .searchParams.get('u');
++
++    expect(facebookDestination()).toBe(initialHref);
++
++    const nextHref = `${initialHref}#credentials`;
++    mockLocation.href = nextHref;
++    try {
++      // Same course data, target and intl as the first render: only a rebuild reads the new URL.
++      rerender(<SidebarSocial courseAboutData={courseData} />);
++
++      expect(facebookDestination()).toBe(nextHref);
++      expect(new URL(linkFor(messages.socialSharingTwitter.defaultMessage).href)
++        .searchParams.get('text')).toContain(nextHref);
++      expect(new URL(linkFor(messages.socialSharingEmail.defaultMessage).href)
++        .searchParams.get('body')).toContain(nextHref);
++    } finally {
++      mockLocation.href = initialHref;
++    }
+   });
+ });
+diff --git a/src/course-about/CourseAboutPage.test.tsx b/src/course-about/CourseAboutPage.test.tsx
+index 141c41e..ee479fd 100644
+--- a/src/course-about/CourseAboutPage.test.tsx
++++ b/src/course-about/CourseAboutPage.test.tsx
+@@ -1,590 +1,588 @@
+ import { useState } from 'react';
+ import { render, screen, waitFor, within } from '@testing-library/react';
+ import userEvent from '@testing-library/user-event';
+ import { MemoryRouter, useParams } from 'react-router';
+ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+ import { useMediaQuery } from '@openedx/paragon';
+ import {
+   getAppConfig, getAuthenticatedUser, getSiteConfig, IntlProvider,
+ } from '@openedx/frontend-base';
+ 
+ import { mockCourseAboutResponse } from '@src/__mocks__';
+ import { appId, DATE_FORMAT_OPTIONS } from '@src/constants';
+ import genericMessages from '../generic/video-modal/messages';
+ import ActualCourseAboutPage from './CourseAboutPage';
+ import { fetchCourseAboutData } from './data/api';
+ import messages from './course-intro/messages';
+ import courseMediaMessages from './course-intro/course-media/messages';
+ import sidebarDetailsMessages from './course-sidebar/sidebar-details/messages';
+ import sidebarSocialMessages from './course-sidebar/sidebar-social/messages';
+ import courseAboutMessages from './messages';
+ 
+ jest.mock('@openedx/frontend-base', () => ({
+   ...jest.requireActual('@openedx/frontend-base'),
+   ErrorPage: ({ message }: { message: string }) => (
+     <div data-testid="error-page">{message}</div>
+   ),
+   getAuthenticatedUser: jest.fn(),
+ }));
+ 
+ jest.mock('react-router', () => ({
+   ...jest.requireActual('react-router'),
+   useParams: jest.fn(),
+ }));
+ 
+ jest.mock('@openedx/paragon', () => ({
+   ...jest.requireActual('@openedx/paragon'),
+   useMediaQuery: jest.fn(),
+ }));
+ 
+ jest.mock('./data/api', () => ({
+   fetchCourseAboutData: jest.fn(),
+ }));
+ 
+ const mockUseMediaQuery = useMediaQuery as jest.Mock;
+ const mockGetAuthenticatedUser = getAuthenticatedUser as jest.Mock;
+ const mockUseParams = useParams as jest.Mock;
+ const mockFetchCourseAboutData = fetchCourseAboutData as jest.Mock;
+ 
+ const formatDateForTest = (dateString: string) => new Intl.DateTimeFormat(
+   'en-US',
+   DATE_FORMAT_OPTIONS,
+ ).format(new Date(dateString));
+ 
+ const CourseAboutPage = () => {
+   const [queryClient] = useState(() => new QueryClient({
+     defaultOptions: { queries: { retry: false } },
+   }));
+   return (
+     <IntlProvider locale="en">
+       <MemoryRouter>
+         <QueryClientProvider client={queryClient}><ActualCourseAboutPage /></QueryClientProvider>
+       </MemoryRouter>
+     </IntlProvider>
+   );
+ };
+ 
+ describe('CourseAboutPage Integration Tests', () => {
+   beforeEach(() => {
+     jest.clearAllMocks();
+     mockUseParams.mockReturnValue({ courseId: 'course-v1:TestX+Test101+2023' });
+     mockGetAuthenticatedUser.mockReturnValue(null);
+     mockUseMediaQuery.mockReturnValue(false);
+   });
+ 
+   it('sets correct document title', async () => {
+     mockFetchCourseAboutData.mockReturnValue(mockCourseAboutResponse);
+ 
+     render(<CourseAboutPage />);
+ 
+     await waitFor(() => {
+       expect(document.title).toBe(
+         courseAboutMessages.pageTitle.defaultMessage
+           .replace('{courseName}', mockCourseAboutResponse.name)
+           .replace('{siteName}', getSiteConfig().siteName),
+       );
+     });
+   });
+ 
+   it('should show loading state when data is being fetched', async () => {
+     mockFetchCourseAboutData.mockReturnValue(new Promise(() => {}));
+     render(<CourseAboutPage />);
+     expect(screen.getByRole('status')).toBeInTheDocument();
+   });
+ 
+   it('should show error state when the fetch fails', async () => {
+     mockFetchCourseAboutData.mockRejectedValue(new Error('boom'));
+     render(<CourseAboutPage />);
+ 
+     const alert = await screen.findByRole('alert');
+     expect(alert).toHaveClass('alert-danger');
+     expect(screen.getByTestId('error-page')).toBeInTheDocument();
+     expect(screen.getByText(
+       courseAboutMessages.errorMessage.defaultMessage.replace(
+         '{supportEmail}',
+         getAppConfig(appId).INFO_EMAIL as string,
+       ),
+     )).toBeInTheDocument();
+   });
+ 
+   it('should render course page with all components', async () => {
+     mockFetchCourseAboutData.mockReturnValue(mockCourseAboutResponse);
+     render(<CourseAboutPage />);
+ 
+     await waitFor(() => {
+       expect(screen.getByText(mockCourseAboutResponse.name)).toBeInTheDocument();
+       expect(screen.getByText(mockCourseAboutResponse.displayOrgWithDefault)).toBeInTheDocument();
+       expect(screen.getByText(mockCourseAboutResponse.shortDescription)).toBeInTheDocument();
+ 
+       expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+       expect(screen.getByAltText(mockCourseAboutResponse.name)).toBeInTheDocument();
+     });
+   });
+ 
+   it('should handle course with video correctly', async () => {
+     const courseWithVideo = {
+       ...mockCourseAboutResponse,
+       media: {
+         ...mockCourseAboutResponse.media,
+         courseVideo: {
+           uri: 'https://www.youtube.com/watch?v=test123',
+         },
+       },
+     };
+ 
+     mockFetchCourseAboutData.mockReturnValue(courseWithVideo);
+ 
+     render(<CourseAboutPage />);
+ 
+     await waitFor(() => {
+       const videoButton = screen.getByLabelText(courseMediaMessages.playCourseIntroductionVideo.defaultMessage);
+       expect(videoButton).toBeInTheDocument();
+     });
+ 
+     const videoButton = screen.getByLabelText(courseMediaMessages.playCourseIntroductionVideo.defaultMessage);
+ 
+     await userEvent.click(videoButton);
+ 
+     await waitFor(() => {
+       expect(screen.getByRole('dialog')).toBeInTheDocument();
+       expect(screen.getByTitle(genericMessages.videoIframeTitle.defaultMessage)).toBeInTheDocument();
+     });
+   });
+ 
+   it('should handle course without video correctly', async () => {
+     const courseWithoutVideo = {
+       ...mockCourseAboutResponse,
+       media: {
+         ...mockCourseAboutResponse.media,
+         courseVideo: {
+           uri: null,
+         },
+       },
+     };
+ 
+     mockFetchCourseAboutData.mockReturnValue(courseWithoutVideo);
+ 
+     render(<CourseAboutPage />);
+ 
+     await waitFor(() => {
+       expect(screen.queryByLabelText(
+         courseMediaMessages.playCourseIntroductionVideo.defaultMessage,
+       )).not.toBeInTheDocument();
+     });
+   });
+ 
+   it('should display enrollment button for non-enrolled user', async () => {
+     const courseData = {
+       ...mockCourseAboutResponse,
+       enrollment: { isActive: false },
+       canEnroll: true,
+     };
+ 
+     mockFetchCourseAboutData.mockReturnValue(courseData);
+ 
+     render(<CourseAboutPage />);
+ 
+     await waitFor(() => {
+       expect(screen.getByRole('button', {
+         name: messages.enrollNowBtn.defaultMessage,
+       })).toBeInTheDocument();
+     });
+   });
+ 
+   it('should display enrolled status for enrolled user', async () => {
+     mockGetAuthenticatedUser.mockReturnValue({ username: 'testuser' });
+ 
+     const courseData = {
+       ...mockCourseAboutResponse,
+       enrollment: { isActive: true },
+       showCoursewareLink: true,
+     };
+ 
+     mockFetchCourseAboutData.mockReturnValue(courseData);
+ 
+     render(<CourseAboutPage />);
+ 
+     await waitFor(() => {
+       expect(screen.getByText(messages.statusMessageEnrolled.defaultMessage)).toBeInTheDocument();
+     });
+   });
+ 
+   it('should handle course full scenario', async () => {
+     const courseData = {
+       ...mockCourseAboutResponse,
+       isCourseFull: true,
+       canEnroll: false,
+     };
+ 
+     mockFetchCourseAboutData.mockReturnValue(courseData);
+ 
+     render(<CourseAboutPage />);
+ 
+     await waitFor(() => {
+       expect(screen.getByText(messages.statusMessageFull.defaultMessage)).toBeInTheDocument();
+     });
+   });
+ 
+   describe('Course sidebar', () => {
+     describe('Sidebar details', () => {
+       it('should render course sidebar with course details', async () => {
+         const courseData = {
+           ...mockCourseAboutResponse,
+           displayNumberWithDefault: 'CS101',
+           effort: '6-8 hours per week',
+           requirements: 'Basic programming knowledge',
+           coursePrice: '$99',
+         };
+ 
+         mockFetchCourseAboutData.mockReturnValue(courseData);
+ 
+         render(<CourseAboutPage />);
+ 
+         await waitFor(() => {
+           const sidebar = screen.getByRole('complementary');
+           expect(within(sidebar).getByText(courseData.displayNumberWithDefault)).toBeInTheDocument();
+           expect(within(sidebar).getByText(courseData.effort)).toBeInTheDocument();
+           expect(within(sidebar).getByText(courseData.requirements)).toBeInTheDocument();
+           expect(within(sidebar).getByText(courseData.coursePrice)).toBeInTheDocument();
+         });
+       });
+ 
+       it('should display start date in sidebar when not default', async () => {
+         const courseData = {
+           ...mockCourseAboutResponse,
+           startDateIsStillDefault: false,
+           start: '2024-03-15T00:00:00Z',
+         };
+ 
+         mockFetchCourseAboutData.mockReturnValue(courseData);
+ 
+         render(<CourseAboutPage />);
+ 
+         await waitFor(() => {
+           const sidebar = screen.getByRole('complementary');
+           expect(within(sidebar).getByText(formatDateForTest('2024-03-15T00:00:00Z'))).toBeInTheDocument();
+         });
+       });
+ 
+       it('should display end date in sidebar when available', async () => {
+         const courseData = {
+           ...mockCourseAboutResponse,
+           end: '2024-06-15T00:00:00Z',
+         };
+ 
+         mockFetchCourseAboutData.mockReturnValue(courseData);
+ 
+         render(<CourseAboutPage />);
+ 
+         await waitFor(() => {
+           const sidebar = screen.getByRole('complementary');
+           expect(within(sidebar).getByText(formatDateForTest('2024-06-15T00:00:00Z'))).toBeInTheDocument();
+         });
+       });
+ 
+       it('should not display effort when not provided', async () => {
+         const courseData = {
+           ...mockCourseAboutResponse,
+           effort: null,
+         };
+ 
+         mockFetchCourseAboutData.mockReturnValue(courseData);
+ 
+         render(<CourseAboutPage />);
+ 
+         await waitFor(() => {
+           const sidebar = screen.getByRole('complementary');
+           expect(
+             within(sidebar).queryByText(sidebarDetailsMessages.estimatedEffort.defaultMessage),
+           ).not.toBeInTheDocument();
+         });
+       });
+ 
+       it('should not display requirements when not provided', async () => {
+         const courseData = {
+           ...mockCourseAboutResponse,
+           requirements: null,
+         };
+ 
+         mockFetchCourseAboutData.mockReturnValue(courseData);
+ 
+         render(<CourseAboutPage />);
+ 
+         await waitFor(() => {
+           const sidebar = screen.getByRole('complementary');
+           expect(
+             within(sidebar).queryByText(sidebarDetailsMessages.requirements.defaultMessage),
+           ).not.toBeInTheDocument();
+         });
+       });
+     });
+ 
+     describe('Sidebar social', () => {
+       it('should display social sharing options in sidebar', async () => {
+         mockFetchCourseAboutData.mockReturnValue(mockCourseAboutResponse);
+ 
+         render(<CourseAboutPage />);
+ 
+         await waitFor(() => {
+           const sidebar = screen.getByRole('complementary');
+ 
+           expect(within(sidebar).getByText(
+             sidebarSocialMessages.socialSharingTwitter.defaultMessage,
+           )).toBeInTheDocument();
+           expect(within(sidebar).getByText(
+             sidebarSocialMessages.socialSharingFacebook.defaultMessage,
+           )).toBeInTheDocument();
+           expect(within(sidebar).getByText(
+             sidebarSocialMessages.socialSharingEmail.defaultMessage,
+           )).toBeInTheDocument();
+         });
+       });
+ 
+-      it('should have correct Twitter share URL in sidebar', async () => {
++      it('should render sidebar share links for the current page', async () => {
+         const courseData = {
+           ...mockCourseAboutResponse,
+           displayNumberWithDefault: 'CS101',
+           name: 'Test Course',
+         };
++        window.history.replaceState(null, '', '/catalog/courses/course-v1:TestX+Test101+2023/about');
+ 
+         mockFetchCourseAboutData.mockReturnValue(courseData);
+ 
+         render(<CourseAboutPage />);
+ 
+         await waitFor(() => {
+           const sidebar = screen.getByRole('complementary');
+           const twitterLink = within(sidebar).getByText(
+             sidebarSocialMessages.socialSharingTwitter.defaultMessage,
+-          ).closest('a');
+-
+-          expect(twitterLink).toHaveAttribute('href', expect.stringContaining('twitter.com/intent/tweet'));
+-          expect(twitterLink?.getAttribute('href')).toContain(encodeURIComponent(courseData.displayNumberWithDefault));
+-          expect(twitterLink?.getAttribute('href')).toContain(encodeURIComponent(courseData.name));
+-        });
+-      });
+-
+-      it('should have correct Facebook share URL in sidebar', async () => {
+-        mockFetchCourseAboutData.mockReturnValue(mockCourseAboutResponse);
+-
+-        render(<CourseAboutPage />);
+-
+-        await waitFor(() => {
+-          const sidebar = screen.getByRole('complementary');
++          ).closest('a') as HTMLAnchorElement;
+           const facebookLink = within(sidebar).getByText(
+             sidebarSocialMessages.socialSharingFacebook.defaultMessage,
+-          ).closest('a');
+-
+-          expect(facebookLink).toHaveAttribute('href', expect.stringContaining('facebook.com/sharer/sharer.php'));
+-        });
+-      });
+-
+-      it('should have correct Email share URL in sidebar', async () => {
+-        const courseData = {
+-          ...mockCourseAboutResponse,
+-          displayNumberWithDefault: 'MATH201',
+-          name: 'Advanced Mathematics',
+-        };
+-
+-        mockFetchCourseAboutData.mockReturnValue(courseData);
+-
+-        render(<CourseAboutPage />);
+-
+-        await waitFor(() => {
+-          const sidebar = screen.getByRole('complementary');
++          ).closest('a') as HTMLAnchorElement;
+           const emailLink = within(sidebar).getByText(
+             sidebarSocialMessages.socialSharingEmail.defaultMessage,
+-          ).closest('a');
+-
+-          expect(emailLink).toHaveAttribute('href', expect.stringContaining('mailto:'));
+-          expect(emailLink?.getAttribute('href')).toContain(encodeURIComponent(courseData.displayNumberWithDefault));
+-          expect(emailLink?.getAttribute('href')).toContain(encodeURIComponent(courseData.name));
++          ).closest('a') as HTMLAnchorElement;
++
++          expect(twitterLink).toBeInTheDocument();
++          const twitterUrl = new URL(twitterLink.href);
++          expect(twitterUrl.origin).toBe('https://twitter.com');
++          expect(twitterUrl.pathname).toBe('/intent/tweet');
++          expect(twitterUrl.searchParams.get('text')).toBe(
++            sidebarSocialMessages.socialSharingTwitterText.defaultMessage
++              .replace('{courseNumber}', courseData.displayNumberWithDefault)
++              .replace('{courseName}', courseData.name)
++              .replace('{platformTwitter}', getAppConfig(appId).COURSE_ABOUT_TWITTER_ACCOUNT as string)
++              .replace('{url}', window.location.href),
++          );
++
++          expect(facebookLink).toBeInTheDocument();
++          const facebookUrl = new URL(facebookLink.href);
++          expect(facebookUrl.origin).toBe('https://www.facebook.com');
++          expect(facebookUrl.pathname).toBe('/sharer/sharer.php');
++          expect(facebookUrl.searchParams.get('u')).toBe(window.location.href);
++
++          expect(emailLink).toBeInTheDocument();
++          const emailUrl = new URL(emailLink.href);
++          expect(emailUrl.protocol).toBe('mailto:');
++          expect(emailUrl.searchParams.get('subject')).toBe(
++            sidebarSocialMessages.socialSharingEmailSubject.defaultMessage
++              .replace('{siteName}', getSiteConfig().siteName),
++          );
++          expect(emailUrl.searchParams.get('body')).toBe(
++            sidebarSocialMessages.socialSharingEmailBody.defaultMessage
++              .replace('{courseNumber}', courseData.displayNumberWithDefault)
++              .replace('{courseName}', courseData.name)
++              .replace('{siteName}', getSiteConfig().siteName)
++              .replace('{url}', window.location.href),
++          );
+         });
+       });
+     });
+   });
+ 
+   describe('Responsive layout', () => {
+     beforeEach(() => {
+       mockFetchCourseAboutData.mockReturnValue(mockCourseAboutResponse);
+     });
+ 
+     it('should render mobile layout for small screens', async () => {
+       mockUseMediaQuery.mockReturnValue(true);
+ 
+       render(<CourseAboutPage />);
+ 
+       await waitFor(() => {
+         expect(screen.getByText(mockCourseAboutResponse.name)).toBeInTheDocument();
+         expect(screen.getByText(mockCourseAboutResponse.displayOrgWithDefault)).toBeInTheDocument();
+ 
+         const sidebar = screen.getByRole('complementary');
+         expect(sidebar).toBeInTheDocument();
+ 
+         expect(screen.getByAltText(mockCourseAboutResponse.name)).toBeInTheDocument();
+       });
+     });
+ 
+     it('should render desktop layout for large screens', async () => {
+       mockUseMediaQuery.mockReturnValue(false);
+ 
+       render(<CourseAboutPage />);
+ 
+       await waitFor(() => {
+         expect(screen.getByText(mockCourseAboutResponse.name)).toBeInTheDocument();
+         expect(screen.getByText(mockCourseAboutResponse.displayOrgWithDefault)).toBeInTheDocument();
+ 
+         const sidebar = screen.getByRole('complementary');
+         expect(sidebar).toBeInTheDocument();
+ 
+         expect(screen.getByAltText(mockCourseAboutResponse.name)).toBeInTheDocument();
+       });
+     });
+ 
+     it('should apply correct CSS classes for mobile layout', async () => {
+       mockUseMediaQuery.mockReturnValue(true);
+ 
+       render(<CourseAboutPage />);
+ 
+       await waitFor(() => {
+         const mediaWrapper = document.querySelector('.course-media-wrapper.text-center');
+         expect(mediaWrapper).toBeInTheDocument();
+       });
+     });
+ 
+     it('should apply correct CSS classes for desktop layout', async () => {
+       mockUseMediaQuery.mockReturnValue(false);
+ 
+       render(<CourseAboutPage />);
+ 
+       await waitFor(() => {
+         const mediaWrapper = document.querySelector('.course-media-wrapper.text-center');
+         expect(mediaWrapper).not.toBeInTheDocument();
+ 
+         const mediaWrapperWithoutCenter = document.querySelector('.course-media-wrapper:not(.text-center)');
+         expect(mediaWrapperWithoutCenter).toBeInTheDocument();
+       });
+     });
+   });
+ 
+   describe('Course overview', () => {
+     it('should render course overview with content', async () => {
+       const courseOverviewText = 'Course overview content';
+       const courseData = {
+         ...mockCourseAboutResponse,
+         overview: `<p>${courseOverviewText}</p>`,
+       };
+ 
+       mockFetchCourseAboutData.mockReturnValue(courseData);
+       render(<CourseAboutPage />);
+ 
+       await waitFor(() => {
+         expect(screen.getByText(courseOverviewText)).toBeInTheDocument();
+       });
+     });
+ 
+     it('should not render course overview for non-staff user when overview is empty', async () => {
+       const courseData = {
+         ...mockCourseAboutResponse,
+         overview: '',
+       };
+ 
+       mockFetchCourseAboutData.mockReturnValue(courseData);
+       render(<CourseAboutPage />);
+ 
+       await waitFor(() => {
+         expect(screen.queryByRole('link', {
+           name: courseAboutMessages.viewAboutPageInStudio.defaultMessage,
+         })).not.toBeInTheDocument();
+       });
+     });
+ 
+     it('should process overview content to replace image paths', async () => {
+       const courseData = {
+         ...mockCourseAboutResponse,
+         overview: '<img src="/static/images/test.jpg" alt="Test Image" />',
+       };
+ 
+       mockFetchCourseAboutData.mockReturnValue(courseData);
+       render(<CourseAboutPage />);
+ 
+       await waitFor(() => {
+         const img = screen.getByAltText('Test Image');
+         expect(img).toHaveAttribute('src', `${getSiteConfig().lmsBaseUrl}/static/images/test.jpg`);
+       });
+     });
+ 
+     it('should process overview content with asset paths', async () => {
+       const courseData = {
+         ...mockCourseAboutResponse,
+         overview: '<img src="/asset/test.jpg" alt="Test Asset" />',
+       };
+ 
+       mockFetchCourseAboutData.mockReturnValue(courseData);
+       render(<CourseAboutPage />);
+ 
+       await waitFor(() => {
+         const img = screen.getByAltText('Test Asset');
+         expect(img).toHaveAttribute('src', `${getSiteConfig().lmsBaseUrl}/asset/test.jpg`);
+       });
+     });
+ 
+     it('should show Studio button for global staff user', async () => {
+       mockGetAuthenticatedUser.mockReturnValue({ administrator: true });
+ 
+       const courseData = {
+         ...mockCourseAboutResponse,
+         overview: '<p>Course overview content</p>',
+       };
+ 
+       mockFetchCourseAboutData.mockReturnValue(courseData);
+       render(<CourseAboutPage />);
+ 
+       await waitFor(() => {
+         const studioButton = screen.getByRole('link', {
+           name: courseAboutMessages.viewAboutPageInStudio.defaultMessage,
+         });
+         expect(studioButton).toBeInTheDocument();
+         expect(studioButton).toHaveAttribute(
+           'href',
+           expect.stringContaining(`${getSiteConfig().cmsBaseUrl}/settings/details/`),
+         );
+       });
+     });
+ 
+     it('should hide Studio button for non-staff user', async () => {
+       mockGetAuthenticatedUser.mockReturnValue(null);
+ 
+       const courseData = {
+         ...mockCourseAboutResponse,
+         overview: '<p>Course overview content</p>',
+       };
+ 
+       mockFetchCourseAboutData.mockReturnValue(courseData);
+       render(<CourseAboutPage />);
+ 
+       await waitFor(() => {
+         expect(screen.queryByRole('link', {
+           name: courseAboutMessages.viewAboutPageInStudio.defaultMessage,
+         })).not.toBeInTheDocument();
+       });
+     });
+ 
+     it('should hide Studio button for authenticated user without administrator role', async () => {
+       mockGetAuthenticatedUser.mockReturnValue({ username: 'testuser', administrator: false });
+ 
+       const courseData = {
+         ...mockCourseAboutResponse,
+         overview: '<p>Course overview content</p>',
+       };
+ 
+       mockFetchCourseAboutData.mockReturnValue(courseData);
+       render(<CourseAboutPage />);
+ 
+       await waitFor(() => {
+         expect(screen.queryByRole('link', {
+           name: courseAboutMessages.viewAboutPageInStudio.defaultMessage,
+         })).not.toBeInTheDocument();
+       });
+     });
+   });
+ });
+diff --git a/src/slots/CourseAboutSidebarSlot/index.test.tsx b/src/slots/CourseAboutSidebarSlot/index.test.tsx
+new file mode 100644
+index 0000000..4c975fe
+--- /dev/null
++++ b/src/slots/CourseAboutSidebarSlot/index.test.tsx
+@@ -0,0 +1,121 @@
++import { render, screen } from '@testing-library/react';
++import { MemoryRouter } from 'react-router-dom';
++import {
++  IntlProvider, WidgetOperationTypes, getSiteConfig, setSiteConfig,
++} from '@openedx/frontend-base';
++
++import { mockCourseAboutResponse } from '@src/__mocks__';
++import { appId } from '@src/constants';
++import sidebarSocialMessages from '@src/course-about/course-sidebar/sidebar-social/messages';
++import type { ShareTarget } from '@src/generic/share-links';
++
++import CourseAboutSidebarSlot, { type CourseAboutSidebarSlotProps } from '.';
++
++const SLOT_ID = 'org.openedx.frontend.slot.catalog.courseAboutSidebar.v1';
++const SOCIAL_SLOT_ID = 'org.openedx.frontend.slot.catalog.courseAboutSidebarSocial.v1';
++const realSiteConfig = getSiteConfig();
++
++const received: CourseAboutSidebarSlotProps[] = [];
++const receivedSocial: { shareTarget?: ShareTarget }[] = [];
++
++const Probe = (props: CourseAboutSidebarSlotProps) => {
++  received.push(props);
++  return <span data-testid="probe" />;
++};
++
++/** Records only the policy, so the same installer serves both sidebar slots. */
++const SocialProbe = ({ shareTarget }: { shareTarget?: ShareTarget }) => {
++  receivedSocial.push({ shareTarget });
++  return <span data-testid="social-probe" />;
++};
++
++/** Registers a probe widget where the slot's default content would render. */
++const installProbeWidget = (slotId: string, component: typeof Probe) => {
++  const [firstApp] = realSiteConfig.apps ?? [];
++
++  setSiteConfig({
++    ...realSiteConfig,
++    apps: [{
++      ...firstApp,
++      appId,
++      slots: [{
++        slotId,
++        id: 'probe',
++        op: WidgetOperationTypes.REPLACE,
++        relatedId: 'defaultContent',
++        component,
++      }],
++    }],
++  });
++};
++
++const renderSlot = (shareTarget?: ShareTarget) => render(
++  <IntlProvider locale="en">
++    <MemoryRouter>
++      <CourseAboutSidebarSlot
++        courseAboutData={mockCourseAboutResponse}
++        shareTarget={shareTarget}
++      />
++    </MemoryRouter>
++  </IntlProvider>,
++);
++
++describe('CourseAboutSidebarSlot', () => {
++  afterEach(() => {
++    received.length = 0;
++    receivedSocial.length = 0;
++    setSiteConfig(realSiteConfig);
++  });
++
++  it('forwards the share policy to a widget on the slot', () => {
++    installProbeWidget(SLOT_ID, Probe);
++    const shareTarget: ShareTarget = { kind: 'url', href: 'https://example.com/courses/1/about' };
++
++    renderSlot(shareTarget);
++
++    expect(screen.getByTestId('probe')).toBeInTheDocument();
++    expect(received[received.length - 1]?.shareTarget).toEqual(shareTarget);
++  });
++
++  it('defaults an omitted policy to the current page for the Adapter', () => {
++    installProbeWidget(SLOT_ID, Probe);
++
++    renderSlot();
++
++    expect(received[received.length - 1]?.shareTarget).toEqual({ kind: 'current-page' });
++  });
++
++  it('forwards the same concrete policy down to the social Slot when it is omitted', () => {
++    installProbeWidget(SOCIAL_SLOT_ID, SocialProbe);
++
++    renderSlot();
++
++    expect(screen.getByTestId('social-probe')).toBeInTheDocument();
++    expect(receivedSocial[receivedSocial.length - 1]?.shareTarget).toEqual({ kind: 'current-page' });
++  });
++
++  it('hides the default social controls when the policy is hidden', () => {
++    renderSlot({ kind: 'hidden' });
++
++    expect(screen.queryByRole('link', { name: sidebarSocialMessages.socialSharingFacebook.defaultMessage }))
++      .not.toBeInTheDocument();
++  });
++
++  it('points the default social controls at an explicit target', () => {
++    const href = 'https://example.com/courses/1/about';
++
++    renderSlot({ kind: 'url', href });
++
++    expect(screen.getByRole('link', { name: sidebarSocialMessages.socialSharingFacebook.defaultMessage }))
++      .toHaveAttribute('href', expect.stringContaining(encodeURIComponent(href)));
++  });
++
++  it('shares the current page from the default controls when the policy is omitted', () => {
++    renderSlot();
++
++    const href = screen.getByRole('link', { name: sidebarSocialMessages.socialSharingFacebook.defaultMessage })
++      .getAttribute('href') ?? '';
++
++    expect(new URL(href).searchParams.get('u')).toBe(window.location.href);
++  });
++});
+diff --git a/src/slots/CourseAboutSidebarSocialSlot/index.test.tsx b/src/slots/CourseAboutSidebarSocialSlot/index.test.tsx
+new file mode 100644
+index 0000000..1db9c18
+--- /dev/null
++++ b/src/slots/CourseAboutSidebarSocialSlot/index.test.tsx
+@@ -0,0 +1,87 @@
++import { render, screen } from '@testing-library/react';
++import {
++  IntlProvider, WidgetOperationTypes, getSiteConfig, setSiteConfig,
++} from '@openedx/frontend-base';
++
++import { appId } from '@src/constants';
++import socialMessages from '@src/course-about/course-sidebar/sidebar-social/messages';
++import { getShareLinks, type ShareCopy, type ShareTarget } from '@src/generic/share-links';
++
++import CourseAboutSidebarSocialSlot, { type CourseAboutSidebarSocialSlotProps } from '.';
++
++const SLOT_ID = 'org.openedx.frontend.slot.catalog.courseAboutSidebarSocial.v1';
++const realSiteConfig = getSiteConfig();
++
++const received: CourseAboutSidebarSocialSlotProps[] = [];
++
++const Probe = (props: CourseAboutSidebarSocialSlotProps) => {
++  received.push(props);
++  return <span data-testid="probe" />;
++};
++
++/** Registers a probe widget where the default social links would render. */
++const installProbeWidget = () => {
++  const [firstApp] = realSiteConfig.apps ?? [];
++
++  setSiteConfig({
++    ...realSiteConfig,
++    apps: [{
++      ...firstApp,
++      appId,
++      slots: [{
++        slotId: SLOT_ID,
++        id: 'probe',
++        op: WidgetOperationTypes.REPLACE,
++        relatedId: 'defaultContent',
++        component: Probe,
++      }],
++    }],
++  });
++};
++
++const copy: ShareCopy = {
++  twitterLabel: 'Tweet about this course',
++  facebookLabel: 'Post a Facebook message',
++  emailLabel: 'Email someone',
++  twitterText: url => `Look at ${url}`,
++  emailSubject: 'A course for you',
++  emailBody: url => `I enrolled, see ${url}`,
++};
++
++const renderSlot = (shareTarget: ShareTarget) => {
++  const links = getShareLinks(copy, shareTarget);
++
++  return render(
++    <IntlProvider locale="en">
++      <CourseAboutSidebarSocialSlot socialLinks={links} shareTarget={shareTarget} />
++    </IntlProvider>,
++  );
++};
++
++describe('CourseAboutSidebarSocialSlot', () => {
++  afterEach(() => {
++    received.length = 0;
++    setSiteConfig(realSiteConfig);
++  });
++
++  it('forwards the links and the share policy to a widget on the slot', () => {
++    installProbeWidget();
++    const shareTarget: ShareTarget = { kind: 'url', href: 'https://example.com/courses/1/about' };
++
++    renderSlot(shareTarget);
++
++    expect(screen.getByTestId('probe')).toBeInTheDocument();
++    const lastCall = received[received.length - 1];
++    expect(lastCall?.shareTarget).toEqual(shareTarget);
++    expect(lastCall?.socialLinks.map((link) => link.id)).toEqual(['twitter', 'facebook', 'email']);
++  });
++
++  it('renders the default widget from the slot props', () => {
++    renderSlot({ kind: 'url', href: 'https://example.com/courses/1/about' });
++
++    // The Slot's layout labels the region; a div carries no implicit group role.
++    expect(screen.getByLabelText(socialMessages.socialSharingOptionsAriaLabel.defaultMessage))
++      .toBeInTheDocument();
++    expect(screen.getAllByRole('link')).toHaveLength(3);
++  });
++});

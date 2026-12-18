@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# The patch of openedx/frontend-app-catalog#179 for the diff viewer: whole files, in reading
+# order, each moved source file shown against the file on the base it was moved from.
+#
+#   make-patch [-C <code worktree>] [--base <ref>] [--head <ref>] [-o <file.patch>]
+#
+# Three kinds of entry, listed below in the order the patch has them:
+#   pair <old path> <new path>   the new file against the old one, as a rename (git's own rename
+#                                detection is forced with a 1% threshold and a two-path pathspec)
+#   file <path>                  the file as git diff shows it: changed, added or deleted
+# The two old files that only exist as the base of a pair are not listed again as deletions.
+# The script stops if a path of `git diff --name-only` is in no entry, or an entry names a path
+# the diff does not have.
+# Defaults: -C ../code beside this effort worktree, --base origin/master, --head HEAD, the patch
+# to stdout. View it with diff-viewer/serve.py.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+repo=$here/../../code; base=origin/master; head=HEAD; out=
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -C) repo=$2; shift 2 ;;
+    --base) base=$2; shift 2 ;;
+    --head) head=$2; shift 2 ;;
+    -o) out=$2; shift 2 ;;
+    -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
+    *) echo "usage: make-patch [-C <code worktree>] [--base <ref>] [--head <ref>] [-o <file.patch>]" >&2; exit 2 ;;
+  esac
+done
+
+social=src/course-about/course-sidebar/sidebar-social
+share=src/generic/share-links
+entries=$(cat <<EOF
+pair $social/types.ts $share/types.ts
+pair $social/utils.ts $share/utils.ts
+file $share/index.ts
+pair $social/SocialLinks.tsx $share/ShareLinks.tsx
+file $social/SidebarSocial.tsx
+file src/slots/CourseAboutSidebarSlot/index.tsx
+file src/course-about/course-sidebar/CourseSidebar.tsx
+file src/slots/CourseAboutSidebarSocialSlot/index.tsx
+file src/index.ts
+file src/slots/CourseAboutSidebarSlot/README.md
+file src/slots/CourseAboutSidebarSocialSlot/README.md
+file $share/__tests__/shareLinks.test.tsx
+file $social/__tests__/utils.test.ts
+file $social/__tests__/SidebarSocial.test.tsx
+file src/course-about/CourseAboutPage.test.tsx
+file src/slots/CourseAboutSidebarSlot/index.test.tsx
+file src/slots/CourseAboutSidebarSocialSlot/index.test.tsx
+EOF
+)
+
+listed=$(printf '%s\n' "$entries" | awk '{ for (i = 2; i <= NF; i++) print $i }' | sort)
+changed=$(git -C "$repo" diff --no-renames --name-only "$base" "$head" | sort)
+if [ "$listed" != "$changed" ]; then
+  echo "the entries and the diff of $base..$head name different paths:" >&2
+  diff <(printf '%s\n' "$listed") <(printf '%s\n' "$changed") >&2 || true
+  exit 1
+fi
+
+emit() {
+  # The first line is what the viewer reads to know the patch holds whole files.
+  echo 'port-diff: whole files'
+  printf '%s\n' "$entries" | while read -r kind first second; do
+    case "$kind" in
+      pair) git -C "$repo" diff -M01% -U1000000 "$base" "$head" -- "$first" "$second" ;;
+      file) git -C "$repo" diff --no-renames -U1000000 "$base" "$head" -- "$first" ;;
+    esac
+  done
+}
+
+if [ -n "$out" ]; then emit > "$out"; else emit; fi
