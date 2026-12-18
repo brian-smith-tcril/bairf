@@ -1,0 +1,22 @@
+diff --git a/site.config.dev.tsx b/site.config.dev.tsx
+index 105534c..2bc69a2 100644
+--- a/site.config.dev.tsx
++++ b/site.config.dev.tsx
+@@ -1,6 +1,8 @@
+ import { EnvironmentTypes, SiteConfig, footerApp, headerApp, shellApp } from '@openedx/frontend-base';
+ 
+ import { learningApp } from './src';
++import AchievementsHarness from './src/pathways/pathways-achievements/harness/AchievementsHarness';
++import EmptyStateHarness from './src/pathways/pathways-achievements/harness/EmptyStateHarness';
+ 
+ import '@openedx/frontend-base/shell/style';
+ 
+@@ -19,6 +21,8 @@ const siteConfig: SiteConfig = {
+     headerApp,
+     footerApp,
+     learningApp,
++    { appId: 'achievements-harness', routes: [{ path: '/achievements-harness', Component: AchievementsHarness }] },
++    { appId: 'achievements-empty-harness', routes: [{ path: '/achievements-empty-harness', Component: EmptyStateHarness }] },
+   ],
+   // The other apps Learning links to, where Tutor's development mode serves them.
+   externalRoutes: [

@@ -153,7 +153,7 @@ Rests on: `src/pathways/pathways-achievements/CertificateCard.tsx` lines 58 to 6
 
 ### 6. `NoAchievements` is a `div` with eight utility classes and a `p.h4`
 
-Status: open: Brian's to weigh; nothing drafted, nothing built
+Status: open: built and rendered in a harness on Brian's word (2026-12-18), waiting on his pick of the steps and on what to ask about the icon; nothing drafted. Before that: open, his to weigh
 Rests on: `src/pathways/pathways-achievements/PathwayAchievements.tsx` lines 14 to 21 at 6e408903bb; the body's second screenshot; `ls node_modules/@openedx/paragon/dist`
 
 - Line 15: `d-flex flex-column align-items-center justify-content-center text-center bg-light-200 py-5 px-3`. The first two are what Paragon's `Stack` is; `justify-content-center` does nothing here, since the column is as tall as its content. The icon carries `mb-3` and the text `mb-0`, which a `Stack` `gap` would replace.
@@ -181,3 +181,29 @@ Rests on: the diff against `master` at 6e408903bb; `src/pathways/data/apiHooks.t
 - Tests: each title matches its assertions; `waitFor` is awaited; the page test goes through the app's own `routes`. `PathwayAchievements.test.tsx` mocks `CertificateCard` and asserts the props it was called with, the pattern of `PathwayPages.test.tsx` on `master`; `CertificateCard.test.tsx` and the page test render the real card.
 - The message ids are new, under `learning.pathways.certificate-card.*` and `learning.pathways.achievements.*`; the descriptions rpenido reworded are as he suggested.
 - `api.ts`: `getPathwayAchievements` throws until the backend exists, like `getPathway`, with the same TODO block.
+
+**Brian's direction (2026-12-18), with the Figma frame of the empty state (`images/figma-no-achievements.png`):** "my guess is we can use a paragon card and then just have 2 things in it (the big icon and an h2) and make stuff centered"; and on the icon: "not clear that design approved the choice there as it doesn't match the figma (no idea where the icon in the figma is coming from)".
+
+**The Figma frame, measured from his screenshot (2264 by 612 pixels, read as device pixel ratio 2):** the box is 1108 by 208, filled rgb(248, 247, 246), with rounded corners and a shadow under it. The icon is 48 by 45, 59.5 below the box's top; the text's glyphs start 19 under the icon and end 66.5 above the box's bottom. The icon has two tones: a fill of rgb(190, 218, 233) and lines of rgb(0, 77, 118). The text's glyphs are 18.5 tall from the top of "N" to the tail of "y", which puts its size near 20px; that is an estimate from one line of glyphs.
+
+**What the PR renders (scripted, `screenshot-tooling/shots/empty2.json`; not looked at by hand in a browser):** a `div` 1104 by 163, the same fill (`bg-light-200`), square corners, no shadow; the icon 28px (`size="lg"`), 48 below the top (`py-5`); the text a `p.h4` at 18px.
+
+**On a Paragon `Card`, built up one class at a time (`screenshot-tooling/EmptyStateHarness.tsx`, `images/2232-empty-state-variants.png`):**
+
+- `<Card variant="muted">` with one `Card.Section` holding the `Icon` and an `<h2 className="h4">`: the Figma's fill, a 5px radius and the shadow with no class of its own. Both children sit at the left.
+- `text-center` on the `Card.Section` centers the text and not the icon: Paragon's `.pgn__icon` is `display: block` (`dist/Icon/index.scss`), so it needs `mx-auto` itself. That is why the PR's `div` is a flex column with `align-items-center`. With the two classes the box is 99px tall and the icon touches the text's line box (variant `card`).
+- `mb-3` on the `Icon`: 16px between the icon and the text's line, the PR's gap; the box is 115px (variant `card-gap`).
+- `py-5` on the `Card.Section`: 48px above the icon, as in the PR, and the box is 171px (variant `card-tall`). The `h2` keeps its default 8px bottom margin, which the Figma's larger space under the text (66.5 against 59.5 above the icon) also has.
+- The `h2` is the level comment 3 leaves free (the page's `h1`, then `h2`); `h4` is the size the PR's `p` already has.
+- What is left against the Figma's 208px: the icon, 28px where the Figma's is 48 (Paragon's `Icon` sizes stop at `lg`, `--pgn-size-icon-lg: 1.75rem`), and the text, 18px where the Figma's is about 20 (`h4` is 18px and `h3` 22px).
+
+Whether `py-5` is wanted is Brian's: on the certificate card he kept `Card`'s own padding (entry 1, "the taller card so it fits the other stuff", nothing custom for the padding). Without it the box is 115px against the Figma's 208.
+
+**The icon.** The PR uses `CardMembership` from `@openedx/paragon/icons`, in `text-info-800`, one tone. The Figma's is a card with two lines at its top left and a ringed seal with a ribbon at its bottom right, in two tones.
+
+- It is not in Paragon 23.24.0: `icons/es5` has 2,315 icons and none is two-tone; the certificate-like ones are `Award`, `BadgeIcon`, `CardMembership`, `Grade`, `MilitaryTech`, `School`, `Verified`, `VerifiedBadge`, `WorkspacePremium` and their outlines (`images/2232-empty-state-paragon-icons.png`), and none has that composition.
+- Where it comes from was not found. Eleven public icons were drawn beside it (`images/2232-empty-state-icon-candidates.png` and Phosphor's `certificate` duotone): none is it. Phosphor's duotone and Solar's `diploma-bold-duotone` are the nearest in composition, each with visible differences (an outline around the card; a different seal).
+- Nothing on the PR says design chose `CardMembership`: the icon exchange in the conversation (2026-11-24 to 2026-12-03) is about `Article` on the certificate cards.
+
+Left running from this session: `npm run dev` on port 2000 in the code worktree and a headless Chrome on port 9222. The code worktree now also has `harness/EmptyStateHarness.tsx` (untracked) and a second route in `site.config.dev.tsx`, uncommitted.
+

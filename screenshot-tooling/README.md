@@ -10,3 +10,11 @@ Scripted, not done by hand: `cdp.mjs` (copied from the `task/card-view-font-size
 - `sheet.sh <round> <out.png> <variant>...` crops the first two cards of each named variant and stacks them under the Figma frame (`images/figma-certificate-cards.png`, Brian's screenshot), scaled so its cards are as wide as the rendered ones. `images/2232-certificate-card-variants.png` is `sheet.sh round4 ... pr slots slots-utilities slots-closer container`.
 - The page logs one React warning that is not the harness's: an `idAliases` prop reaching a DOM `a` under `RegisterButton`.
 - `harness-at-comparison/` is the source of `images/2232-certificate-card-variants.png`, saved 2026-12-17 byte for byte from the code worktree and not edited after. The working copy in the code worktree moves on from it (Brian's walk through `SlotsUtilitiesCard`); later states are saved beside it under their own names.
+
+## The empty state (2026-12-18)
+
+- `EmptyStateHarness.tsx` goes beside `AchievementsHarness.tsx` in the code worktree's `src/pathways/pathways-achievements/harness/`; `site-config-with-empty-harness.diff` is the `site.config.dev.tsx` edit with both routes. The page is `http://apps.local.openedx.io:2000/achievements-empty-harness`, 1152px wide so the box is the Figma frame's 1104px.
+- `empty.js` is its measuring script: `node cdp.mjs 9222 http://apps.local.openedx.io:2000/achievements-empty-harness empty.js shots/<round>.png > shots/<round>.json`.
+- `images/2232-empty-state-variants.png` is `shots/empty2.png` cut per section and stacked under Brian's Figma frame (`images/figma-no-achievements.png`), both at device pixel ratio 2 with no scaling. `images/2232-empty-state-paragon-icons.png` is the page's `icons` row.
+- `images/2232-empty-state-icon-candidates.png`: the Figma's icon, then ten icons fetched from api.iconify.design on 2026-12-18 and drawn in `#004d76` (carbon `certificate`, fluent `certificate-24-filled` and `-regular`, ic `twotone-card-membership`, material-symbols `license`, mdi `certificate-outline` and `certificate`, solar `diploma-bold-duotone` and `diploma-verified-bold-duotone`, tabler `certificate`). Phosphor's `certificate` duotone was compared separately and is not in the image.
+
