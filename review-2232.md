@@ -26,6 +26,8 @@ Not read: the diff, any file of it. Nothing run; `npm ci` has not been run in th
 
 2026-12-18 03:50 UTC, from GitHub and a fetch of the PR head into the hub (no sync; the code worktree is still at 8ee1beb19e with the uncommitted edits): ChrisChV took the suggestion of entry 1. 2026-12-17 20:20 UTC, one commit on 8ee1beb19e: 6e408903bb `refactor: build the certificate card with the Paragon Card and the text styles of the Figma`, with a `Co-authored-by` trailer for Brian, one file, `CertificateCard.tsx` +58/-52. It is the suggestion as posted: the file's blob at 6e408903bb (77666814e7) is the blob of the code worktree's `CertificateCard.tsx` with the suggestion applied, and `git patch-id` of the commit's diff equals that of `patches/certificate-card-suggestion.patch`. 20:21 UTC, his reply on the thread (https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4968582354): "Make sense to me. Updated in 6e408903bbd1184091481b562b9eb520d77ca640"; then he requested Brian's review again. GitHub: head 6e408903bb, mergeable, merge state blocked, all six checks pass on it, review decision review required, reviews requested of kdmccormick and Brian, labels "open-source-contribution", "product review" and "waiting on author" (not removed after the push), 14 files, +419/-10, eight threads, one unresolved and not outdated: entry 1's. `master` is still 9d08ebf571. openedx/paragon#4622 and openedx/paragon#4623 are open, with no comments, labels or assignees. Nothing listens on port 2000 or 9222. Now Brian's: the thread; `bin/review sync` on his word (it resets the code worktree's tracked files; the local edits are saved in `patches/` and `screenshot-tooling/`); and whether a pass over the rest of the diff is wanted (the page, the data layer, the tests), which is still not done and not asked for.
 
+2026-12-18 04:50 UTC, a pass over the whole diff on Brian's word, after `bin/review sync` (8ee1beb19e → 6e408903bb). The code worktree is on `chris/fal-4398-pathway-achievements-page` at 6e408903bb and still carries the harness (untracked `src/pathways/pathways-achievements/harness/`) and its route in `site.config.dev.tsx`; `CertificateCard.tsx` has no local difference left. The saved copies are `screenshot-tooling/AchievementsHarness-working.tsx` and `screenshot-tooling/harness-at-comparison/site-config.diff` (not a `screenshot-tooling/harness/` directory, as an earlier paragraph has it). The diff is the feature and nothing else: no change to `src/index.ts` or `src/slots.tsx`, no slot, no stylesheet, no existing message or export touched. No dealbreaker found. What the pass leaves, all Brian's to weigh: whether a pathway tab's content goes in a slot (entry 2), the "View certificate" button (entry 3), the heading levels (entry 4), the date's time zone (entry 5), the empty state's markup (entry 6), and three small things parked (entry 7). Entry 1's thread is still unresolved, with ChrisChV's reply the last word. Nothing drafted, nothing on GitHub.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
@@ -34,7 +36,7 @@ One row per pass. `bin/review sync` appends the row with the new head; scope (wh
 |------|------|------|-------|---------|
 | 2026-12-16 | 9d08ebf571 | 8ee1beb19e | effort opened: the PR body, the conversation, the reviews and the seven threads, the own commit list and the file stat against `master`. The diff not read, not run, suite not run | none |
 | 2026-12-17 | 9d08ebf571 | 8ee1beb19e | no sync (row added by hand; head unchanged). Brian leading, on `CertificateCard` only: `CertificateCard.tsx`, `PathwayAchievements.tsx`, `messages.ts`, `PathwayAchievementsPage.tsx`, `CertificateCard.test.tsx` and the data-layer diff read by Claude; the card rebuilt on Paragon's `Card` against the Figma in a harness, scripted renders, Brian looking in his own browser (entry 1). With the suggestion applied: `npm run lint` (exit 0, 6 warnings outside `src/pathways`), `npm run test -- src/pathways` (9 suites, 41 tests, all pass), the dev server's type check clean. The rest of the diff not read | comment review by Brian, 05:18 UTC, https://github.com/openedx/frontend-app-learning/pull/2232#pullrequestreview-6385357528: one inline comment with a suggestion (entry 1), https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4957454737 |
-| 2026-12-17 | 9d08ebf571 | 6e408903bb | | |
+| 2026-12-17 | 9d08ebf571 | 6e408903bb | sync, 8ee1beb19e → 6e408903bb, on Brian's word ("ok, let's look at 2232 now"); the first try stopped on the locally applied `CertificateCard.tsx`, which was reverted (its blob equals the head's) before the second. The whole diff against `master` read line by line, 14 files, +419/-10; beside it `src/pathways/data/apiHooks.ts`, `src/pathways/tab-page/PathwayTabPage.tsx`, `src/tab-page/TabPage.tsx`, `utils.ts` and `LoadedTabPage.tsx`, `src/pages/PathwayPages.test.tsx` and `ProgressPage.tsx` at the head; the body, rpenido's seven threads, the body's two patches (`git apply --check`) and two screenshots (viewed); #2231's archived record, entries 4, 7 and 9. Not run at this head (the `src/pathways` suites ran on 2026-12-17 with the same `CertificateCard.tsx`; CI's `tests` pass on 6e408903bb); nothing rendered | none so far: no dealbreaker found; entries 2 to 6 open and Brian's, entry 7 parked, entry 8 resolved with no comment |
 
 ## Ledger
 
@@ -111,3 +113,71 @@ Decided (Brian, 2026-12-17): "slots is a terrible term to use for card here, we 
 Brian, on the reworded comment's height bullet (2026-12-17): "the card height thing feels like it might be a problem". The harness now renders the real `CertificateCard` (the suggestion applied) in two rows of three: `mixed`, two one-line titles and the two-line one, and `one-line`, three one-line titles (`screenshot-tooling/AchievementsHarness-working.tsx`; `images/2232-certificate-card-two-rows.png` is the scripted render). Measured: every card in the mixed row is 236.1px, and its one-line cards have 35.5px (the highlighted, bordered one) and 37.5px between the button and the credential ID where the two-line card has 20px; every card in the one-line row is 220.6px with 20px and 22px there. The Figma's cards are 237px either way. (The 238.1px recorded earlier for a row with the long title was with a border on every card; item cards have had none since Brian's border decision. This paragraph's first version carried numbers written before the measurement was read; these are the measured ones.) Decided (Brian, 2026-12-17): the different heights are acceptable, "it feels a little odd but also fine somehow"; the point the comment has to make is that the Figma has different padding around the content with a two-line title and with a one-line one. Comment 1's Claude part was regrouped on his reading (the first version listed, under "where the result differs", two things that are there to make it match): after the sentence on the Figma styles, "Two things in it are there only to match the Figma" (`mt-n3`, openedx/paragon#3963; the date's inline color, openedx/paragon#4623), then "Where the result still differs" (the label's size, openedx/paragon#4622; the padding around the content, reworded twice with him; the border and shadow), then the import line. On his word the pending comment was updated in place (checked first to be the version last put up; read back equal to the draft, 4249 characters); the suggestion block is unchanged. Still pending in review 6385357528, not submitted.
 
 Seen on the way, not chased: in the first render, at a card width of 304px, the fixture's 32-character credential ID runs past the PR card's padding, and inside a `Card` (`word-wrap: break-word`) it wraps with one character on the second line. The page's own grid (`xs: 12, sm: 6, lg: 4, xl: 3`) is not rendered, so how wide a card is on the real page is not checked.
+
+### 2. Each course tab's content is a widget in its own slot; the achievements tab's content is rendered inline by its page. Is a slot wanted for a pathway tab?
+
+Status: open: Brian's, a structure question and not a line of the diff; nothing drafted
+Rests on: `src/pages/PathwayAchievementsPage.tsx`, `src/pages/ProgressPage.tsx` and `ls src/slots` at 6e408903bb; the archived record `review-archive/frontend-app-learning-2231`, entries 4 and 7
+
+- `src/pages/ProgressPage.tsx` renders `<ProgressTabSlot>` inside `CoursePageWrapper`; `src/slots` has `OutlineTabSlot`, `ProgressTabSlot`, `DatesTabSlot`, `LiveTabSlot` and `CoursewareTabSlot`, one per course tab, and none for a pathway.
+- `PathwayAchievementsPage.tsx` renders `<PathwayAchievements>` directly as the child of `PathwayTabPage`. The diff touches neither `src/slots.tsx` nor `src/index.ts`.
+- Known since #2231 and not decided there: its entry 4 has "No page-layer component, no per-tab slot, no tab widget" for the pathway pages, and entry 7 "If pathway tabs became widgets in slots, it would split the same way". In #2231 the three tabs were one word of placeholder text each; this PR is the first with content a site could want to replace or add to.
+
+### 3. "View certificate" has no link or handler, and `certificateUrl` is in `PathwayAchievementData` and never read
+
+Status: open: Brian's to weigh; nothing drafted
+Rests on: `src/pathways/pathways-achievements/CertificateCard.tsx` lines 16 to 23 and 72, `src/pathways/data/types.ts` line 27 and `src/pathways/data/__fixtures__/pathways.ts` at 6e408903bb; the PR body
+
+- From this PR, and in the original card as well as in the suggestion of entry 1, which kept the button as it was. Line 72 is `<Button size="sm">` with a label and nothing else. `certificateUrl` is in the type and in each of the five fixtures; `CertificateCard` does not destructure it, and `git grep certificateUrl` finds only the type, the fixtures and this review's harness.
+- The body declares it: "TODO: The \"View certificate\" button does not link to the certificate yet." There is no TODO at the button, where the three functions in `api.ts` each have one.
+- No learner can reach the button today: `getPathway` and `getPathwayAchievements` both throw until the backend exists, so the page shows "There was an error loading this pathway."
+- Not known: why the link waits when the URL is already in the shape (whether the value will be absolute, or a path on `openedx-platform`, is one thing the backend decides).
+
+### 4. The page's headings go from `h1` to `h3`
+
+Status: open: Brian's to weigh; nothing drafted
+Rests on: `src/pathways/pathways-achievements/PathwayAchievements.tsx` line 25 and `CertificateCard.tsx` line 42 at 6e408903bb; `git grep '<h[1-6]'` over `src/pathways`, `src/widgets/LearningHeader` and `src/widgets/PathwayNavigationBar`; rpenido's thread https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4588318447
+
+- "Your achievements" is `<h1 className="h2 mb-4">` and each card's title is `<h3 className="h5">`. Those are the only two heading elements in the pathway page's own code, so there is no `h2` between them.
+- How it got there: rpenido asked for an `h3` in place of a `span.h4` on 2026-11-16; the page heading arrived later, with 14c033d and 36011a7 (`fix: use the achievements heading as the page's main heading`, 2026-12-03). The suggestion of entry 1 carried the `h3` over, changing only its class.
+- Size: one element name on line 42; no test names the level of the card's heading.
+
+### 5. `timeZone="UTC"` on the completion date: right for a date, a day off for some learners if `completedOn` is a date and time
+
+Status: open: Brian's to weigh; nothing drafted
+Rests on: `src/pathways/pathways-achievements/CertificateCard.tsx` lines 58 to 66 and `src/pathways/data/types.ts` line 26 at 6e408903bb; the fixtures; rpenido's thread https://github.com/openedx/frontend-app-learning/pull/2232#discussion_r4588202182
+
+- `completedOn` is typed `string` with nothing saying what it holds. The five fixtures are dates with no time (`'2026-08-11'`), and for those UTC is the right zone: the learner's own zone would show the day before anywhere west of Greenwich.
+- rpenido's suggestion on 2026-11-16 was the same `FormattedDate` with `timeZone="UTC" // FIXME: get user timezone`, and a note that an endpoint for the learner's time zone would be needed. The code has the prop without the comment (the original card too; the suggestion of entry 1 did not change these lines), and the thread is resolved.
+- So which is right depends on the backend, which does not exist: a date keeps UTC for good; a date and time wants the learner's zone, and the FIXME that would say so is not in the file.
+
+### 6. `NoAchievements` is a `div` with eight utility classes and a `p.h4`
+
+Status: open: Brian's to weigh; nothing drafted, nothing built
+Rests on: `src/pathways/pathways-achievements/PathwayAchievements.tsx` lines 14 to 21 at 6e408903bb; the body's second screenshot; `ls node_modules/@openedx/paragon/dist`
+
+- Line 15: `d-flex flex-column align-items-center justify-content-center text-center bg-light-200 py-5 px-3`. The first two are what Paragon's `Stack` is; `justify-content-center` does nothing here, since the column is as tall as its content. The icon carries `mb-3` and the text `mb-0`, which a `Stack` `gap` would replace.
+- The text is `<p className="h4 mb-0">`: a paragraph at a heading's size.
+- No stylesheet and no inline style; Paragon 23.24.0 has no empty-state component (no directory in `dist` matches empty, placeholder or illustration).
+- The body's second screenshot shows it in the frontend-base app: a full-width light box, the `CardMembership` icon centered over "No achievements earned yet." The Figma node was not opened, so whether that is the design is not checked.
+
+### 7. Small things from the pass, parked
+
+Status: parked
+Rests on: the files named in each bullet at 6e408903bb; the body as last edited 2026-12-03 20:31 UTC; the body's two patches and two screenshots as attached on 2026-12-18
+
+- `PathwayAchievements.tsx` line 5 imports `'../data/types'`, and its test `'../data/__fixtures__/pathways'`, where `CertificateCard.tsx` and its test use `@src/pathways/data/...` (rpenido's nit of 2026-11-16 on `CertificateCard.tsx`). Landed code beside it does the same: `src/pathways/tab-page/PathwayTabPage.tsx` line 12.
+- `src/pages/PathwayPages.test.tsx` loses its achievements row, which asserted `activeTabSlug: 'achievements'` on `PathwayTabPage`. The new `PathwayAchievementsPage.test.tsx` renders the real routes and asserts the cards, the empty state, the error and both requests, and nothing about the active tab, so no test fails if the page passes another slug.
+- The body: its second patch, `dev-pathway-progress-no-achievements-dummy-data.patch`, does not apply at 6e408903bb (it also rewrites `getPathwayProgress`, which is #2233's), so the empty-state step cannot be followed as written; the first patch applies. Its first screenshot is from the legacy app, with no "Your achievements" heading and the card as it was before 6e408903bb; the second matches the code. Decided on #2231 (Brian, 2026-12-16) for that PR: the compare link and "Depends on" are not raised; not re-raised here.
+
+### 8. Read in the pass and fine
+
+Status: resolved, no comment
+Rests on: the diff against `master` at 6e408903bb; `src/pathways/data/apiHooks.ts`, `src/tab-page/TabPage.tsx` and `utils.ts`, `src/pages/PathwayPages.test.tsx` at the head
+
+- `usePathwayAchievements` is `usePathway` again: `pathwayQueryKeys.achievements(pathwayId!)` and `skipToken` without an id, the same `!` as `usePathway` and `useCoursePathways` on `master`. Its key nests under the pathway's, so invalidating a pathway takes its achievements with it.
+- `tabDataQuery.data ?? []` and `categoryLabel ?? ''` in `PathwayAchievementsPage.tsx` are never rendered: `TabPage` renders its children only once `deriveView` has both queries resolved and `metadataQuery.data` present. They exist because the page builds the element before `TabPage` decides. This is the first caller of `tabDataQuery`, as #2231's record expected.
+- `PathwayData.categoryLabel` is required on `master`, so the card's `categoryLabel: string` needs no guard.
+- Tests: each title matches its assertions; `waitFor` is awaited; the page test goes through the app's own `routes`. `PathwayAchievements.test.tsx` mocks `CertificateCard` and asserts the props it was called with, the pattern of `PathwayPages.test.tsx` on `master`; `CertificateCard.test.tsx` and the page test render the real card.
+- The message ids are new, under `learning.pathways.certificate-card.*` and `learning.pathways.achievements.*`; the descriptions rpenido reworded are as he suggested.
+- `api.ts`: `getPathwayAchievements` throws until the backend exists, like `getPathway`, with the same TODO block.
