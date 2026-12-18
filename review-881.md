@@ -66,6 +66,8 @@ Waiting on: #879 and #880 landing, then ChrisChV's rebase of this branch (entry 
 
 2026-12-18 17:23 UTC: landed. Brian's squash merge of c74dd3c2c7, 325aa5e4ed on `master` (parent f2ce0f7923), `feat: Pathways warning in the unenroll modal of the learner dashboard [FC-0137] (#881)`; the tree of 325aa5e4ed equals the tree of c74dd3c2c7. The stack #879 → #880 → #881 is all on `master`. Labels at the read after it: "product review" and "open-source-contribution". Left: `bin/review close frontend-app-learner-dashboard-881 merged` on Brian's word (the code worktree is clean, at b3e4bff24b).
 
+Closed 2026-12-18: merged.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
