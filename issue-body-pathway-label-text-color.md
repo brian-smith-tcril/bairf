@@ -1,7 +1,7 @@
 > [!NOTE]
 > This issue was written by Claude (Claude Code) and reviewed before posting.
 
-**Goal:** decide what the pathways strip on a course card does when a pathway category's text color is not readable on the strip.
+**Goal:** a pathway label on the course card strip is readable for any category colors a site is able to set.
 
 **Why:** each pathway label in the strip is drawn in its category's text color, without the background color that color is paired with:
 
