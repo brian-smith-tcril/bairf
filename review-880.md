@@ -82,6 +82,8 @@ GitHub at 05:01 UTC: head 4c05df2de5, 48 files, +1753/-8 against `master` (63408
 
 2026-12-18 07:22 UTC: Brian replied on comment 7's thread with the issue (https://github.com/openedx/frontend-app-learner-dashboard/pull/880#discussion_r4974197939): "I went ahead and made an issue to track this. We can move it from this repo or fold it into a more generic issue if needed. https://github.com/openedx/frontend-app-learner-dashboard/issues/892". The thread has three comments, all his, and is unresolved. The two paragraphs above had times written without reading the clock (07:30 and 07:45); they are corrected from the commit times and the issue's `created_at`, 07:20:32 UTC. Left, Brian's: resolving his thread or not, and `bin/review close frontend-app-learner-dashboard-880 merged` on his word.
 
+Closed 2026-12-18: merged.
+
 ## Passes
 
 One row per pass. `bin/review sync` appends the row with the new head; scope (whole diff, named files or commits) and outcome (none, comments, approve, request changes) are filled in by hand. Since the last pass: `git diff <previous head>..<head>` in the code worktree, or `git range-diff` across a rebase.
